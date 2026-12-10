@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es-CO" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="Simulador del Examen Teórico de Conducción Categoría A2 Colombia (Formato CALE 2026). 100 preguntas auditadas, señales SVG y modo offline PWA." />
+  <title>Simulador Examen A2 Colombia · CALE 2026</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand" id="brand-home" role="button" tabindex="0" title="Volver al inicio">
+        <span class="brand-badge">A2 · CALE</span>
+        <div>
+          <h1 class="brand-title">Simulador Conducción Colombia</h1>
+          <p class="brand-sub">Normativa 2026 · Evaluación Dual 80 % + 80 %</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <button type="button" class="icon-btn" id="btn-font-dec" aria-label="Reducir tamaño de texto">A-</button>
+        <button type="button" class="icon-btn" id="btn-font-inc" aria-label="Aumentar tamaño de texto">A+</button>
+        <button type="button" class="icon-btn" id="btn-theme" aria-label="Cambiar tema">☀️ Claro</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Alerta CORS si se abre en file:// -->
+    <div id="home-alert" class="card hidden" style="border-color: var(--warning); background: var(--warning-bg);"></div>
+
+    <!-- VISTA INICIO -->
+    <section id="view-home">
+      <div class="hero-grid">
+        <div class="stat-card">
+          <div class="stat-label">Banco Auditado</div>
+          <div class="stat-value" id="stat-bank">100</div>
+          <div class="stat-note" id="stat-bank-note">5 módulos oficiales CALE</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Cola Dominio 2x</div>
+          <div class="stat-value" id="stat-wrong">0</div>
+          <div class="stat-note" id="stat-wrong-note">Salen tras 2 aciertos seguidos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Último CALE</div>
+          <div class="stat-value" id="stat-last">—</div>
+          <div class="stat-note" id="stat-last-note">Sin simulacro aún</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Sesiones Totales</div>
+          <div class="stat-value" id="stat-attempts">0</div>
+          <div class="stat-note">Guardado en este dispositivo</div>
+        </div>
+      </div>
+
+      <div class="mode-grid">
+        <article class="mode-card featured">
+          <div>
+            <span class="pill pill-primary">Fidelidad Oficial 2026</span>
+            <h2>Examen CALE Real (40 preg. · 70 min)</h2>
+            <p>Distribución reglamentaria exacta: <strong>12 Actitudes</strong> + <strong>28 Conocimientos</strong> (10 Movilidad, 6 Normas, 6 Señales, 6 Vehículo). Apruebas únicamente logrando <strong>≥80 % en ambos por separado</strong>.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-full" id="btn-start-cale">Iniciar Examen CALE</button>
+        </article>
+
+        <article class="mode-card">
+          <div>
+            <span class="pill pill-success">Aprendizaje Rápido</span>
+            <h2>Modo Estudio Guiado</h2>
+            <p>Sin cronómetro. Recibe la respuesta correcta, explicación clara y el artículo de ley exacto al instante tras cada pregunta.</p>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" style="flex:1;" id="btn-start-study">25 Aleatorias</button>
+            <button type="button" class="btn btn-secondary" style="flex:1;" id="btn-start-all">Banco Completo</button>
+          </div>
+        </article>
+
+        <article class="mode-card">
+          <div>
+            <span class="pill pill-danger">Cero Puntos Ciegos</span>
+            <h2>Repaso Estricto (Dominio 2x)</h2>
+            <p>Ataca únicamente las preguntas que fallaste. Una pregunta solo sale de tu lista de pendientes cuando la respondes bien <strong>2 veces seguidas</strong>.</p>
+          </div>
+          <button type="button" class="btn btn-danger btn-full" id="btn-start-wrong" disabled>No tienes preguntas falladas</button>
+        </article>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 0.25rem; font-size:1.1rem;">Practicar por Módulo Específico</h2>
+        <p style="margin:0; color:var(--text-muted); font-size:0.9rem;">Refuerza un bloque puntual en modo estudio guiado o repasa visualmente las señales colombianas.</p>
+        <div class="module-chips" id="module-chips"></div>
+        <button type="button" class="btn btn-secondary" id="btn-open-signals">🚦 Abrir Galería Visual de Señales (19 SVG)</button>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 0.5rem; font-size:1.1rem;">Tu Banco Personal (PDF) y Respaldo</h2>
+        <p style="margin:0 0 0.85rem; color:var(--text-muted); font-size:0.9rem;">Puedes importar preguntas adicionales en JSON (usa <code>data/plantilla_preguntas_pdf.json</code> como guía) o respaldar tu progreso.</p>
+        <div class="tools-row">
+          <label class="btn btn-secondary" for="input-import-json" style="cursor:pointer;">
+            📥 Importar preguntas JSON
+            <input type="file" id="input-import-json" accept=".json" class="hidden" />
+          </label>
+          <button type="button" class="btn btn-secondary" id="btn-export-backup">💾 Exportar respaldo</button>
+          <button type="button" class="btn btn-secondary" id="btn-reset-progress">🗑️ Reiniciar progreso</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 0.65rem; font-size:1.1rem;">Últimas sesiones</h2>
+        <div id="history-list"></div>
+      </div>
+    </section>
+
+    <!-- VISTA QUIZ -->
+    <section id="view-quiz" class="hidden">
+      <div class="quiz-topbar">
+        <div>
+          <strong id="quiz-mode-title">Modo Examen</strong>
+          <div style="font-size:0.85rem; color:var(--text-muted);" id="quiz-counter">Pregunta 1 de 40</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.5rem;">
+          <div class="timer-box hidden" id="quiz-timer">⏱ 70:00</div>
+          <button type="button" class="icon-btn" id="btn-exit-quiz">Salir</button>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="quiz-progress-fill"></div>
+      </div>
+
+      <div class="card">
+        <div class="question-meta">
+          <span class="pill pill-primary" id="quiz-module-pill">Módulo</span>
+          <span class="pill pill-warning hidden" id="quiz-streak-pill">Racha 0/2</span>
+        </div>
+
+        <div class="signal-stage hidden" id="quiz-signal-stage"></div>
+
+        <h2 class="question-text" id="quiz-question-text"></h2>
+        <div class="options-list" id="quiz-options"></div>
+        <div class="feedback-box hidden" id="quiz-feedback"></div>
+
+        <div class="quiz-footer">
+          <button type="button" class="btn btn-secondary" id="btn-prev">← Anterior</button>
+          <button type="button" class="btn btn-primary" id="btn-next">Siguiente →</button>
+          <button type="button" class="btn btn-primary hidden" id="btn-finish">Finalizar y Calificar</button>
+        </div>
+        <div class="kbd-hint">Atajos en PC: teclas <strong>1–4</strong> para responder · <strong>← / →</strong> para navegar · <strong>Enter</strong> para avanzar.</div>
+      </div>
+    </section>
+
+    <!-- VISTA RESULTADOS -->
+    <section id="view-results" class="hidden">
+      <div id="results-banner" class="verdict-banner"></div>
+      <div id="results-dual-cale" class="dual-cale-grid hidden"></div>
+
+      <div class="card">
+        <h2 style="margin:0 0 0.6rem; font-size:1.1rem;">Desglose por Módulo</h2>
+        <div id="results-modules"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 0.75rem; font-size:1.1rem;">Revisión de Fallos con Base Legal</h2>
+        <div id="results-errors"></div>
+      </div>
+
+      <div class="tools-row">
+        <button type="button" class="btn btn-primary" id="btn-results-retry-wrong">Practicar falladas ahora</button>
+        <button type="button" class="btn btn-secondary" id="btn-results-home">Volver al inicio</button>
+      </div>
+    </section>
+
+    <!-- VISTA GALERÍA DE SEÑALES -->
+    <section id="view-signals" class="hidden">
+      <div class="quiz-topbar">
+        <div>
+          <h2 style="margin:0;">Galería de Señales Viales de Colombia</h2>
+          <p style="margin:0; font-size:0.88rem; color:var(--text-muted);">Reglamentarias (SR), Preventivas (SP) y Transitorias (SPO)</p>
+        </div>
+        <button type="button" class="btn btn-secondary" id="btn-signals-home">← Volver al inicio</button>
+      </div>
+      <div class="signals-grid" id="signals-grid"></div>
+    </section>
+  </main>
+
+  <script src="./data/questions.js"></script>
+  <script src="./js/signals.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

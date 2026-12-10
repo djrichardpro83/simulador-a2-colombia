@@ -1,0 +1,16 @@
+[
+  {
+    "id": "PDF-01",
+    "module": "normas",
+    "question": "Ejemplo: Reemplaza esta pregunta por una pregunta de tu PDF de estudio.",
+    "options": [
+      "Opción A",
+      "Opción B (marca su índice 0-3 en correctIndex)",
+      "Opción C",
+      "Opción D"
+    ],
+    "correctIndex": 1,
+    "law": "Manual CEA / Ley 769 de 2002",
+    "explanation": "Escribe aquí la justificación para recordar por qué esta es la respuesta correcta."
+  }
+]
