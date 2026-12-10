@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
-  <meta name="description" content="Simulador del Examen Teórico de Conducción Categoría A2 Colombia (Formato CALE 2026). 100 preguntas auditadas, señales SVG y modo offline PWA." />
-  <title>Simulador Examen A2 Colombia · CALE 2026</title>
+  <meta name="description" content="Simulador Examen Teórico A2 Colombia: 50 preguntas exactas del Taller del Profesor + 100 preguntas CALE 2026." />
+  <title>Simulador Examen A2 · Taller del Profesor + CALE</title>
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="stylesheet" href="./css/styles.css" />
@@ -14,104 +14,136 @@
   <header class="app-header">
     <div class="header-inner">
       <div class="brand" id="brand-home" role="button" tabindex="0" title="Volver al inicio">
-        <span class="brand-badge">A2 · CALE</span>
+        <span class="brand-badge">A2 · v3</span>
         <div>
-          <h1 class="brand-title">Simulador Conducción Colombia</h1>
-          <p class="brand-sub">Normativa 2026 · Evaluación Dual 80 % + 80 %</p>
+          <h1 class="brand-title">Simulador Examen A2 Colombia</h1>
+          <p class="brand-sub">Taller del Profesor (50 exactas) + CALE 2026</p>
         </div>
       </div>
       <div class="header-controls">
-        <button type="button" class="icon-btn" id="btn-font-dec" aria-label="Reducir tamaño de texto">A-</button>
-        <button type="button" class="icon-btn" id="btn-font-inc" aria-label="Aumentar tamaño de texto">A+</button>
+        <button type="button" class="icon-btn" id="btn-font-dec" aria-label="Reducir texto">A-</button>
+        <button type="button" class="icon-btn" id="btn-font-inc" aria-label="Aumentar texto">A+</button>
         <button type="button" class="icon-btn" id="btn-theme" aria-label="Cambiar tema">☀️ Claro</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- Alerta CORS si se abre en file:// -->
     <div id="home-alert" class="card hidden" style="border-color: var(--warning); background: var(--warning-bg);"></div>
 
     <!-- VISTA INICIO -->
     <section id="view-home">
+      <!-- BLOQUE PRINCIPAL: EXAMEN DEL PROFESOR -->
+      <div class="prof-spotlight">
+        <div class="prof-header">
+          <div>
+            <span class="pill pill-accent">⭐ Prioridad Examen de Mañana</span>
+            <h2 style="margin:0.35rem 0 0.25rem; font-size:1.35rem;">Taller del Profesor · 50 Preguntas Exactas</h2>
+            <p style="margin:0; color:var(--text-muted); font-size:0.92rem;">
+              Preguntas literales #1 a #50 con la clave verificada del profesor, alertas en preguntas trampa y cola de <strong>Dominio 2x</strong> separada.
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-grid" style="margin-bottom:0.95rem;">
+          <div class="stat-card highlight">
+            <div class="stat-label">Pendientes del Profesor (2x)</div>
+            <div class="stat-value" id="stat-prof-wrong">0</div>
+            <div class="stat-note" id="stat-prof-wrong-note">Salen tras 2 aciertos seguidos</div>
+          </div>
+          <div class="stat-card highlight">
+            <div class="stat-label">Último Intento Profesor</div>
+            <div class="stat-value" id="stat-prof-last">—</div>
+            <div class="stat-note" id="stat-prof-last-note">Aún sin intento</div>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <input type="checkbox" id="chk-prof-shuffle-opts" checked />
+          <label for="chk-prof-shuffle-opts">🔀 Mezclar opciones A/B/C/D (recomendado para no memorizar solo la letra)</label>
+        </div>
+
+        <div class="prof-actions-grid">
+          <button type="button" class="btn btn-accent" id="btn-prof-order">📖 Estudio en Orden (#1–#50)</button>
+          <button type="button" class="btn btn-primary" id="btn-prof-random">🔀 Estudio Mezclado (50)</button>
+          <button type="button" class="btn btn-secondary" id="btn-prof-exam">⏱️ Simulacro Real (50 · 60 min)</button>
+          <button type="button" class="btn btn-danger" id="btn-prof-wrong" disabled>🔥 Sin falladas pendientes</button>
+        </div>
+
+        <div style="font-size:0.85rem; font-weight:700; color:var(--text-muted); margin-bottom:0.35rem;">Repasar por Grupo del Taller:</div>
+        <div class="module-chips" id="prof-group-chips"></div>
+
+        <button type="button" class="btn btn-secondary btn-full" id="btn-prof-cheat">📋 Ver Hoja de Repaso Rápido (50 preguntas + respuestas subrayadas)</button>
+      </div>
+
+      <div class="section-divider">Práctica Complementaria · Banco CALE 2026 (100 preguntas)</div>
+
       <div class="hero-grid">
         <div class="stat-card">
-          <div class="stat-label">Banco Auditado</div>
+          <div class="stat-label">Banco CALE</div>
           <div class="stat-value" id="stat-bank">100</div>
-          <div class="stat-note" id="stat-bank-note">5 módulos oficiales CALE</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Cola Dominio 2x</div>
-          <div class="stat-value" id="stat-wrong">0</div>
-          <div class="stat-note" id="stat-wrong-note">Salen tras 2 aciertos seguidos</div>
+          <div class="stat-note">5 módulos oficiales</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Último CALE</div>
-          <div class="stat-value" id="stat-last">—</div>
-          <div class="stat-note" id="stat-last-note">Sin simulacro aún</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Sesiones Totales</div>
-          <div class="stat-value" id="stat-attempts">0</div>
-          <div class="stat-note">Guardado en este dispositivo</div>
+          <div class="stat-value" id="stat-last-cale">—</div>
+          <div class="stat-note" id="stat-last-cale-note">Sin simulacro CALE aún</div>
         </div>
       </div>
 
       <div class="mode-grid">
         <article class="mode-card featured">
           <div>
-            <span class="pill pill-primary">Fidelidad Oficial 2026</span>
+            <span class="pill pill-primary">Formato Oficial CALE</span>
             <h2>Examen CALE Real (40 preg. · 70 min)</h2>
-            <p>Distribución reglamentaria exacta: <strong>12 Actitudes</strong> + <strong>28 Conocimientos</strong> (10 Movilidad, 6 Normas, 6 Señales, 6 Vehículo). Apruebas únicamente logrando <strong>≥80 % en ambos por separado</strong>.</p>
+            <p>12 Actitudes + 28 Conocimientos. Evaluación dual independiente: mínimo <strong>≥80 % en ambos</strong>.</p>
           </div>
           <button type="button" class="btn btn-primary btn-full" id="btn-start-cale">Iniciar Examen CALE</button>
         </article>
 
         <article class="mode-card">
           <div>
-            <span class="pill pill-success">Aprendizaje Rápido</span>
-            <h2>Modo Estudio Guiado</h2>
-            <p>Sin cronómetro. Recibe la respuesta correcta, explicación clara y el artículo de ley exacto al instante tras cada pregunta.</p>
+            <span class="pill pill-success">Banco CALE</span>
+            <h2>Estudio Guiado CALE</h2>
+            <p>Sin cronómetro y con artículo de ley al instante para reforzar conceptos adicionales A2.</p>
           </div>
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
             <button type="button" class="btn btn-primary" style="flex:1;" id="btn-start-study">25 Aleatorias</button>
-            <button type="button" class="btn btn-secondary" style="flex:1;" id="btn-start-all">Banco Completo</button>
+            <button type="button" class="btn btn-secondary" style="flex:1;" id="btn-start-all">100 Completas</button>
           </div>
         </article>
 
         <article class="mode-card">
           <div>
-            <span class="pill pill-danger">Cero Puntos Ciegos</span>
-            <h2>Repaso Estricto (Dominio 2x)</h2>
-            <p>Ataca únicamente las preguntas que fallaste. Una pregunta solo sale de tu lista de pendientes cuando la respondes bien <strong>2 veces seguidas</strong>.</p>
+            <span class="pill pill-danger">CALE Dominio 2x</span>
+            <h2>Falladas Banco CALE</h2>
+            <p>Repasa únicamente las preguntas del banco de 100 que hayas fallado.</p>
           </div>
-          <button type="button" class="btn btn-danger btn-full" id="btn-start-wrong" disabled>No tienes preguntas falladas</button>
+          <button type="button" class="btn btn-danger btn-full" id="btn-start-wrong" disabled>No tienes falladas CALE</button>
         </article>
       </div>
 
       <div class="card">
-        <h2 style="margin:0 0 0.25rem; font-size:1.1rem;">Practicar por Módulo Específico</h2>
-        <p style="margin:0; color:var(--text-muted); font-size:0.9rem;">Refuerza un bloque puntual en modo estudio guiado o repasa visualmente las señales colombianas.</p>
+        <h2 style="margin:0 0 0.25rem; font-size:1.08rem;">Módulos CALE y Galería de Señales</h2>
         <div class="module-chips" id="module-chips"></div>
         <button type="button" class="btn btn-secondary" id="btn-open-signals">🚦 Abrir Galería Visual de Señales (19 SVG)</button>
       </div>
 
       <div class="card">
-        <h2 style="margin:0 0 0.5rem; font-size:1.1rem;">Tu Banco Personal (PDF) y Respaldo</h2>
-        <p style="margin:0 0 0.85rem; color:var(--text-muted); font-size:0.9rem;">Puedes importar preguntas adicionales en JSON (usa <code>data/plantilla_preguntas_pdf.json</code> como guía) o respaldar tu progreso.</p>
+        <h2 style="margin:0 0 0.65rem; font-size:1.08rem;">Últimas sesiones</h2>
+        <div id="history-list"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 0.5rem; font-size:1.08rem;">Respaldo y Herramientas</h2>
         <div class="tools-row">
           <label class="btn btn-secondary" for="input-import-json" style="cursor:pointer;">
-            📥 Importar preguntas JSON
+            📥 Importar JSON extra
             <input type="file" id="input-import-json" accept=".json" class="hidden" />
           </label>
           <button type="button" class="btn btn-secondary" id="btn-export-backup">💾 Exportar respaldo</button>
           <button type="button" class="btn btn-secondary" id="btn-reset-progress">🗑️ Reiniciar progreso</button>
         </div>
-      </div>
-
-      <div class="card">
-        <h2 style="margin:0 0 0.65rem; font-size:1.1rem;">Últimas sesiones</h2>
-        <div id="history-list"></div>
       </div>
     </section>
 
@@ -120,10 +152,10 @@
       <div class="quiz-topbar">
         <div>
           <strong id="quiz-mode-title">Modo Examen</strong>
-          <div style="font-size:0.85rem; color:var(--text-muted);" id="quiz-counter">Pregunta 1 de 40</div>
+          <div style="font-size:0.85rem; color:var(--text-muted);" id="quiz-counter">Pregunta 1 de 50</div>
         </div>
         <div style="display:flex; align-items:center; gap:0.5rem;">
-          <div class="timer-box hidden" id="quiz-timer">⏱ 70:00</div>
+          <div class="timer-box hidden" id="quiz-timer">⏱ 60:00</div>
           <button type="button" class="icon-btn" id="btn-exit-quiz">Salir</button>
         </div>
       </div>
@@ -134,7 +166,7 @@
 
       <div class="card">
         <div class="question-meta">
-          <span class="pill pill-primary" id="quiz-module-pill">Módulo</span>
+          <span class="pill pill-accent" id="quiz-module-pill">Módulo</span>
           <span class="pill pill-warning hidden" id="quiz-streak-pill">Racha 0/2</span>
         </div>
 
@@ -159,19 +191,34 @@
       <div id="results-dual-cale" class="dual-cale-grid hidden"></div>
 
       <div class="card">
-        <h2 style="margin:0 0 0.6rem; font-size:1.1rem;">Desglose por Módulo</h2>
+        <h2 style="margin:0 0 0.6rem; font-size:1.1rem;">Desglose por Grupo / Módulo</h2>
         <div id="results-modules"></div>
       </div>
 
       <div class="card">
-        <h2 style="margin:0 0 0.75rem; font-size:1.1rem;">Revisión de Fallos con Base Legal</h2>
+        <h2 style="margin:0 0 0.75rem; font-size:1.1rem;">Revisión de Fallos</h2>
         <div id="results-errors"></div>
       </div>
 
       <div class="tools-row">
-        <button type="button" class="btn btn-primary" id="btn-results-retry-wrong">Practicar falladas ahora</button>
+        <button type="button" class="btn btn-accent" id="btn-results-retry-wrong">Repasar falladas ahora</button>
         <button type="button" class="btn btn-secondary" id="btn-results-home">Volver al inicio</button>
       </div>
+    </section>
+
+    <!-- VISTA HOJA DE REPASO RÁPIDO (50 DEL PROFESOR) -->
+    <section id="view-cheatsheet" class="hidden">
+      <div class="quiz-topbar">
+        <div>
+          <h2 style="margin:0;">Hoja de Repaso Rápido · 50 del Profesor</h2>
+          <p style="margin:0; font-size:0.88rem; color:var(--text-muted);">Lectura veloz con respuesta subrayada y alertas de trampa</p>
+        </div>
+        <button type="button" class="btn btn-secondary" id="btn-cheat-home">← Volver al inicio</button>
+      </div>
+      <div class="cheat-filter">
+        <input type="search" id="cheat-search-input" class="cheat-search" placeholder="Buscar palabra clave (ej. SOAT, glorieta, 1696, berma, cinturón)..." />
+      </div>
+      <div id="cheat-list"></div>
     </section>
 
     <!-- VISTA GALERÍA DE SEÑALES -->
@@ -187,6 +234,7 @@
     </section>
   </main>
 
+  <script src="./data/professor_questions.js"></script>
   <script src="./data/questions.js"></script>
   <script src="./js/signals.js"></script>
   <script src="./js/app.js"></script>

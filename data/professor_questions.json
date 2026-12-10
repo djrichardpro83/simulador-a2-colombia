@@ -1,0 +1,752 @@
+[
+  {
+    "id": "PROF-01",
+    "num": 1,
+    "module": "prof_g1",
+    "question": "1. Cuando hablamos de tránsito se refiere a:",
+    "options": [
+      "Movilización de personas, animales o vehículos en una vía pública o privada.",
+      "Traslado de personas, animales o cosas de un punto a otro a través de un medio físico.",
+      "Volumen de vehículos, peatones o productos que pasan por un punto específico durante un período determinado.",
+      "Unidades administrativas municipales, distritales o departamentales que tienen por reglamento la función de organizar y dirigir lo relacionado con el tránsito y transporte en su respectiva jurisdicción."
+    ],
+    "correctIndex": 0,
+    "law": "Ley 769 de 2002 (Art. 2 - Definiciones: Tránsito)",
+    "explanation": "Según el Art. 2 del Código Nacional de Tránsito, 'tránsito' es la movilización de personas, animales o vehículos por una vía pública o privada abierta al público."
+  },
+  {
+    "id": "PROF-02",
+    "num": 2,
+    "module": "prof_g1",
+    "question": "2. Cuando hablamos de movilidad se refiere a:",
+    "options": [
+      "Volumen de vehículos, peatones o productos que pasan por un punto específico durante un período determinado.",
+      "Movilización de personas, animales o vehículos en una vía pública o privada.",
+      "Garantía que debe tener toda persona de poderse desplazar de un lugar a otro por el medio que este defina.",
+      "Unidades administrativas municipales, distritales o departamentales que tienen por reglamento la función de organizar y dirigir lo relacionado con el tránsito y transporte en su respectiva jurisdicción."
+    ],
+    "correctIndex": 2,
+    "law": "Conceptos Generales de Movilidad - Módulo Teórico CEA",
+    "explanation": "La movilidad se entiende como el derecho y garantía que tiene toda persona de desplazarse de un lugar a otro por el medio que elija (a pie, bici, moto, transporte público, etc.)."
+  },
+  {
+    "id": "PROF-03",
+    "num": 3,
+    "module": "prof_g1",
+    "question": "3. La categoría B1 nos autoriza para conducir vehículos de qué tipo:",
+    "options": [
+      "Camiones rígidos, buses y busetas de servicio particular.",
+      "Motocicletas, mototriciclos, motocarros y automóviles con cilindraje superior a 125 cc de servicio público.",
+      "Automóviles, motocarros, cuatrimotos, camperos, camionetas y microbuses de servicio particular.",
+      "Automóviles, camionetas, cuatrimotos, camperos, motocarro y microbuses de servicio público."
+    ],
+    "correctIndex": 2,
+    "law": "Resolución 1500 de 2005 (Categorías de licencias)",
+    "explanation": "Recuerda la regla rápida: B = servicio PARTICULAR; C = servicio PÚBLICO. B1 cubre automóviles, motocarros, cuatrimotos, camperos, camionetas y microbuses particulares."
+  },
+  {
+    "id": "PROF-04",
+    "num": 4,
+    "module": "prof_g1",
+    "question": "4. La definición de motor de combustión interna para vehículos automotores es:",
+    "options": [
+      "Es el corazón del vehículo.",
+      "Es el componente que transforma la energía calorífica en energía mecánica.",
+      "Es el componente del automóvil que transmite el movimiento a las llantas.",
+      "Es el órgano del automóvil que permite maniobrar el automóvil."
+    ],
+    "correctIndex": 1,
+    "law": "Mecánica Básica Automotriz - Módulo Teórico",
+    "explanation": "El motor quema combustible (energía térmica/calorífica) para generar movimiento rotativo (energía mecánica). La transmisión lleva ese movimiento a las ruedas y la dirección permite maniobrar."
+  },
+  {
+    "id": "PROF-05",
+    "num": 5,
+    "module": "prof_g1",
+    "question": "5. Según el Art. 3.º (Código Nacional de Tránsito), son autoridades de tránsito en su orden:",
+    "options": [
+      "Policía Nacional, Secretaría de Movilidad, agentes de tránsito e inspectores de policía.",
+      "Ministro de Transporte, Fuerzas Militares, agentes de tránsito y Superintendencia de Puertos y Transporte.",
+      "Gobernadores y alcaldes, tránsito departamental o distrital, agentes de tránsito y Policía Nacional.",
+      "Ministro de Transporte, gobernadores y alcaldes, organismos de tránsito municipal o distrital, Policía Nacional de Tránsito y Transporte."
+    ],
+    "correctIndex": 3,
+    "law": "Ley 769 de 2002 (Art. 3 - Autoridades de tránsito)",
+    "explanation": "El orden jerárquico arranca siempre con el Ministro de Transporte, seguido de gobernadores y alcaldes, organismos de tránsito y Policía Nacional (en sus cuerpos especializados de tránsito)."
+  },
+  {
+    "id": "PROF-06",
+    "num": 6,
+    "module": "prof_g1",
+    "question": "6. Cuando hablamos de la Ley 769 del 6 de agosto de 2002 hacemos referencia a:",
+    "options": [
+      "El nuevo Código de la Policía Nacional.",
+      "El Código Nacional de Tránsito Terrestre.",
+      "El Código de Procedimiento Civil.",
+      "El Código de Procedimiento Penal."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002",
+    "explanation": "La Ley 769 de 2002 es la norma madre que expide el Código Nacional de Tránsito Terrestre en Colombia."
+  },
+  {
+    "id": "PROF-07",
+    "num": 7,
+    "module": "prof_g1",
+    "question": "7. Según los mantenimientos preventivos realizados a los vehículos, ¿cada cuánto se cambia el aceite a motor?",
+    "options": [
+      "Cada 5.000 km.",
+      "Cada 6 meses.",
+      "Cada 2.000 km.",
+      "Cada 3 meses."
+    ],
+    "correctIndex": 0,
+    "law": "Mantenimiento Preventivo - Taller del Profesor (Clave A)",
+    "explanation": "Ojo para el examen: este cuestionario espera 'Cada 5.000 km' (referencia clásica de aceite mineral en autos; en la vida real depende del fabricante y en motos suele ser menor)."
+  },
+  {
+    "id": "PROF-08",
+    "num": 8,
+    "module": "prof_g1",
+    "question": "8. Según el Art. 22 (Código Nacional de Tránsito), la licencia de conducción B1 y C1 vence respectivamente:",
+    "options": [
+      "Cada 5 años y 3 años.",
+      "Cada 3 años y 2 años.",
+      "Cada 10 años y 3 años.",
+      "No vence para B1 y 5 años."
+    ],
+    "correctIndex": 2,
+    "law": "Ley 769 de 2002 (Art. 22, mod. Decreto 019 de 2012)",
+    "explanation": "Para menores de 60 años: servicio particular (B1, A1, A2) vence cada 10 años; servicio público (C1, C2, C3) vence cada 3 años."
+  },
+  {
+    "id": "PROF-09",
+    "num": 9,
+    "module": "prof_g1",
+    "question": "9. La definición del RUNT según el Código Nacional de Tránsito es:",
+    "options": [
+      "Registro Único Tributario.",
+      "Registro Único Nacional de Tránsito.",
+      "Registro Uniforme para Contratistas.",
+      "Registro Único de Transporte."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 (Art. 8 - RUNT)",
+    "explanation": "RUNT significa Registro Único Nacional de Tránsito (no confundir con RUT que es Tributario)."
+  },
+  {
+    "id": "PROF-10",
+    "num": 10,
+    "module": "prof_g1",
+    "question": "10. ¿Qué documentos debo portar como conductor?",
+    "options": [
+      "Cédula de ciudadanía, SOAT, tarjeta de propiedad, certificado de gases, revisión técnico-mecánica.",
+      "Licencia de conducción, SOAT, revisión técnico-mecánica, certificado de gases, tarjeta de propiedad.",
+      "Cédula de ciudadanía, licencia de tránsito, SOAT, licencia de conducción, revisión técnico-mecánica.",
+      "Tarjeta de propiedad, licencia de tránsito, SOAT, licencia de conducción, revisión técnico-mecánica."
+    ],
+    "correctIndex": 1,
+    "law": "Taller del Profesor - Clave oficial B",
+    "explanation": "Ojo (pregunta clave del taller): la respuesta subrayada por el profesor es B (Licencia de conducción, SOAT, revisión técnico-mecánica, certificado de gases, tarjeta de propiedad). Fíjate que A no tiene licencia de conducción y D repite tarjeta de propiedad + licencia de tránsito (son lo mismo)."
+  },
+  {
+    "id": "PROF-11",
+    "num": 11,
+    "module": "prof_g2",
+    "question": "11. Los valores de un buen conductor son:",
+    "options": [
+      "Cortesía, confianza, optimismo y serenidad.",
+      "Sentido común, disciplina, atención y concentración.",
+      "Tolerancia, responsabilidad, respeto y solidaridad.",
+      "Empatía, paciencia, cortesía e inteligencia."
+    ],
+    "correctIndex": 2,
+    "law": "Módulo Actitudinal y Cultura Ciudadana Vial",
+    "explanation": "Regla mnemotécnica TRRS: Tolerancia, Responsabilidad, Respeto y Solidaridad."
+  },
+  {
+    "id": "PROF-12",
+    "num": 12,
+    "module": "prof_g2",
+    "question": "12. Según el Art. 55 (Código Nacional de Tránsito), el comportamiento del conductor, pasajero o peatón debe ser:",
+    "options": [
+      "Comportarse en forma que no obstaculice, perjudique o ponga en riesgo a los demás y debe conocer y cumplir las normas y señales de tránsito que le sean aplicables.",
+      "Comportarse de manera ejemplar dentro de la sociedad y respetando los derechos de las demás personas que hagan parte de la movilidad.",
+      "Comportarse de forma correcta con principios, valores y teniendo cultura ciudadana.",
+      "Comportarse íntegramente y siendo ejemplo para los demás, cumpliendo siempre las normas de tránsito."
+    ],
+    "correctIndex": 0,
+    "law": "Ley 769 de 2002 (Art. 55 - Literal textual)",
+    "explanation": "Es la cita literal del Art. 55: no obstaculizar, perjudicar ni poner en riesgo a los demás, y conocer y cumplir las normas y señales aplicables."
+  },
+  {
+    "id": "PROF-13",
+    "num": 13,
+    "module": "prof_g2",
+    "question": "13. Cuando un peatón requiera cruzar una vía vehicular, lo hará:",
+    "options": [
+      "Colocándose delante o detrás de un vehículo que tenga el motor encendido.",
+      "Invadiendo la zona destinada al tránsito de vehículos.",
+      "Respetando las señales de tránsito y cerciorándose de que no existe peligro para hacerlo.",
+      "Atravesando el tráfico vehicular en lugares en donde no existen pasos peatonales."
+    ],
+    "correctIndex": 2,
+    "law": "Ley 769 de 2002 (Art. 57 - Circulación peatonal)",
+    "explanation": "El Art. 57 ordena cruzar respetando las señales de tránsito y verificando que no exista peligro."
+  },
+  {
+    "id": "PROF-14",
+    "num": 14,
+    "module": "prof_g2",
+    "question": "14. En las intersecciones urbanas sin semáforos ni señales de prioridad, la velocidad será:",
+    "options": [
+      "30 km/h.",
+      "40 km/h.",
+      "50 km/h.",
+      "60 km/h."
+    ],
+    "correctIndex": 0,
+    "law": "Ley 769 de 2002 (Art. 74 - Reducción de velocidad en intersecciones)",
+    "explanation": "Al aproximarse a intersecciones sin semáforo ni señal de prioridad se debe reducir la velocidad a máximo 30 km/h."
+  },
+  {
+    "id": "PROF-15",
+    "num": 15,
+    "module": "prof_g2",
+    "question": "15. Son deberes del conductor, excepto:",
+    "options": [
+      "Respetar las normas y señales de tránsito.",
+      "Respetar los límites de velocidad establecidos.",
+      "Conducir con ropa cómoda y holgada.",
+      "Ocupar un carril atravesándolo solo para realizar maniobra."
+    ],
+    "correctIndex": 2,
+    "law": "Ley 769 de 2002 (Deberes del conductor)",
+    "explanation": "Fíjate en la palabra 'EXCEPTO': la ropa cómoda y holgada es una recomendación personal, no un deber legal establecido en el Código."
+  },
+  {
+    "id": "PROF-16",
+    "num": 16,
+    "module": "prof_g2",
+    "question": "16. Son deberes del pasajero, excepto:",
+    "options": [
+      "Tomar el servicio público en paraderos autorizados.",
+      "Perturbar y molestar a los demás pasajeros.",
+      "Respetar a las demás personas en la vía.",
+      "Pagar la tarifa establecida para el transporte público."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 (Comportamiento de pasajeros)",
+    "explanation": "De nuevo fíjate en 'EXCEPTO': perturbar y molestar a otros pasajeros es una conducta prohibida, no un deber."
+  },
+  {
+    "id": "PROF-17",
+    "num": 17,
+    "module": "prof_g2",
+    "question": "17. ¿Para qué nos sirven las normas y leyes?",
+    "options": [
+      "Para ser una persona asertiva.",
+      "Para defender mis derechos.",
+      "Para la sana convivencia en sociedad.",
+      "Para ser una mejor persona."
+    ],
+    "correctIndex": 2,
+    "law": "Formación Ciudadana y Convivencia Vial",
+    "explanation": "El propósito fundamental de las normas y leyes es garantizar la sana convivencia en sociedad."
+  },
+  {
+    "id": "PROF-18",
+    "num": 18,
+    "module": "prof_g2",
+    "question": "18. ¿Quiénes son los actores viales?",
+    "options": [
+      "El peatón, conductor y pasajero.",
+      "El peatón, el ciclista y el conductor.",
+      "El agente de tránsito, el conductor y el peatón.",
+      "El conductor, pasajero y motociclista."
+    ],
+    "correctIndex": 0,
+    "law": "Ley 769 de 2002 (Art. 55 - Usuarios de la vía)",
+    "explanation": "El Art. 55 y el título del Grupo II definen la tríada clásica de actores viales: peatón, conductor y pasajero."
+  },
+  {
+    "id": "PROF-19",
+    "num": 19,
+    "module": "prof_g2",
+    "question": "19. ¿Cómo podemos evitar la agresividad al volante?",
+    "options": [
+      "Teniendo autocontrol y actuando con calma.",
+      "Respetando la vía.",
+      "Conducir de acuerdo con el tráfico.",
+      "Respetando a los agentes de tránsito."
+    ],
+    "correctIndex": 0,
+    "law": "Psicología Vial y Manejo Defensivo",
+    "explanation": "La agresividad vial se previene directamente gestionando las emociones: autocontrol y calma."
+  },
+  {
+    "id": "PROF-20",
+    "num": 20,
+    "module": "prof_g2",
+    "question": "20. Según el Código Nacional de Tránsito, ¿qué es un conductor?",
+    "options": [
+      "Es la persona que opera un vehículo.",
+      "Es la persona que conduce un vehículo de forma correcta siguiendo las señales de tránsito.",
+      "Es la persona que maneja un vehículo en una vía pública o privada.",
+      "Es la persona habilitada y capacitada técnica y teóricamente para operar un vehículo."
+    ],
+    "correctIndex": 3,
+    "law": "Ley 769 de 2002 (Art. 2 - Definición de Conductor)",
+    "explanation": "Definición literal del Art. 2 (se repite en la pregunta #50): persona habilitada y capacitada técnica y teóricamente para operar un vehículo."
+  },
+  {
+    "id": "PROF-21",
+    "num": 21,
+    "module": "prof_g3",
+    "question": "21. Según el artículo 106 del Código Nacional de Tránsito, la velocidad máxima permitida en zona residencial es de:",
+    "options": [
+      "30 km/h.",
+      "40 km/h.",
+      "60 km/h.",
+      "80 km/h."
+    ],
+    "correctIndex": 0,
+    "law": "Ley 769 de 2002 (Art. 106) y Ley 2251 de 2022",
+    "explanation": "En zonas escolares y residenciales el límite máximo es siempre 30 km/h."
+  },
+  {
+    "id": "PROF-22",
+    "num": 22,
+    "module": "prof_g3",
+    "question": "22. En las glorietas tiene prelación el conductor que circula por:",
+    "options": [
+      "Antes de la glorieta.",
+      "Dentro de la glorieta.",
+      "Después de la glorieta.",
+      "Fuera de la glorieta."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 (Art. 70)",
+    "explanation": "Siempre tienen prioridad los vehículos que ya se encuentran circulando dentro de la glorieta."
+  },
+  {
+    "id": "PROF-23",
+    "num": 23,
+    "module": "prof_g3",
+    "question": "23. ¿Cuál de las siguientes señales es reglamentaria?",
+    "options": [
+      "Señal de giro a la derecha (flecha en rombo).",
+      "Señal de primeros auxilios (cruz).",
+      "Señal de curva o giro a la izquierda (flecha en rombo).",
+      "Señal de giro en U prohibido."
+    ],
+    "correctIndex": 3,
+    "law": "Manual de Señalización Vial (SR-06)",
+    "explanation": "Las flechas en rombo amarillo son preventivas; primeros auxilios (cruz azul) es informativa; 'giro en U prohibido' (círculo rojo) es reglamentaria."
+  },
+  {
+    "id": "PROF-24",
+    "num": 24,
+    "module": "prof_g3",
+    "question": "24. El color amarillo de la línea que divide los carriles indica que:",
+    "options": [
+      "La norma permite que se pueda adelantar.",
+      "La norma prohíbe que se pueda adelantar.",
+      "La vía es de doble sentido de circulación.",
+      "La vía es de un solo sentido de circulación."
+    ],
+    "correctIndex": 2,
+    "law": "Manual de Señalización Vial - Demarcación Horizontal",
+    "explanation": "Ojo con la trampa: el COLOR indica el sentido (amarillo = doble sentido; blanco = un solo sentido). Lo que indica si se puede adelantar o no es el TRAZO (continua vs. discontinua)."
+  },
+  {
+    "id": "PROF-25",
+    "num": 25,
+    "module": "prof_g3",
+    "question": "25. Si el semáforo está en rojo intermitente, el conductor deberá:",
+    "options": [
+      "Aumentar la velocidad.",
+      "Detenerse, mirar y seguir.",
+      "Pasar con precaución.",
+      "Seguir con normalidad."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 (Art. 118 - Simbología de semáforos)",
+    "explanation": "La luz roja intermitente equivale a una señal de PARE: detenerse completamente, mirar que no haya peligro y luego continuar."
+  },
+  {
+    "id": "PROF-26",
+    "num": 26,
+    "module": "prof_g3",
+    "question": "26. Según la prelación de los dispositivos reguladores de tránsito, ¿cuál de los siguientes es el de mayor importancia?",
+    "options": [
+      "Señales reglamentarias.",
+      "Semáforos.",
+      "Agentes de tránsito.",
+      "Señales transitorias."
+    ],
+    "correctIndex": 2,
+    "law": "Ley 769 de 2002 (Art. 111 - Prelación de las señales)",
+    "explanation": "Orden del Art. 111: 1. Agentes de tránsito, 2. Señales transitorias, 3. Semáforos, 4. Señales verticales, 5. Señales horizontales."
+  },
+  {
+    "id": "PROF-27",
+    "num": 27,
+    "module": "prof_g3",
+    "question": "27. Según el Art. 82 (Código Nacional de Tránsito), el uso del cinturón de seguridad debe ser obligatorio para:",
+    "options": [
+      "Conductor y copiloto.",
+      "Conductor y todos los ocupantes del vehículo.",
+      "Conductor y ocupantes de asientos traseros.",
+      "Solo conductor."
+    ],
+    "correctIndex": 0,
+    "law": "Ley 769 de 2002 (Art. 82) - Clave oficial del taller: A",
+    "explanation": "¡Ojo, pregunta trampa del taller! El profesor marca A ('Conductor y copiloto'), ya que el primer inciso del Art. 82 establece obligatoriedad para conductor y pasajeros delanteros (los traseros aplican a vehículos fabricados desde 2004)."
+  },
+  {
+    "id": "PROF-28",
+    "num": 28,
+    "module": "prof_g3",
+    "question": "28. Las características de la mayoría de las señales preventivas son:",
+    "options": [
+      "Rectangulares, sin borde, fondo azul y pictograma blanco.",
+      "Redondas, borde rojo, fondo blanco y pictograma negro.",
+      "Rombo, borde negro, fondo amarillo y pictograma negro.",
+      "Varias formas, borde negro, fondo naranja y pictograma negro."
+    ],
+    "correctIndex": 2,
+    "law": "Manual de Señalización Vial - Clasificación de señales",
+    "explanation": "Preventivas = Rombo amarillo con borde y pictograma negros. (Azul rectangular = informativa; redonda roja = reglamentaria; naranja = transitoria)."
+  },
+  {
+    "id": "PROF-29",
+    "num": 29,
+    "module": "prof_g3",
+    "question": "29. Según el Código Nacional de Tránsito, ¿cuál es el uso debido de la berma?",
+    "options": [
+      "Parte complementaria de la estructura de la vía utilizada como zona de transición entre la calzada y el andén, destinada al estacionamiento de vehículos.",
+      "Zona de la vía destinada a la circulación de vehículos.",
+      "Tránsito de peatones, semovientes y ocasionalmente estacionamiento de vehículos y tránsito de vehículos de emergencia.",
+      "Parte de la calzada destinada al tránsito de una sola fila de vehículos."
+    ],
+    "correctIndex": 2,
+    "law": "Ley 769 de 2002 (Art. 2 - Definición de Berma)",
+    "explanation": "Definición literal del Art. 2: la berma sirve para peatones, semovientes y ocasionalmente estacionamiento de emergencia y paso de vehículos de emergencia."
+  },
+  {
+    "id": "PROF-30",
+    "num": 30,
+    "module": "prof_g3",
+    "question": "30. Según el Código Nacional de Tránsito, la definición de paso peatonal a nivel es:",
+    "options": [
+      "Puente o túnel diseñado especialmente para que los peatones atraviesen una vía.",
+      "Zona de la calzada delimitada por dispositivos y marcas especiales con destino al cruce de peatones.",
+      "Intersección a un mismo nivel de una calle o carretera con una vía férrea.",
+      "Espacio estrecho y saliente que independiza dos calzadas de una vía."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 (Art. 2 - Paso peatonal a nivel)",
+    "explanation": "A nivel = sobre la calzada (cebra/marcas). A desnivel = puente o túnel (opción A). Separador = opción D. Paso a nivel férreo = opción C."
+  },
+  {
+    "id": "PROF-31",
+    "num": 31,
+    "module": "prof_g4",
+    "question": "31. ¿Quién es la persona competente para imponer un comparendo de tránsito?",
+    "options": [
+      "Los reguladores de movilidad.",
+      "El agente de Policía Nacional.",
+      "El agente de Policía de tránsito.",
+      "El inspector de tránsito."
+    ],
+    "correctIndex": 2,
+    "law": "Ley 769 de 2002 (Art. 3 y 135)",
+    "explanation": "La facultad de imponer comparendos recae en el agente de tránsito o agente de Policía de Tránsito (no cualquier regulador ni cualquier policía sin funciones de tránsito)."
+  },
+  {
+    "id": "PROF-32",
+    "num": 32,
+    "module": "prof_g4",
+    "question": "32. Al momento de la imposición de un comparendo, lo primero que debe hacer la persona es:",
+    "options": [
+      "Pagar el comparendo dentro de los 10 días hábiles.",
+      "Comparecer ante la autoridad de tránsito dentro del término para hacer uso de su derecho a la defensa.",
+      "No pagar el comparendo dentro de los 10 días hábiles.",
+      "Reclamar ante la autoridad de tránsito correspondiente."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 (Art. 135 y 136)",
+    "explanation": "Un comparendo es una orden formal de citación (comparecencia) para presentarse ante la autoridad de tránsito, aceptar con descuento o ejercer su derecho a la defensa."
+  },
+  {
+    "id": "PROF-33",
+    "num": 33,
+    "module": "prof_g4",
+    "question": "33. Al momento de la imposición de un comparendo físico por un agente de tránsito, la persona cuenta con cuánto tiempo para comparecer:",
+    "options": [
+      "10 días hábiles.",
+      "7 días hábiles.",
+      "5 días hábiles.",
+      "3 días hábiles."
+    ],
+    "correctIndex": 2,
+    "law": "Ley 769 de 2002 (Art. 136 - Reducción de la multa y comparecencia)",
+    "explanation": "Para comparendo físico impuesto en vía el plazo de comparecencia (y para acceder al 50 % de descuento con curso) es de 5 días hábiles."
+  },
+  {
+    "id": "PROF-34",
+    "num": 34,
+    "module": "prof_g4",
+    "question": "34. La Ley 1696 del 19 de diciembre de 2013 hace referencia a:",
+    "options": [
+      "Plan Estratégico de Seguridad Vial.",
+      "Procedimiento para imposición de multas.",
+      "Vigencia de la Revisión Técnico-mecánica.",
+      "Sanciones por conducir en estado de embriaguez."
+    ],
+    "correctIndex": 3,
+    "law": "Ley 1696 de 2013",
+    "explanation": "La Ley 1696 de 2013 endureció las sanciones penales y administrativas por conducir bajo el influjo del alcohol u otras sustancias psicoactivas."
+  },
+  {
+    "id": "PROF-35",
+    "num": 35,
+    "module": "prof_g4",
+    "question": "35. Son causales de la suspensión de la licencia de conducción las siguientes faltas, excepto:",
+    "options": [
+      "Por decisión judicial.",
+      "Por conducir en estado de embriaguez.",
+      "Por conducir desnudo.",
+      "Por uso de licencia en estado suspendida."
+    ],
+    "correctIndex": 2,
+    "law": "Ley 769 de 2002 (Art. 26 - Causales de suspensión o cancelación)",
+    "explanation": "Recuerda buscar el 'EXCEPTO': conducir desnudo NO figura en el Art. 26 como causal de suspensión de la licencia."
+  },
+  {
+    "id": "PROF-36",
+    "num": 36,
+    "module": "prof_g4",
+    "question": "36. La imposición de multas, según el Art. 131 (Código Nacional de Tránsito), se cuantifican en términos de:",
+    "options": [
+      "Salarios mínimos mensuales legales vigentes.",
+      "Salarios mínimos diarios legales vigentes.",
+      "Moneda legal vigente.",
+      "Pesos colombianos."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 (Art. 131 literal clásico)",
+    "explanation": "En el texto literal del Art. 131 que evalúa este taller, las multas se expresan en Salarios Mínimos DIARIOS Legales Vigentes (SMDLV), no mensuales."
+  },
+  {
+    "id": "PROF-37",
+    "num": 37,
+    "module": "prof_g4",
+    "question": "37. Son tipos de sanciones de tránsito las siguientes, excepto:",
+    "options": [
+      "Multas.",
+      "Retención preventiva del vehículo.",
+      "Suspensión de la licencia.",
+      "Comparendos."
+    ],
+    "correctIndex": 3,
+    "law": "Ley 769 de 2002 (Art. 122 - Tipos de sanciones)",
+    "explanation": "El comparendo NO es una sanción; es una orden formal de citación. Las sanciones del Art. 122 son amonestación, multa, retención preventiva, suspensión/cancelación de licencia e inmovilización."
+  },
+  {
+    "id": "PROF-38",
+    "num": 38,
+    "module": "prof_g4",
+    "question": "38. El valor de la multa por bloquear las intersecciones con líneas antibloqueo es de:",
+    "options": [
+      "15 SMDLV.",
+      "$382.503.",
+      "30 SMMLV.",
+      "45 SMDLV."
+    ],
+    "correctIndex": 0,
+    "law": "Ley 769 de 2002 (Art. 131 - Infracción tipo C: C32)",
+    "explanation": "Bloquear una calzada o intersección es infracción tipo C, la cual corresponde a 15 salarios mínimos diarios legales vigentes (SMDLV)."
+  },
+  {
+    "id": "PROF-39",
+    "num": 39,
+    "module": "prof_g4",
+    "question": "39. De las siguientes señales de tránsito verticales, no acatar una de ellas genera multa por ser:",
+    "options": [
+      "Informativa.",
+      "Preventiva.",
+      "Reglamentaria.",
+      "Transitoria."
+    ],
+    "correctIndex": 2,
+    "law": "Ley 769 de 2002 (Art. 110 - Clasificación de señales)",
+    "explanation": "Las señales reglamentarias indican obligaciones, limitaciones o prohibiciones expresas; su violación constituye infracción sancionable con multa."
+  },
+  {
+    "id": "PROF-40",
+    "num": 40,
+    "module": "prof_g4",
+    "question": "40. El pasarse un semáforo en rojo genera una multa, excepto en el caso de:",
+    "options": [
+      "Cruce a la izquierda sin señal reglamentaria de prohibido.",
+      "Cruce a la derecha sin señal reglamentaria de prohibido.",
+      "Cruce a la derecha con señal reglamentaria de prohibido.",
+      "Cruce a la izquierda con señal reglamentaria de prohibido."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 (Art. 118 - Parágrafo clásico)",
+    "explanation": "Según el Art. 118 clásico (evaluado en el taller), el giro a la derecha en rojo se permite respetando al peatón, SIEMPRE que no exista señal reglamentaria que lo prohíba."
+  },
+  {
+    "id": "PROF-41",
+    "num": 41,
+    "module": "prof_g4",
+    "question": "41. ¿Qué significa la sigla SOAT?",
+    "options": [
+      "Seguro otorgado ante el tránsito.",
+      "Sistema opcional para atención al tránsito.",
+      "Seguro Obligatorio de Accidentes de Tránsito.",
+      "Sistema obligatorio para atención al tránsito."
+    ],
+    "correctIndex": 2,
+    "law": "Ley 769 de 2002 (Art. 42)",
+    "explanation": "SOAT = Seguro Obligatorio de Accidentes de Tránsito."
+  },
+  {
+    "id": "PROF-42",
+    "num": 42,
+    "module": "prof_g4",
+    "question": "42. El artículo 30 de la Ley 769 de 2002 hace referencia a:",
+    "options": [
+      "Primera revisión técnico-mecánica de los vehículos automotores.",
+      "Causales de suspensión de la licencia de conducción.",
+      "Normas de comportamiento.",
+      "Equipos de prevención y seguridad."
+    ],
+    "correctIndex": 3,
+    "law": "Ley 769 de 2002 (Art. 30)",
+    "explanation": "El Art. 30 regula el equipo de prevención y seguridad (kit de carretera: gato, cruceta, señales triangulares, botiquín, extintor, tacos, caja de herramienta, llanta de repuesto y linterna)."
+  },
+  {
+    "id": "PROF-43",
+    "num": 43,
+    "module": "prof_g4",
+    "question": "43. La categoría A2 nos autoriza para conducir vehículos de qué tipo:",
+    "options": [
+      "Camiones rígidos, buses y busetas.",
+      "Motocicletas, mototriciclos, motocarros y automóviles con cilindraje superior a 125 cc.",
+      "Motocicletas, motociclos y mototriciclos de cilindraje superior a 125 cc.",
+      "Automóviles, camionetas y microbuses de servicio público."
+    ],
+    "correctIndex": 2,
+    "law": "Resolución 1500 de 2005 (Categoría A2)",
+    "explanation": "¡Tu categoría! A2 autoriza motocicletas, motociclos y mototriciclos de cilindraje superior a 125 cc (y también los de A1). Nunca incluye automóviles ni motocarros."
+  },
+  {
+    "id": "PROF-44",
+    "num": 44,
+    "module": "prof_g4",
+    "question": "44. Según el Art. 22 (Código Nacional de Tránsito), la licencia de conducción A1 y A2 vence respectivamente:",
+    "options": [
+      "Cada 5 años y 3 años.",
+      "Cada 3 años y 2 años.",
+      "Cada 10 años ambas.",
+      "No vence para A1 y A2: 5 años."
+    ],
+    "correctIndex": 2,
+    "law": "Ley 769 de 2002 (Art. 22, mod. Decreto 019 de 2012)",
+    "explanation": "Tanto A1 como A2 son licencias de servicio particular, por lo que ambas vencen cada 10 años para menores de 60 años."
+  },
+  {
+    "id": "PROF-45",
+    "num": 45,
+    "module": "prof_g4",
+    "question": "45. El SOAT es el seguro obligatorio de accidentes de tránsito. ¿Cuál es la cobertura de la póliza de seguro?",
+    "options": [
+      "Cubre los daños ocasionados en el accidente de tránsito, tanto materiales como a las personas víctimas del siniestro.",
+      "Cubre los daños materiales de los vehículos involucrados en el accidente de tránsito.",
+      "Cubre el traslado, atención médica, hospitalaria, farmacéutica y gastos funerarios de las personas involucradas en el accidente de tránsito.",
+      "Cubre los daños físicos, psicológicos, materiales y de responsabilidad civil de las personas involucradas en el accidente de tránsito."
+    ],
+    "correctIndex": 2,
+    "law": "Ley 769 de 2002 (Art. 42) / Decreto 663 de 1993",
+    "explanation": "Recuerda: el SOAT SOLO cubre a las PERSONAS (atención médica, traslado, incapacidad y gastos funerarios). Descarta de inmediato cualquier opción que diga 'daños materiales'."
+  },
+  {
+    "id": "PROF-46",
+    "num": 46,
+    "module": "prof_g4",
+    "question": "46. Cuando usted conduce por las noches y se aproxima a un vehículo que viene en sentido contrario con las luces encendidas, usted como conductor debe:",
+    "options": [
+      "Mirar con cuidado directamente a las luces delanteras del vehículo que se aproxima.",
+      "Apagar las luces para observar mejor el carril que ocupa.",
+      "No mirar a los faros del vehículo, mantener su derecha y observar el borde derecho de la vía.",
+      "Poner las luces intensas para que su vehículo sea más fácilmente visto por el otro conductor."
+    ],
+    "correctIndex": 2,
+    "law": "Conducción Nocturna Segura - Módulo Teórico",
+    "explanation": "Evita el encandilamiento desviando la vista hacia la línea del borde derecho de la calzada y manteniendo tu derecha."
+  },
+  {
+    "id": "PROF-47",
+    "num": 47,
+    "module": "prof_g4",
+    "question": "47. Al llegar a una intersección regulada por un agente de tránsito y este se encuentra de frente o de espalda, ¿qué señal representa el agente en ese momento?",
+    "options": [
+      "Luz roja de un semáforo.",
+      "Un pare.",
+      "Luz amarilla de un semáforo.",
+      "Un ceda el paso."
+    ],
+    "correctIndex": 0,
+    "law": "Ley 769 de 2002 (Art. 116 - Señales corporales de los agentes)",
+    "explanation": "Según el Art. 116: de frente o espalda = luz ROJA (prohibido avanzar); de perfil/costado = luz VERDE (vía libre); con los brazos en ángulo/arriba = luz AMARILLA (prevención)."
+  },
+  {
+    "id": "PROF-48",
+    "num": 48,
+    "module": "prof_g4",
+    "question": "48. Lo primero que debe hacer usted ante la ocurrencia de un accidente de tránsito con personas lesionadas es:",
+    "options": [
+      "Suministrar medicamentos que lleva en su botiquín.",
+      "Retirar del sitio a los lesionados, trasladándolos a un centro médico.",
+      "Activar el plan de emergencia, realizando una llamada.",
+      "Atender a los lesionados del accidente."
+    ],
+    "correctIndex": 2,
+    "law": "Protocolo de Atención de Emergencias (123 / PAS)",
+    "explanation": "Nunca mediques ni muevas heridos sin capacitación médica; lo primero en las opciones del examen es activar la cadena de emergencia llamando a la línea de atención (123)."
+  },
+  {
+    "id": "PROF-49",
+    "num": 49,
+    "module": "prof_g4",
+    "question": "49. La revisión preoperacional del vehículo consta de 4 etapas que son:",
+    "options": [
+      "Revisión interna del vehículo, revisión de aceite de motor, llantas, revisión de equipo de emergencia y revisión de extintor.",
+      "Revisión de parte interna del vehículo, SOAT, tarjeta de propiedad, llantas, revisión de carrocería y suspensión.",
+      "Revisión de la parte externa del vehículo, niveles de fluidos, revisión de posición visoespacial y revisión de documentación y equipo de emergencia y seguridad.",
+      "Revisión externa del vehículo, revisión de parte interna, revisión de frenos, aceite de motor, transmisión y revisión de equipo de emergencia y seguridad."
+    ],
+    "correctIndex": 2,
+    "law": "Inspección Preoperacional - Módulo CEA",
+    "explanation": "Memoriza las 4 palabras clave exactas del taller: 1) Parte externa, 2) Niveles de fluidos, 3) Posición visoespacial, 4) Documentación y equipo de emergencia y seguridad."
+  },
+  {
+    "id": "PROF-50",
+    "num": 50,
+    "module": "prof_g4",
+    "question": "50. Según el Código Nacional de Tránsito en su Art. 2, ¿qué es un conductor?",
+    "options": [
+      "Es la persona que opera un vehículo.",
+      "Es la persona que conduce un vehículo de forma correcta siguiendo las señales de tránsito.",
+      "Es la persona que maneja un vehículo en una vía pública o privada.",
+      "Es la persona habilitada y capacitada técnica y teóricamente para operar un vehículo."
+    ],
+    "correctIndex": 3,
+    "law": "Ley 769 de 2002 (Art. 2 - Definición de Conductor)",
+    "explanation": "Es la misma definición literal de la pregunta #20: persona habilitada y capacitada técnica y teóricamente para operar un vehículo."
+  }
+]

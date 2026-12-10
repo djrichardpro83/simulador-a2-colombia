@@ -1,7 +1,7 @@
 {
-  "name": "Simulador Examen A2 Colombia (CALE 2026)",
+  "name": "Simulador A2 · Taller del Profesor + CALE",
   "short_name": "Simulador A2",
-  "description": "Simulador offline del examen teórico de conducción categoría A2 en Colombia con evaluación dual CALE 80%+80%.",
+  "description": "50 preguntas exactas del Taller del Profesor + 100 preguntas CALE 2026 offline.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0f172a",
