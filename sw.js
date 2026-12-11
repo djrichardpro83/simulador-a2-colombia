@@ -1,17 +1,17 @@
-const CACHE_NAME = "simulador-a2-colombia-v6-blindado";
+const CACHE_NAME = "simulador-a2-colombia-v7-prod";
 const ASSETS = [
   "./",
   "./index.html",
   "./icon.svg",
+  "./assets/icon-192.png",
+  "./assets/icon-512.png",
+  "./assets/apple-touch-icon.png",
   "./css/styles.css",
   "./js/signals.js",
   "./js/app.js",
   "./data/legal_questions.json",
-  "./data/legal_questions.js",
   "./data/professor_questions.json",
-  "./data/professor_questions.js",
   "./data/questions.json",
-  "./data/questions.js",
   "./manifest.json"
 ];
 
@@ -30,10 +30,11 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
   event.respondWith(
     fetch(event.request)
       .then((res) => {
-        if (res && res.status === 200 && event.request.method === "GET") {
+        if (res && res.status === 200) {
           const clone = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         }

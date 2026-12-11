@@ -1,17 +1,34 @@
 {
-  "name": "Simulador A2 · v6 Blindado Final (226 preg.)",
+  "id": "./",
+  "name": "Simulador Examen Teórico A2 Colombia · v7",
   "short_name": "Simulador A2",
-  "description": "226 preguntas auditadas: 4 Fallos CEA + Marco Legal (44), Taller del Profesor remarcado (50) y CALE + Señales/A2 (132).",
+  "description": "226 preguntas auditadas (44 Marco Legal Ley 769, 50 Taller Profesor, 132 CALE) y 22 señales viales SVG con soporte offline.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#0f172a",
   "lang": "es-CO",
+  "categories": [
+    "education"
+  ],
   "icons": [
     {
       "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]

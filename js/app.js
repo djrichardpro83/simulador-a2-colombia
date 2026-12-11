@@ -1,10 +1,23 @@
-// Simulador Teórico A2 Colombia · v4 Edición Revancha CEA
-// Incluye: Marco Legal (32 artículos Ley 769), Simulacro Ponderado CEA (Alta 3.75% / Media 2.5% / Baja 1.25%),
-// Taller del Profesor (50 exactas) y Banco CALE 2026 (100).
+// Simulador Teórico A2 Colombia · v7 Producción
+// Cero doble carga JS/JSON, cero estilos inline (CSP strict), History API móvil, <dialog> accesible y restaurador completo de respaldo.
 
 (() => {
-  const STORAGE_KEY = "simulador_a2_colombia_v6_state";
-  const CUSTOM_Q_KEY = "simulador_a2_colombia_v6_custom_questions";
+  const STORAGE_KEY = "simulador_a2_colombia_v7_state";
+  const CUSTOM_Q_KEY = "simulador_a2_colombia_v7_custom_questions";
+  const LEGACY_STATE_KEYS = [
+    "simulador_a2_colombia_v6_state",
+    "simulador_a2_colombia_v5_state",
+    "simulador_a2_colombia_v4_state",
+    "simulador_a2_colombia_v3_state"
+  ];
+  const LEGACY_CUSTOM_KEYS = [
+    "simulador_a2_colombia_v6_custom_questions",
+    "simulador_a2_colombia_v5_custom_questions",
+    "simulador_a2_colombia_v4_custom_questions",
+    "simulador_a2_colombia_v3_custom_questions"
+  ];
+
+  const FONT_STEPS = [90, 100, 110, 120, 130];
 
   const CALE_MODULE_META = {
     actitudes: { label: "Actitudes y Convivencia", caleCount: 12, group: "actitudes" },
@@ -22,16 +35,24 @@
   };
 
   const LEGAL_GROUP_META = {
-    leg_base:       { label: "Marco Legal · Base, Autoridades y Licencias" },
-    leg_circulacion:{ label: "Marco Legal · Comportamiento y Carriles" },
-    leg_moto_luces: { label: "Marco Legal · Motos, Luces y Señales" },
-    leg_sanciones:  { label: "Marco Legal · Sanciones y Alcoholemia" }
+    leg_base:        { label: "Marco Legal · Base, Autoridades y Licencias" },
+    leg_circulacion: { label: "Marco Legal · Comportamiento y Carriles" },
+    leg_moto_luces:  { label: "Marco Legal · Motos, Luces y Señales" },
+    leg_sanciones:   { label: "Marco Legal · Sanciones y Alcoholemia" }
   };
 
   const DIFF_WEIGHTS = {
     alta:  { label: "Alta · 3.75 %",  weight: 3.75, pill: "pill-danger" },
     media: { label: "Media · 2.50 %", weight: 2.50, pill: "pill-warning" },
     baja:  { label: "Baja · 1.25 %",  weight: 1.25, pill: "pill-primary" }
+  };
+
+  const VIEW_HASH_MAP = {
+    "view-home": "home",
+    "view-quiz": "quiz",
+    "view-results": "results",
+    "view-cheatsheet": "cheatsheet",
+    "view-signals": "signals"
   };
 
   let legalQuestions = [];
@@ -53,6 +74,8 @@
   let session = null;
   let timerInterval = null;
   let currentCheatMode = "legal";
+  let currentViewId = "view-home";
+  let dialogOpen = false;
   const $ = (id) => document.getElementById(id);
 
   function shuffle(array) {
@@ -82,28 +105,129 @@
     return LEGAL_GROUP_META[key]?.label || PROF_GROUP_META[key]?.label || CALE_MODULE_META[key]?.label || key;
   }
 
+  function showHomeAlert(message) {
+    const el = $("home-alert");
+    if (!el) return;
+    if (!message) {
+      el.textContent = "";
+      el.classList.add("hidden");
+      return;
+    }
+    el.textContent = message;
+    el.classList.remove("hidden");
+  }
+
+  // ---------- Modal accesible (<dialog>) ----------
+  function openDialog({ title, message, confirmText = "Aceptar", cancelText = "Cancelar", showCancel = true, danger = false }) {
+    return new Promise((resolve) => {
+      const dlg = $("app-dialog");
+      const titleEl = $("dialog-title");
+      const msgEl = $("dialog-message");
+      const btnConfirm = $("dialog-confirm");
+      const btnCancel = $("dialog-cancel");
+
+      titleEl.textContent = title;
+      msgEl.textContent = message;
+      btnConfirm.textContent = confirmText;
+      btnConfirm.className = `btn ${danger ? "btn-danger" : "btn-primary"}`;
+      btnCancel.textContent = cancelText;
+      btnCancel.classList.toggle("hidden", !showCancel);
+
+      const cleanup = (result) => {
+        dialogOpen = false;
+        btnConfirm.removeEventListener("click", onConfirm);
+        btnCancel.removeEventListener("click", onCancel);
+        dlg.removeEventListener("cancel", onNativeCancel);
+        if (dlg.open) dlg.close();
+        resolve(result);
+      };
+
+      const onConfirm = () => cleanup(true);
+      const onCancel = () => cleanup(false);
+      const onNativeCancel = (e) => {
+        e.preventDefault();
+        cleanup(false);
+      };
+
+      btnConfirm.addEventListener("click", onConfirm);
+      btnCancel.addEventListener("click", onCancel);
+      dlg.addEventListener("cancel", onNativeCancel);
+
+      dialogOpen = true;
+      if (typeof dlg.showModal === "function") dlg.showModal();
+      else dlg.setAttribute("open", "");
+      btnConfirm.focus();
+    });
+  }
+
+  function confirmAction(title, message, confirmText = "Confirmar", danger = false) {
+    return openDialog({ title, message, confirmText, cancelText: "Cancelar", showCancel: true, danger });
+  }
+
+  function notifyAction(title, message) {
+    return openDialog({ title, message, confirmText: "Entendido", showCancel: false });
+  }
+
+  // ---------- Persistencia segura ----------
+  function detectDefaultTheme() {
+    try {
+      if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+        return "light";
+      }
+    } catch {
+      // fallback dark
+    }
+    return "dark";
+  }
+
+  function normalizeFontScale(rawScale) {
+    const pct = Math.round((Number(rawScale) || 1) * 100);
+    let closest = 100;
+    let minDiff = Infinity;
+    for (const step of FONT_STEPS) {
+      const d = Math.abs(step - pct);
+      if (d < minDiff) { minDiff = d; closest = step; }
+    }
+    return closest / 100;
+  }
+
   function loadPersistence() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("simulador_a2_colombia_v5_state") || localStorage.getItem("simulador_a2_colombia_v4_state") || localStorage.getItem("simulador_a2_colombia_v3_state");
+      let raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        for (const k of LEGACY_STATE_KEYS) {
+          raw = localStorage.getItem(k);
+          if (raw) break;
+        }
+      }
       if (raw) {
         const parsed = JSON.parse(raw);
         userState = {
-          theme: parsed.theme || "dark",
-          fontScale: Number(parsed.fontScale) || 1,
+          theme: parsed.theme === "light" || parsed.theme === "dark" ? parsed.theme : detectDefaultTheme(),
+          fontScale: normalizeFontScale(parsed.fontScale),
           shuffleProfOptions: typeof parsed.shuffleProfOptions === "boolean" ? parsed.shuffleProfOptions : true,
-          legalWrongQueue: parsed.legalWrongQueue || {},
-          profWrongQueue: parsed.profWrongQueue || {},
-          caleWrongQueue: parsed.caleWrongQueue || {},
+          legalWrongQueue: parsed.legalWrongQueue && typeof parsed.legalWrongQueue === "object" ? parsed.legalWrongQueue : {},
+          profWrongQueue: parsed.profWrongQueue && typeof parsed.profWrongQueue === "object" ? parsed.profWrongQueue : {},
+          caleWrongQueue: parsed.caleWrongQueue && typeof parsed.caleWrongQueue === "object" ? parsed.caleWrongQueue : {},
           history: Array.isArray(parsed.history) ? parsed.history : []
         };
+      } else {
+        userState.theme = detectDefaultTheme();
       }
-      const rawCustom = localStorage.getItem(CUSTOM_Q_KEY) || localStorage.getItem("simulador_a2_colombia_v5_custom_questions") || localStorage.getItem("simulador_a2_colombia_v4_custom_questions") || localStorage.getItem("simulador_a2_colombia_v3_custom_questions");
+
+      let rawCustom = localStorage.getItem(CUSTOM_Q_KEY);
+      if (!rawCustom) {
+        for (const k of LEGACY_CUSTOM_KEYS) {
+          rawCustom = localStorage.getItem(k);
+          if (rawCustom) break;
+        }
+      }
       if (rawCustom) {
         const parsedCustom = JSON.parse(rawCustom);
         if (Array.isArray(parsedCustom)) customQuestions = parsedCustom;
       }
     } catch (err) {
-      console.warn("No se pudo leer localStorage:", err);
+      showHomeAlert("Aviso: no se pudo leer tu almacenamiento local (modo privado o datos dañados). Tu sesión funcionará igual, pero exporta un respaldo si quieres conservar cambios.");
     }
   }
 
@@ -111,14 +235,21 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(userState));
       localStorage.setItem(CUSTOM_Q_KEY, JSON.stringify(customQuestions));
-    } catch (err) {
-      console.warn("No se pudo guardar en localStorage:", err);
+    } catch {
+      showHomeAlert("No se pudo guardar en almacenamiento local (cuota llena o modo privado). Usa 'Exportar respaldo' para no perder tu progreso.");
     }
   }
 
   function applyVisualPrefs() {
     document.documentElement.setAttribute("data-theme", userState.theme);
-    document.documentElement.style.setProperty("--font-scale", String(userState.fontScale));
+    const scalePct = Math.round(normalizeFontScale(userState.fontScale) * 100);
+    document.documentElement.setAttribute("data-font-scale", String(scalePct));
+
+    const metaTheme = $("meta-theme-color");
+    if (metaTheme) {
+      metaTheme.setAttribute("content", userState.theme === "dark" ? "#0f172a" : "#f1f5f9");
+    }
+
     const btnTheme = $("btn-theme");
     if (btnTheme) btnTheme.textContent = userState.theme === "dark" ? "☀️ Claro" : "🌙 Oscuro";
     const chk = $("chk-prof-shuffle-opts");
@@ -158,13 +289,29 @@
     savePersistence();
   }
 
-  function showView(viewId) {
-    ["view-home", "view-quiz", "view-results", "view-signals", "view-cheatsheet"].forEach((id) => {
+  // ---------- Navegación + History API (Android Back friendly) ----------
+  function showView(viewId, { pushHistory = true } = {}) {
+    currentViewId = viewId;
+    ["view-home", "view-quiz", "view-results", "view-cheatsheet", "view-signals"].forEach((id) => {
       const el = $(id);
       if (el) el.classList.toggle("hidden", id !== viewId);
     });
     if (viewId !== "view-quiz") stopTimer();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    if (pushHistory && window.history && typeof window.history.pushState === "function") {
+      const slug = VIEW_HASH_MAP[viewId] || "home";
+      const targetHash = `#${slug}`;
+      if (location.hash !== targetHash) {
+        try {
+          window.history.pushState({ viewId }, "", targetHash);
+        } catch {
+          // ignore on restricted file:// origins
+        }
+      }
+    }
+
+    const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
   }
 
   function stopTimer() {
@@ -197,6 +344,7 @@
     const newCount = legalQuestions.filter((q) => q.isNewV6).length + allCaleQuestions.filter((q) => q.isNewV6).length;
     const btnNew = $("btn-new-v6");
     if (btnNew) btnNew.textContent = `✨ Solo las ${newCount} nuevas (Señales + A2)`;
+
     $("stat-legal-wrong").textContent = `${legalWrongIds.length}`;
     $("stat-legal-wrong-note").textContent = legalWrongIds.length
       ? "Salen tras 2 aciertos seguidos"
@@ -240,8 +388,10 @@
       profChips.appendChild(btn);
     });
 
-    // CALE
+    // CALE dinámico (sin cifras viejas)
     $("stat-bank").textContent = `${allCaleQuestions.length}`;
+    $("cale-bank-copy-count").textContent = `${allCaleQuestions.length}`;
+    $("btn-start-all").textContent = `${allCaleQuestions.length} Completas`;
     $("stat-last-cale").textContent = lastCale ? `${lastCale.grade.toFixed(1)} / 5.0` : "—";
     $("stat-last-cale-note").textContent = lastCale
       ? (lastCale.calePassed ? "APROBADO CALE" : "REPROBADO CALE")
@@ -268,7 +418,7 @@
     // Historial
     const histEl = $("history-list");
     if (!userState.history.length) {
-      histEl.innerHTML = `<p style="color:var(--text-muted); margin:0;">Aún no hay sesiones registradas en v4. Arranca blindando Marco Legal (32 artículos) o lanza el Simulacro Revancha CEA.</p>`;
+      histEl.innerHTML = `<p class="empty-note">Aún no hay sesiones registradas. Arranca blindando Marco Legal (44 artículos) o lanza el Examen Blindado CEA.</p>`;
     } else {
       const recent = userState.history.slice(-7).reverse();
       histEl.innerHTML = recent.map((h) => {
@@ -283,12 +433,12 @@
           badge = `<span class="pill ${h.calePassed ? "pill-success" : "pill-danger"}">${h.calePassed ? "APROBADO CALE" : "REPROBADO CALE"}</span>`;
         }
         return `
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; padding:0.6rem 0; border-bottom:1px solid var(--border);">
+          <div class="list-row">
             <div>
               ${badge}
-              <span style="margin-left:0.5rem; font-weight:700;">${h.correct}/${h.total} (${h.pct}%) · Nota ${h.grade.toFixed(1)}</span>
+              <span class="history-score">${h.correct}/${h.total} (${h.pct}%) · Nota ${Number(h.grade).toFixed(1)}</span>
             </div>
-            <span style="font-size:0.82rem; color:var(--text-muted);">${escapeHtml(h.date)}</span>
+            <span class="history-date">${escapeHtml(h.date)}</span>
           </div>
         `;
       }).join("");
@@ -347,21 +497,14 @@
     beginSession();
   }
 
-  // Simulacro Revancha CEA: 40 preguntas con ponderación exacta de Aulapp
-  // 10 Alta (3.75% = 37.5%) + 20 Media (2.5% = 50.0%) + 10 Baja (1.25% = 12.5%) = 100.0%
-  // Mezcla real: 12 Marco Legal (incluyendo siempre al menos 2 de los 4 fallos) + 16 Taller Profe + 12 CALE
   function startCeaRevanchaExam() {
-    // Siempre incluye tus 4 fallos reales del CEA (Art. 96, 152, 68, 86) + 8 más de Marco Legal = 12
     const fourRealFails = legalQuestions.slice(0, 4);
     const otherLegal = shuffle(legalQuestions.slice(4)).slice(0, 8);
-    const legalPick = shuffle(fourRealFails.concat(otherLegal)); // 12 Marco Legal
+    const legalPick = shuffle(fourRealFails.concat(otherLegal));
 
-    // Remarca fuerte el Taller del Profesor: 18 de las 40 preguntas
-    const profPick = shuffle(professorQuestions).slice(0, 18); // 18 Taller Profe
-    const calePick = shuffle(allCaleQuestions).slice(0, 10);   // 10 CALE + Refuerzo/Señales
+    const profPick = shuffle(professorQuestions).slice(0, 18);
+    const calePick = shuffle(allCaleQuestions).slice(0, 10);
 
-    // Asignar 10 Alta (3.75%), 20 Media (2.5%), 10 Baja (1.25%) = 100.0 % exacto
-    // Legal: 6 Alta, 2 Media, 4 Baja | Profe: 2 Alta, 13 Media, 3 Baja | CALE: 2 Alta, 5 Media, 3 Baja
     const combined = [];
     legalPick.forEach((q, idx) => {
       const diff = idx < 6 ? "alta" : (idx < 8 ? "media" : "baja");
@@ -421,8 +564,8 @@
     session = {
       bank: "cea_mix",
       mode: "study",
-      shortLabel: `Nuevas v6 (${pool.length})`,
-      title: `Último Refuerzo v6 · Señales + Infracciones A2 (${pool.length} preguntas)`,
+      shortLabel: `Nuevas (${pool.length})`,
+      title: `Último Refuerzo · Señales + Infracciones A2 (${pool.length} preguntas)`,
       immediateFeedback: true,
       weighted: false,
       questions: pool,
@@ -494,7 +637,7 @@
     beginSession();
   }
 
-  // ---------- MODOS CALE (100) ----------
+  // ---------- MODOS CALE ----------
   function startCaleExam() {
     let selected = [];
     Object.entries(CALE_MODULE_META).forEach(([modKey, meta]) => {
@@ -583,7 +726,9 @@
     const answered = chosen !== null;
 
     $("quiz-counter").textContent = `Pregunta ${idx + 1} de ${total}`;
-    $("quiz-progress-fill").style.width = `${((idx + 1) / total) * 100}%`;
+    const progressEl = $("quiz-progress");
+    progressEl.max = total;
+    progressEl.value = idx + 1;
 
     const qBank = inferBankById(q.id);
     const modPill = $("quiz-module-pill");
@@ -666,11 +811,12 @@
         : "";
       fb.innerHTML = `
         <strong>${isOk ? "✅ ¡Correcto!" : "❌ Respuesta incorrecta"}</strong>${escapeHtml(extraMastery)}
-        <p style="margin:0.45rem 0 0;">${escapeHtml(q.explanation)}</p>
+        <p class="feedback-text">${escapeHtml(q.explanation)}</p>
         <div class="feedback-law">Referencia: ${escapeHtml(q.law)}</div>
       `;
       fb.classList.remove("hidden");
     } else {
+      fb.innerHTML = "";
       fb.classList.add("hidden");
     }
 
@@ -691,16 +837,22 @@
     renderQuestion();
   }
 
-  function finishSession(autoByTimeout = false) {
-    stopTimer();
-    const total = session.questions.length;
-
+  async function finishSession(autoByTimeout = false) {
+    if (!session) return;
     if (!autoByTimeout && !session.immediateFeedback) {
       const unanswered = session.answers.filter((a) => a === null).length;
       if (unanswered > 0) {
-        if (!confirm(`Tienes ${unanswered} pregunta(s) sin responder. ¿Finalizar y calificar ahora?`)) return;
+        const ok = await confirmAction(
+          "Preguntas sin responder",
+          `Tienes ${unanswered} pregunta(s) sin responder. ¿Deseas finalizar y calificar el simulacro ahora?`,
+          "Finalizar y calificar"
+        );
+        if (!ok) return;
       }
     }
+
+    stopTimer();
+    const total = session.questions.length;
 
     let correctTotal = 0;
     let weightedEarned = 0;
@@ -796,8 +948,8 @@
     }
 
     banner.innerHTML = `
-      <h2 style="margin:0 0 0.35rem;">${passed ? "✅ ¡APROBADO!" : "❌ SIGUE PULIENDO"} · ${pct}% (Nota ${grade.toFixed(1)} / 5.0)</h2>
-      <p style="margin:0;">${escapeHtml(desc)}</p>
+      <h2 class="verdict-title">${passed ? "✅ ¡APROBADO!" : "❌ SIGUE PULIENDO"} · ${pct}% (Nota ${grade.toFixed(1)} / 5.0)</h2>
+      <p class="verdict-desc">${escapeHtml(desc)}</p>
     `;
 
     const dualEl = $("results-dual-cale");
@@ -806,14 +958,14 @@
       dualEl.innerHTML = `
         <div class="cale-block ${legalPct >= 80 ? "pass" : "fail"}">
           <span class="pill ${legalPct >= 80 ? "pill-success" : "pill-danger"}">${legalPct >= 80 ? "MARCO LEGAL OK ≥80%" : "ALERTA MARCO LEGAL <80%"}</span>
-          <h3 style="margin:0.45rem 0 0.2rem;">Marco Legal (Artículos)</h3>
-          <div style="font-size:1.5rem; font-weight:900;">${legalOk} / ${legalTotal} (${legalPct} %)</div>
+          <h3 class="cale-block-title">Marco Legal (Artículos)</h3>
+          <div class="cale-block-score">${legalOk} / ${legalTotal} (${legalPct} %)</div>
         </div>
         <div class="cale-block ${pct >= 90 ? "pass" : "fail"}">
           <span class="pill ${pct >= 90 ? "pill-success" : "pill-danger"}">${pct >= 90 ? "PONDERADO OK ≥90%" : "PONDERADO <90%"}</span>
-          <h3 style="margin:0.45rem 0 0.2rem;">Puntaje Ponderado CEA</h3>
-          <div style="font-size:1.5rem; font-weight:900;">${pct} % (${correctTotal}/${total})</div>
-          <div style="font-size:0.8rem; color:var(--text-muted);">Resto del examen: ${restOk}/${restTotal} (${restPct}%)</div>
+          <h3 class="cale-block-title">Puntaje Ponderado CEA</h3>
+          <div class="cale-block-score">${pct} % (${correctTotal}/${total})</div>
+          <div class="cale-block-sub">Resto del examen: ${restOk}/${restTotal} (${restPct}%)</div>
         </div>
       `;
     } else if (session.mode === "cale" && actTotal > 0 && conTotal > 0) {
@@ -821,13 +973,13 @@
       dualEl.innerHTML = `
         <div class="cale-block ${actPct >= 80 ? "pass" : "fail"}">
           <span class="pill ${actPct >= 80 ? "pill-success" : "pill-danger"}">${actPct >= 80 ? "CUMPLE ≥80%" : "NO CUMPLE <80%"}</span>
-          <h3 style="margin:0.45rem 0 0.2rem;">Actitudes</h3>
-          <div style="font-size:1.5rem; font-weight:900;">${actCorrect} / ${actTotal} (${actPct} %)</div>
+          <h3 class="cale-block-title">Actitudes</h3>
+          <div class="cale-block-score">${actCorrect} / ${actTotal} (${actPct} %)</div>
         </div>
         <div class="cale-block ${conPct >= 80 ? "pass" : "fail"}">
           <span class="pill ${conPct >= 80 ? "pill-success" : "pill-danger"}">${conPct >= 80 ? "CUMPLE ≥80%" : "NO CUMPLE <80%"}</span>
-          <h3 style="margin:0.45rem 0 0.2rem;">Conocimientos</h3>
-          <div style="font-size:1.5rem; font-weight:900;">${conCorrect} / ${conTotal} (${conPct} %)</div>
+          <h3 class="cale-block-title">Conocimientos</h3>
+          <div class="cale-block-score">${conCorrect} / ${conTotal} (${conPct} %)</div>
         </div>
       `;
     } else {
@@ -837,7 +989,7 @@
     $("results-modules").innerHTML = Object.entries(modStats).map(([key, st]) => {
       const mPct = Math.round((st.ok / st.total) * 100);
       return `
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; padding:0.55rem 0; border-bottom:1px solid var(--border);">
+        <div class="list-row">
           <strong>${escapeHtml(getModuleLabel(key))}</strong>
           <span class="pill ${mPct >= 80 ? "pill-success" : "pill-warning"}">${st.ok}/${st.total} (${mPct} %)</span>
         </div>
@@ -846,21 +998,21 @@
 
     const errEl = $("results-errors");
     if (!failedItems.length) {
-      errEl.innerHTML = `<p style="color:var(--success); font-weight:700;">¡Puntaje perfecto! Cero fallos en esta sesión.</p>`;
+      errEl.innerHTML = `<p class="perfect-note">¡Puntaje perfecto! Cero fallos en esta sesión.</p>`;
     } else {
       errEl.innerHTML = failedItems.map(({ q, chosen }) => {
         const userAns = chosen !== null ? q.shuffledOptions[chosen] : "Sin responder";
         const rightAns = q.shuffledOptions[q.shuffledCorrectIndex];
         const diffTag = (session.weighted && q.difficulty && DIFF_WEIGHTS[q.difficulty])
-          ? `<span class="pill ${DIFF_WEIGHTS[q.difficulty].pill}" style="margin-bottom:0.4rem;">${DIFF_WEIGHTS[q.difficulty].label}</span>`
+          ? `<div class="review-diff-wrap"><span class="pill ${DIFF_WEIGHTS[q.difficulty].pill}">${DIFF_WEIGHTS[q.difficulty].label}</span></div>`
           : "";
         return `
           <div class="review-item">
             ${diffTag}
-            <div style="font-weight:700; margin-bottom:0.4rem;">${escapeHtml(q.question)}</div>
-            <div style="color:var(--danger); font-size:0.9rem;">Tu respuesta: ${escapeHtml(userAns)}</div>
-            <div style="color:var(--success); font-size:0.9rem; font-weight:700;">Correcta: ${escapeHtml(rightAns)}</div>
-            <p style="margin:0.4rem 0 0.2rem; font-size:0.9rem;">${escapeHtml(q.explanation)}</p>
+            <div class="review-q">${escapeHtml(q.question)}</div>
+            <div class="review-user">Tu respuesta: ${escapeHtml(userAns)}</div>
+            <div class="review-right">Correcta: ${escapeHtml(rightAns)}</div>
+            <p class="review-exp">${escapeHtml(q.explanation)}</p>
             <div class="feedback-law">${escapeHtml(q.law)}</div>
           </div>
         `;
@@ -868,6 +1020,7 @@
     }
 
     const lastBank = session.bank;
+    session = null;
     $("btn-results-retry-wrong").onclick = () => {
       if (Object.keys(userState.legalWrongQueue).length > 0 && (lastBank === "legal" || lastBank === "cea_mix")) {
         startLegalWrongReview();
@@ -884,15 +1037,15 @@
     renderHome();
   }
 
-  // ---------- Hoja de Repaso Rápido (Artículos Ley 769 o 50 del Profesor) ----------
+  // ---------- Hoja de Repaso Rápido ----------
   function openCheatSheet(mode) {
     currentCheatMode = mode;
     $("cheat-search-input").value = "";
     if (mode === "legal") {
-      $("cheat-title").textContent = "Mapa Rápido · 44 Artículos y Reglas Ley 769 (Marco Legal)";
+      $("cheat-title").textContent = `Mapa Rápido · ${legalQuestions.length} Artículos y Reglas Ley 769 (Marco Legal)`;
       $("cheat-sub").textContent = "Busca por número (ej. 96, 152, 68, 86) o palabra clave (carriles, luces, alcoholemia)";
     } else {
-      $("cheat-title").textContent = "Hoja de Repaso Rápido · 50 del Profesor";
+      $("cheat-title").textContent = `Hoja de Repaso Rápido · ${professorQuestions.length} del Profesor`;
       $("cheat-sub").textContent = "Lectura veloz con respuesta subrayada y alertas de trampa";
     }
     renderCheatSheet("");
@@ -919,12 +1072,12 @@
       return `
         <div class="cheat-item">
           <span class="pill ${badgeClass}">${escapeHtml(badgeLabel)}</span>
-          <div style="font-weight:700; margin-top:0.4rem;">${escapeHtml(q.question)}</div>
+          <div class="cheat-q">${escapeHtml(q.question)}</div>
           <div class="cheat-ans">${currentCheatMode === "legal" ? "✅ " : `${letters[q.correctIndex]}. `}${escapeHtml(q.options[q.correctIndex])}</div>
-          <div style="font-size:0.86rem; color:var(--text-muted); margin-top:0.4rem;">${escapeHtml(q.explanation)}</div>
+          <div class="cheat-exp">${escapeHtml(q.explanation)}</div>
         </div>
       `;
-    }).join("") || `<p style="color:var(--text-muted);">Sin coincidencias para "${escapeHtml(filterText)}".</p>`;
+    }).join("") || `<p class="empty-note">Sin coincidencias para "${escapeHtml(filterText)}".</p>`;
   }
 
   // ---------- Galería de Señales ----------
@@ -945,13 +1098,13 @@
     showView("view-signals");
   }
 
-  // ---------- Importar / Exportar ----------
+  // ---------- Importar preguntas / Exportar y Restaurar respaldo ----------
   function handleImportQuestions(file) {
     const reader = new FileReader();
-    reader.onload = () => {
+    reader.onload = async () => {
       try {
         const parsed = JSON.parse(String(reader.result));
-        if (!Array.isArray(parsed)) throw new Error("El archivo debe contener un arreglo JSON.");
+        if (!Array.isArray(parsed)) throw new Error("El archivo debe contener un arreglo JSON de preguntas.");
         const valid = [];
         for (const item of parsed) {
           if (item && typeof item.question === "string" && Array.isArray(item.options) && item.options.length === 4 && typeof item.correctIndex === "number" && item.correctIndex >= 0 && item.correctIndex <= 3) {
@@ -967,59 +1120,152 @@
             });
           }
         }
-        if (!valid.length) throw new Error("No se encontraron preguntas válidas.");
+        if (!valid.length) throw new Error("No se encontraron preguntas válidas en el archivo.");
         const map = new Map(customQuestions.map((q) => [q.id, q]));
         valid.forEach((q) => map.set(q.id, q));
         customQuestions = Array.from(map.values());
         mergeCaleQuestions();
         savePersistence();
         renderHome();
-        alert(`✅ Se importaron ${valid.length} preguntas adicionales.`);
+        await notifyAction("Preguntas importadas", `Se agregaron ${valid.length} pregunta(s) al banco CALE.`);
       } catch (err) {
-        alert(`Error al importar JSON: ${err.message}`);
+        await notifyAction("Error al importar preguntas", err.message);
+      }
+    };
+    reader.readAsText(file, "utf-8");
+  }
+
+  function handleRestoreBackup(file) {
+    const reader = new FileReader();
+    reader.onload = async () => {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        if (!parsed || typeof parsed !== "object" || !parsed.userState || typeof parsed.userState !== "object") {
+          throw new Error("El archivo no corresponde a un respaldo válido exportado por el simulador.");
+        }
+        const histCount = Array.isArray(parsed.userState.history) ? parsed.userState.history.length : 0;
+        const ok = await confirmAction(
+          "Restaurar respaldo",
+          `Se restaurará tu progreso (${histCount} sesiones registradas y colas de falladas) reemplazando el estado actual en este dispositivo. ¿Continuar?`,
+          "Restaurar ahora"
+        );
+        if (!ok) return;
+
+        const st = parsed.userState;
+        userState = {
+          theme: st.theme === "light" || st.theme === "dark" ? st.theme : userState.theme,
+          fontScale: normalizeFontScale(st.fontScale),
+          shuffleProfOptions: typeof st.shuffleProfOptions === "boolean" ? st.shuffleProfOptions : true,
+          legalWrongQueue: st.legalWrongQueue && typeof st.legalWrongQueue === "object" ? st.legalWrongQueue : {},
+          profWrongQueue: st.profWrongQueue && typeof st.profWrongQueue === "object" ? st.profWrongQueue : {},
+          caleWrongQueue: st.caleWrongQueue && typeof st.caleWrongQueue === "object" ? st.caleWrongQueue : {},
+          history: Array.isArray(st.history) ? st.history : []
+        };
+        if (Array.isArray(parsed.customQuestions)) {
+          customQuestions = parsed.customQuestions;
+          mergeCaleQuestions();
+        }
+        applyVisualPrefs();
+        savePersistence();
+        renderHome();
+        await notifyAction("Respaldo restaurado", "Tu historial, preferencias y colas Dominio 2x se restauraron correctamente.");
+      } catch (err) {
+        await notifyAction("Error al restaurar respaldo", err.message);
       }
     };
     reader.readAsText(file, "utf-8");
   }
 
   function exportBackup() {
-    const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), userState, customQuestions }, null, 2)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify({ version: "v7", exportedAt: new Date().toISOString(), userState, customQuestions }, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "respaldo_simulador_a2_v6.json";
+    a.download = "respaldo_simulador_a2_v7.json";
     a.click();
     URL.revokeObjectURL(url);
   }
 
+  // ---------- Carga única de datos (sin doble descarga sobre HTTPS) ----------
+  function injectScriptOnce(src) {
+    return new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = src;
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error(`No se pudo cargar ${src}`));
+      document.head.appendChild(s);
+    });
+  }
+
+  async function loadBank(jsonUrl, fallbackScriptSrc, globalKey) {
+    try {
+      const resp = await fetch(jsonUrl);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      return await resp.json();
+    } catch (fetchErr) {
+      if (location.protocol === "file:") {
+        await injectScriptOnce(fallbackScriptSrc);
+        if (Array.isArray(window[globalKey]) && window[globalKey].length) {
+          return window[globalKey];
+        }
+      }
+      throw fetchErr;
+    }
+  }
+
   // ---------- Teclado ----------
   document.addEventListener("keydown", (e) => {
-    if ($("view-quiz").classList.contains("hidden") || !session) return;
+    if (dialogOpen || currentViewId !== "view-quiz" || !session) return;
     const tag = e.target && e.target.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA") return;
     if (["1", "2", "3", "4"].includes(e.key)) {
-      e.preventDefault(); selectOption(Number(e.key) - 1);
+      e.preventDefault();
+      selectOption(Number(e.key) - 1);
     } else if (e.key === "ArrowRight") {
-      if (session.currentIndex < session.questions.length - 1) { session.currentIndex++; renderQuestion(); }
+      if (session.currentIndex < session.questions.length - 1) {
+        session.currentIndex++;
+        renderQuestion();
+      }
     } else if (e.key === "Enter" && tag !== "BUTTON") {
       e.preventDefault();
-      if (session.currentIndex < session.questions.length - 1) { session.currentIndex++; renderQuestion(); }
-      else finishSession(false);
+      if (session.currentIndex < session.questions.length - 1) {
+        session.currentIndex++;
+        renderQuestion();
+      } else {
+        finishSession(false);
+      }
     } else if (e.key === "ArrowLeft" && session.currentIndex > 0) {
-      session.currentIndex--; renderQuestion();
+      session.currentIndex--;
+      renderQuestion();
     }
   });
 
-  async function loadJsonWithFallback(url, fallbackGlobal) {
-    try {
-      const resp = await fetch(url, { cache: "no-cache" });
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      return await resp.json();
-    } catch {
-      if (Array.isArray(fallbackGlobal) && fallbackGlobal.length) return fallbackGlobal;
-      throw new Error(`No se pudo cargar ${url}`);
+  // ---------- Manejo de salida y botón Atrás (History API) ----------
+  async function requestReturnHome({ fromPopstate = false } = {}) {
+    if (currentViewId === "view-quiz" && session) {
+      const ok = await confirmAction(
+        "¿Salir del simulacro?",
+        "Si vuelves al inicio ahora se perderá el progreso de la sesión en curso.",
+        "Salir al inicio",
+        true
+      );
+      if (!ok) {
+        if (fromPopstate && window.history && typeof window.history.pushState === "function") {
+          try { window.history.pushState({ viewId: "view-quiz" }, "", "#quiz"); } catch {}
+        }
+        return;
+      }
+      session = null;
     }
+    showView("view-home", { pushHistory: !fromPopstate });
+    renderHome();
   }
+
+  window.addEventListener("popstate", () => {
+    if (currentViewId !== "view-home") {
+      requestReturnHome({ fromPopstate: true });
+    }
+  });
 
   async function init() {
     loadPersistence();
@@ -1031,46 +1277,58 @@
 
     try {
       [legalQuestions, professorQuestions, baseCaleQuestions] = await Promise.all([
-        loadJsonWithFallback("./data/legal_questions.json", window.FALLBACK_LEGAL_QUESTIONS),
-        loadJsonWithFallback("./data/professor_questions.json", window.FALLBACK_PROFESSOR_QUESTIONS),
-        loadJsonWithFallback("./data/questions.json", window.FALLBACK_QUESTIONS)
+        loadBank("./data/legal_questions.json", "./data/legal_questions.js", "FALLBACK_LEGAL_QUESTIONS"),
+        loadBank("./data/professor_questions.json", "./data/professor_questions.js", "FALLBACK_PROFESSOR_QUESTIONS"),
+        loadBank("./data/questions.json", "./data/questions.js", "FALLBACK_QUESTIONS")
       ]);
     } catch (err) {
-      $("home-alert").classList.remove("hidden");
-      $("home-alert").textContent = `Error cargando bancos de preguntas: ${err.message}`;
+      showHomeAlert(`Error cargando los bancos de preguntas: ${err.message}. Recarga la página o verifica tu conexión.`);
       return;
     }
 
     mergeCaleQuestions();
     renderHome();
 
-    const goHome = () => { showView("view-home"); renderHome(); };
-    $("brand-home").addEventListener("click", goHome);
-    $("brand-home").addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goHome(); }
-    });
+    if (window.history && typeof window.history.replaceState === "function") {
+      try { window.history.replaceState({ viewId: "view-home" }, "", "#home"); } catch {}
+    }
+
+    const goHomeClick = (e) => {
+      if (e) e.preventDefault();
+      requestReturnHome({ fromPopstate: false });
+    };
+    $("brand-home").addEventListener("click", goHomeClick);
 
     $("btn-theme").addEventListener("click", () => {
       userState.theme = userState.theme === "dark" ? "light" : "dark";
-      applyVisualPrefs(); savePersistence();
+      applyVisualPrefs();
+      savePersistence();
     });
+
     $("btn-font-dec").addEventListener("click", () => {
-      userState.fontScale = Math.max(0.9, Number((userState.fontScale - 0.1).toFixed(2)));
-      applyVisualPrefs(); savePersistence();
+      const idx = FONT_STEPS.indexOf(Math.round(normalizeFontScale(userState.fontScale) * 100));
+      const nextIdx = Math.max(0, idx - 1);
+      userState.fontScale = FONT_STEPS[nextIdx] / 100;
+      applyVisualPrefs();
+      savePersistence();
     });
+
     $("btn-font-inc").addEventListener("click", () => {
-      userState.fontScale = Math.min(1.3, Number((userState.fontScale + 0.1).toFixed(2)));
-      applyVisualPrefs(); savePersistence();
+      const idx = FONT_STEPS.indexOf(Math.round(normalizeFontScale(userState.fontScale) * 100));
+      const nextIdx = Math.min(FONT_STEPS.length - 1, idx + 1);
+      userState.fontScale = FONT_STEPS[nextIdx] / 100;
+      applyVisualPrefs();
+      savePersistence();
     });
 
     // Controles Revancha CEA & Marco Legal
     $("btn-cea-revancha").addEventListener("click", startCeaRevanchaExam);
+    $("btn-combo-profe-4").addEventListener("click", startProfPlusFourFails);
     $("btn-legal-study").addEventListener("click", () => startLegalStudy(false));
     $("btn-legal-random").addEventListener("click", () => startLegalStudy(true));
     $("btn-legal-wrong").addEventListener("click", startLegalWrongReview);
     $("btn-legal-cheat").addEventListener("click", () => openCheatSheet("legal"));
     $("btn-new-v6").addEventListener("click", startNewV6Study);
-    $("btn-combo-profe-4").addEventListener("click", startProfPlusFourFails);
 
     // Controles Profesor
     $("chk-prof-shuffle-opts").addEventListener("change", (e) => {
@@ -1084,7 +1342,7 @@
     $("btn-prof-cheat").addEventListener("click", () => openCheatSheet("prof"));
 
     $("cheat-search-input").addEventListener("input", (e) => renderCheatSheet(e.target.value));
-    $("btn-cheat-home").addEventListener("click", goHome);
+    $("btn-cheat-home").addEventListener("click", goHomeClick);
 
     // Controles CALE
     $("btn-start-cale").addEventListener("click", startCaleExam);
@@ -1100,9 +1358,21 @@
         e.target.value = "";
       }
     });
+    $("input-restore-backup").addEventListener("change", (e) => {
+      if (e.target.files && e.target.files[0]) {
+        handleRestoreBackup(e.target.files[0]);
+        e.target.value = "";
+      }
+    });
     $("btn-export-backup").addEventListener("click", exportBackup);
-    $("btn-reset-progress").addEventListener("click", () => {
-      if (confirm("¿Seguro que quieres borrar todo tu historial y colas de falladas?")) {
+    $("btn-reset-progress").addEventListener("click", async () => {
+      const ok = await confirmAction(
+        "Reiniciar todo el progreso",
+        "¿Seguro que quieres borrar todo tu historial de sesiones y las colas de preguntas falladas?",
+        "Sí, reiniciar",
+        true
+      );
+      if (ok) {
         userState.legalWrongQueue = {};
         userState.profWrongQueue = {};
         userState.caleWrongQueue = {};
@@ -1114,18 +1384,22 @@
 
     // Quiz
     $("btn-prev").addEventListener("click", () => {
-      if (session.currentIndex > 0) { session.currentIndex--; renderQuestion(); }
+      if (session && session.currentIndex > 0) {
+        session.currentIndex--;
+        renderQuestion();
+      }
     });
     $("btn-next").addEventListener("click", () => {
-      if (session.currentIndex < session.questions.length - 1) { session.currentIndex++; renderQuestion(); }
+      if (session && session.currentIndex < session.questions.length - 1) {
+        session.currentIndex++;
+        renderQuestion();
+      }
     });
     $("btn-finish").addEventListener("click", () => finishSession(false));
-    $("btn-exit-quiz").addEventListener("click", () => {
-      if (confirm("¿Salir del simulacro actual y volver al inicio?")) goHome();
-    });
+    $("btn-exit-quiz").addEventListener("click", goHomeClick);
 
-    $("btn-results-home").addEventListener("click", goHome);
-    $("btn-signals-home").addEventListener("click", goHome);
+    $("btn-results-home").addEventListener("click", goHomeClick);
+    $("btn-signals-home").addEventListener("click", goHomeClick);
   }
 
   document.addEventListener("DOMContentLoaded", init);

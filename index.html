@@ -1,57 +1,102 @@
 <!DOCTYPE html>
-<html lang="es-CO" data-theme="dark">
+<html lang="es-CO" data-theme="dark" data-font-scale="100">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f172a" />
-  <meta name="description" content="Simulador Examen Teórico A2 Colombia v6 Blindado Jueves 17: 226 preguntas auditadas (44 Marco Legal + 50 Taller del Profesor remarcado + 132 CALE/Refuerzo) y 22 señales SVG." />
-  <title>Simulador A2 · v6 Blindado Final (226 preg.)</title>
+  <meta name="theme-color" content="#0f172a" id="meta-theme-color" />
+  <meta name="description" content="Simulador Examen Teórico A2 Colombia: 226 preguntas auditadas (44 Marco Legal Ley 769, 50 Taller Profesor, 132 CALE), 22 señales SVG y modo offline." />
+  <title>Simulador A2 · v7 Producción (226 preguntas)</title>
+  <link rel="canonical" href="https://djrichardpro83.github.io/simulador-a2-colombia/" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.json" />
+
+  <!-- Open Graph & Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:title" content="Simulador Examen Teórico A2 Colombia · v7" />
+  <meta property="og:description" content="226 preguntas auditadas: 44 Marco Legal Ley 769, 50 Taller del Profesor, 132 CALE y 22 señales viales SVG con soporte offline." />
+  <meta property="og:url" content="https://djrichardpro83.github.io/simulador-a2-colombia/" />
+  <meta property="og:image" content="https://djrichardpro83.github.io/simulador-a2-colombia/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Datos estructurados WebApplication -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Simulador Examen Teórico A2 Colombia",
+      "url": "https://djrichardpro83.github.io/simulador-a2-colombia/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "All",
+      "inLanguage": "es-CO",
+      "isAccessibleForFree": true,
+      "description": "Simulador PWA offline para el examen teórico de conducción categoría A2 en Colombia con 226 preguntas auditadas de la Ley 769 de 2002, Taller del Profesor y formato CALE.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "COP"
+      }
+    }
+  </script>
+
   <link rel="stylesheet" href="./css/styles.css" />
+  <script src="./js/signals.js" defer></script>
+  <script src="./js/app.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
   <header class="app-header">
     <div class="header-inner">
-      <div class="brand" id="brand-home" role="button" tabindex="0" title="Volver al inicio">
-        <span class="brand-badge">A2 · v6</span>
-        <div>
-          <h1 class="brand-title">Simulador Examen A2 Colombia</h1>
-          <p class="brand-sub">Blindaje Jueves 17 · 226 preguntas (Profe 50 ⭐ + Legal 44 + CALE 132)</p>
-        </div>
-      </div>
+      <a href="#home" class="brand" id="brand-home" aria-label="Volver al inicio del Simulador A2">
+        <span class="brand-badge">A2 · v7</span>
+        <span class="brand-copy">
+          <span class="brand-title">Simulador Examen A2 Colombia</span>
+          <span class="brand-sub">Edición Producción · 226 preguntas (Profe 50 ⭐ + Legal 44 + CALE 132)</span>
+        </span>
+      </a>
       <div class="header-controls">
-        <button type="button" class="icon-btn" id="btn-font-dec" aria-label="Reducir texto">A-</button>
-        <button type="button" class="icon-btn" id="btn-font-inc" aria-label="Aumentar texto">A+</button>
-        <button type="button" class="icon-btn" id="btn-theme" aria-label="Cambiar tema">☀️ Claro</button>
+        <button type="button" class="icon-btn" id="btn-font-dec" aria-label="Reducir tamaño de texto">A-</button>
+        <button type="button" class="icon-btn" id="btn-font-inc" aria-label="Aumentar tamaño de texto">A+</button>
+        <button type="button" class="icon-btn" id="btn-theme" aria-label="Cambiar tema claro u oscuro">☀️ Claro</button>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <div id="home-alert" class="card hidden" style="border-color: var(--warning); background: var(--warning-bg);"></div>
+  <noscript>
+    <div class="noscript-banner">
+      Este simulador interactivo requiere JavaScript habilitado para cargar las 226 preguntas, evaluar simulacros ponderados y guardar tu progreso local.
+    </div>
+  </noscript>
+
+  <main class="container" id="main-content">
+    <div id="home-alert" class="card alert-card hidden" role="alert" aria-live="assertive"></div>
 
     <!-- VISTA INICIO -->
-    <section id="view-home">
+    <section id="view-home" aria-label="Panel principal del simulador">
       <!-- BLOQUE 1: REVANCHA CEA + MARCO LEGAL LEY 769 -->
       <div class="legal-spotlight">
-        <div style="margin-bottom:0.9rem;">
+        <div class="spotlight-head">
           <span class="pill pill-legal">⚖️ Blindaje Marco Legal · Revancha CEA</span>
-          <h2 style="margin:0.35rem 0 0.25rem; font-size:1.35rem;">Examen Blindado CEA + 4 Fallos Reales + Marco Legal (44)</h2>
-          <p style="margin:0; color:var(--text-muted); font-size:0.92rem;">
+          <h1 class="spotlight-title">Examen Blindado CEA + 4 Fallos Reales + Marco Legal (44)</h1>
+          <p class="spotlight-desc">
             Tu simulacro definitivo: inyecta <strong>siempre tus 4 fallos del CEA</strong> + 8 de Marco Legal + <strong>18 del Taller del Profesor</strong> + 10 de Señales/A2 con la ponderación exacta de Aulapp (3.75 % / 2.5 % / 1.25 %).
           </p>
         </div>
 
         <div class="cea-fails-strip">
-          <strong style="color:var(--danger);">🚨 TUS 4 FALLOS REALES CEA (FIJOS EN SIMULACRO):</strong>
+          <strong class="cea-fails-label">🚨 TUS 4 FALLOS REALES CEA (FIJOS EN SIMULACRO):</strong>
           <span class="pill pill-danger">Art. 96 · Motos</span>
           <span class="pill pill-danger">Art. 152 · Alcoholemia</span>
           <span class="pill pill-danger">Art. 68 · Carriles</span>
           <span class="pill pill-danger">Art. 86 · Luces</span>
         </div>
 
-        <div class="hero-grid" style="margin-bottom:0.95rem;">
+        <div class="hero-grid">
           <div class="stat-card highlight-legal">
             <div class="stat-label">Artículos Ley 769</div>
             <div class="stat-value" id="stat-legal-count">44</div>
@@ -76,7 +121,7 @@
           <button type="button" class="btn btn-danger" id="btn-legal-wrong" disabled>🔥 Sin artículos fallados</button>
         </div>
 
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:0.65rem;">
+        <div class="secondary-actions-grid">
           <button type="button" class="btn btn-success btn-full" id="btn-new-v6">✨ Solo las 11 nuevas (Señales + A2)</button>
           <button type="button" class="btn btn-secondary btn-full" id="btn-legal-random">🔀 44 Artículos Mezclados</button>
           <button type="button" class="btn btn-secondary btn-full" id="btn-legal-cheat">🗺️ Mapa Rápido de los 44 Artículos Ley 769</button>
@@ -85,12 +130,12 @@
 
       <!-- BLOQUE 2: TALLER DEL PROFESOR (50) -->
       <div class="prof-spotlight">
-        <div style="margin-bottom:0.9rem;">
+        <div class="spotlight-head">
           <span class="pill pill-accent">⭐ BASE PRINCIPAL REMARCADA · Taller del Profesor (50 Exactas · Verificado PDF)</span>
-          <h2 style="margin:0.35rem 0 0.25rem; font-size:1.25rem;">Examen del Profesor (#1 a #50 · Clave 100 % Auditada)</h2>
+          <h2 class="spotlight-title-md">Examen del Profesor (#1 a #50 · Clave 100 % Auditada)</h2>
         </div>
 
-        <div class="hero-grid" style="margin-bottom:0.9rem;">
+        <div class="hero-grid">
           <div class="stat-card highlight">
             <div class="stat-label">Pendientes Profesor (2x)</div>
             <div class="stat-value" id="stat-prof-wrong">0</div>
@@ -150,9 +195,9 @@
             <h2>Estudio Guiado CALE</h2>
             <p>Sin cronómetro y con explicación legal al instante para reforzar escenarios prácticos A2.</p>
           </div>
-          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary" style="flex:1;" id="btn-start-study">25 Aleatorias</button>
-            <button type="button" class="btn btn-secondary" style="flex:1;" id="btn-start-all">132 Completas</button>
+          <div class="inline-btn-pair">
+            <button type="button" class="btn btn-primary" id="btn-start-study">25 Aleatorias</button>
+            <button type="button" class="btn btn-secondary" id="btn-start-all">132 Completas</button>
           </div>
         </article>
 
@@ -160,52 +205,54 @@
           <div>
             <span class="pill pill-danger">CALE Dominio 2x</span>
             <h2>Falladas Banco CALE</h2>
-            <p>Repasa únicamente las preguntas del banco de 100 que hayas fallado.</p>
+            <p>Repasa únicamente las preguntas del banco de <span id="cale-bank-copy-count">132</span> que hayas fallado.</p>
           </div>
           <button type="button" class="btn btn-danger btn-full" id="btn-start-wrong" disabled>No tienes falladas CALE</button>
         </article>
       </div>
 
       <div class="card">
-        <h2 style="margin:0 0 0.25rem; font-size:1.08rem;">Módulos CALE y Galería de Señales</h2>
+        <h2 class="card-title">Módulos CALE y Galería de Señales</h2>
         <div class="module-chips" id="module-chips"></div>
         <button type="button" class="btn btn-secondary" id="btn-open-signals">🚦 Abrir Galería Visual de Señales (22 SVG · incluye SP-15, SP-29 y Retén)</button>
       </div>
 
       <div class="card">
-        <h2 style="margin:0 0 0.65rem; font-size:1.08rem;">Últimas sesiones</h2>
+        <h2 class="card-title-lg">Últimas sesiones</h2>
         <div id="history-list"></div>
       </div>
 
       <div class="card">
-        <h2 style="margin:0 0 0.5rem; font-size:1.08rem;">Respaldo y Herramientas</h2>
+        <h2 class="card-title">Respaldo y Herramientas</h2>
         <div class="tools-row">
-          <label class="btn btn-secondary" for="input-import-json" style="cursor:pointer;">
-            📥 Importar JSON extra
-            <input type="file" id="input-import-json" accept=".json" class="hidden" />
-          </label>
           <button type="button" class="btn btn-secondary" id="btn-export-backup">💾 Exportar respaldo</button>
+          <label class="btn btn-secondary file-trigger" for="input-restore-backup">
+            ♻️ Restaurar respaldo
+            <input type="file" id="input-restore-backup" accept=".json" class="sr-only" />
+          </label>
+          <label class="btn btn-secondary file-trigger" for="input-import-json">
+            📥 Importar preguntas JSON
+            <input type="file" id="input-import-json" accept=".json" class="sr-only" />
+          </label>
           <button type="button" class="btn btn-secondary" id="btn-reset-progress">🗑️ Reiniciar progreso</button>
         </div>
       </div>
     </section>
 
     <!-- VISTA QUIZ -->
-    <section id="view-quiz" class="hidden">
+    <section id="view-quiz" class="hidden" aria-label="Simulacro activo">
       <div class="quiz-topbar">
         <div>
           <strong id="quiz-mode-title">Modo Examen</strong>
-          <div style="font-size:0.85rem; color:var(--text-muted);" id="quiz-counter">Pregunta 1 de 40</div>
+          <div class="quiz-counter" id="quiz-counter">Pregunta 1 de 40</div>
         </div>
-        <div style="display:flex; align-items:center; gap:0.5rem;">
-          <div class="timer-box hidden" id="quiz-timer">⏱ 50:00</div>
+        <div class="quiz-top-right">
+          <div class="timer-box hidden" id="quiz-timer" aria-live="off">⏱ 50:00</div>
           <button type="button" class="icon-btn" id="btn-exit-quiz">Salir</button>
         </div>
       </div>
 
-      <div class="progress-track">
-        <div class="progress-fill" id="quiz-progress-fill"></div>
-      </div>
+      <progress class="progress-bar" id="quiz-progress" max="100" value="0" aria-label="Progreso del simulacro"></progress>
 
       <div class="card">
         <div class="question-meta">
@@ -218,9 +265,9 @@
 
         <div class="signal-stage hidden" id="quiz-signal-stage"></div>
 
-        <h2 class="question-text" id="quiz-question-text"></h2>
+        <h2 class="question-text" id="quiz-question-text">Pregunta en curso</h2>
         <div class="options-list" id="quiz-options"></div>
-        <div class="feedback-box hidden" id="quiz-feedback"></div>
+        <div class="feedback-box hidden" id="quiz-feedback" aria-live="polite" aria-atomic="true"></div>
 
         <div class="quiz-footer">
           <button type="button" class="btn btn-secondary" id="btn-prev">← Anterior</button>
@@ -232,17 +279,17 @@
     </section>
 
     <!-- VISTA RESULTADOS -->
-    <section id="view-results" class="hidden">
+    <section id="view-results" class="hidden" aria-label="Resultados de la sesión">
       <div id="results-banner" class="verdict-banner"></div>
       <div id="results-dual-cale" class="dual-cale-grid hidden"></div>
 
       <div class="card">
-        <h2 style="margin:0 0 0.6rem; font-size:1.1rem;">Desglose por Grupo / Módulo</h2>
+        <h2 class="card-title-lg">Desglose por Grupo / Módulo</h2>
         <div id="results-modules"></div>
       </div>
 
       <div class="card">
-        <h2 style="margin:0 0 0.75rem; font-size:1.1rem;">Revisión de Fallos</h2>
+        <h2 class="card-title-lg">Revisión de Fallos</h2>
         <div id="results-errors"></div>
       </div>
 
@@ -253,26 +300,27 @@
     </section>
 
     <!-- VISTA HOJA DE REPASO / MAPA ARTÍCULOS -->
-    <section id="view-cheatsheet" class="hidden">
+    <section id="view-cheatsheet" class="hidden" aria-label="Hoja de repaso rápido">
       <div class="quiz-topbar">
         <div>
-          <h2 style="margin:0;" id="cheat-title">Mapa Rápido</h2>
-          <p style="margin:0; font-size:0.88rem; color:var(--text-muted);" id="cheat-sub"></p>
+          <h2 class="view-heading" id="cheat-title">Mapa Rápido</h2>
+          <p class="view-sub" id="cheat-sub"></p>
         </div>
         <button type="button" class="btn btn-secondary" id="btn-cheat-home">← Volver al inicio</button>
       </div>
       <div class="cheat-filter">
+        <label for="cheat-search-input" class="sr-only">Buscar artículo o palabra clave</label>
         <input type="search" id="cheat-search-input" class="cheat-search" placeholder="Buscar por número de artículo o palabra clave (ej. 96, 152, 68, 86, carriles, luces)..." />
       </div>
       <div id="cheat-list"></div>
     </section>
 
     <!-- VISTA GALERÍA DE SEÑALES -->
-    <section id="view-signals" class="hidden">
+    <section id="view-signals" class="hidden" aria-label="Galería de señales viales">
       <div class="quiz-topbar">
         <div>
-          <h2 style="margin:0;">Galería de Señales Viales de Colombia</h2>
-          <p style="margin:0; font-size:0.88rem; color:var(--text-muted);">Reglamentarias (SR), Preventivas (SP) y Transitorias (SPO)</p>
+          <h2 class="view-heading">Galería de Señales Viales de Colombia</h2>
+          <p class="view-sub">Reglamentarias (SR), Preventivas (SP) y Transitorias (SPO)</p>
         </div>
         <button type="button" class="btn btn-secondary" id="btn-signals-home">← Volver al inicio</button>
       </div>
@@ -280,10 +328,14 @@
     </section>
   </main>
 
-  <script src="./data/legal_questions.js"></script>
-  <script src="./data/professor_questions.js"></script>
-  <script src="./data/questions.js"></script>
-  <script src="./js/signals.js"></script>
-  <script src="./js/app.js"></script>
+  <!-- Modal nativo accesible (reemplaza confirm/alert) -->
+  <dialog id="app-dialog" class="app-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-message">
+    <h2 class="dialog-title" id="dialog-title">Confirmación</h2>
+    <p class="dialog-message" id="dialog-message"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-secondary" id="dialog-cancel">Cancelar</button>
+      <button type="button" class="btn btn-primary" id="dialog-confirm">Aceptar</button>
+    </div>
+  </dialog>
 </body>
 </html>

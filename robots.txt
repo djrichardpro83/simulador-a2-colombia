@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://djrichardpro83.github.io/simulador-a2-colombia/sitemap.xml
