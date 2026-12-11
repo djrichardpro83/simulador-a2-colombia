@@ -1,0 +1,718 @@
+[
+  {
+    "id": "LEG-01",
+    "article": "Art. 96",
+    "difficulty": "baja",
+    "module": "leg_moto_luces",
+    "question": "El Artículo 96 de la Ley 769 del 6 de agosto de 2002 hace referencia a:",
+    "options": [
+      "Obligatoriedad de transitar por los carriles demarcados.",
+      "Normas específicas para motocicletas, motociclos y mototriciclos.",
+      "Equipo de prevención y seguridad.",
+      "Clasificación y definiciones de las señales de tránsito."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 96 (¡Fallo real #8 en CEA!)",
+    "explanation": "Art. 96 = Normas ESPECÍFICAS para motocicletas, motociclos y mototriciclos (transitar por la derecha, sujetarse, luces, acompañante). Ojo: 'carriles demarcados' es el Art. 60."
+  },
+  {
+    "id": "LEG-02",
+    "article": "Art. 152",
+    "difficulty": "alta",
+    "module": "leg_sanciones",
+    "question": "El Artículo 152 de la Ley 769 de 2002 hace referencia a:",
+    "options": [
+      "Procedimiento ante la imposición de comparendos.",
+      "Grado de alcoholemia (sanciones y grados de alcoholemia).",
+      "Causales de suspensión de la licencia de conducción por decisión judicial.",
+      "Sanciones por conducir en estado de embriaguez (Ley 1696 de 2013)."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 152 (¡Fallo real #10 en CEA!)",
+    "explanation": "¡TRAMPA CLÁSICA DEL CEA! El Art. 152 regula el 'Grado de alcoholemia' (Grado 0, 1, 2 y 3, modificado por Ley 1696). En el banco del CEA, la frase suelta 'Sanciones por conducir en estado de embriaguez' suele corresponder a la pregunta de la Ley 1696 de 2013."
+  },
+  {
+    "id": "LEG-03",
+    "article": "Art. 68",
+    "difficulty": "alta",
+    "module": "leg_circulacion",
+    "question": "El Artículo 68 de la Ley 769 de 2002 hace referencia a:",
+    "options": [
+      "Todo peatón que requiera cruzar una vía lo hará respetando las señales de tránsito.",
+      "Utilización de los carriles.",
+      "Utilización de señales direccionales.",
+      "Prelación en intersecciones o giros."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 68 (¡Fallo real #12 en CEA!)",
+    "explanation": "Art. 68 = Utilización de los carriles (vías de 1, 2, 3 o más carriles). Ojo: el cruce peatonal es el Art. 57, las direccionales el Art. 67 y las intersecciones el Art. 70."
+  },
+  {
+    "id": "LEG-04",
+    "article": "Art. 86",
+    "difficulty": "baja",
+    "module": "leg_moto_luces",
+    "question": "El Artículo 86 de la Ley 769 del 6 de agosto de 2002 hace referencia a:",
+    "options": [
+      "Equipo de prevención y seguridad.",
+      "Cinturón de seguridad obligatorio.",
+      "De las luces exteriores.",
+      "Normas generales para bicicletas y motocicletas."
+    ],
+    "correctIndex": 2,
+    "law": "Ley 769 de 2002 · Art. 86 (¡Fallo real #26 en CEA!)",
+    "explanation": "Art. 86 = De las luces exteriores (obligatorias entre las 18:00 y las 06:00 horas y cuando las condiciones de visibilidad sean adversas). Ojo: equipo de prevención es el Art. 30."
+  },
+  {
+    "id": "LEG-05",
+    "article": "Art. 1",
+    "difficulty": "baja",
+    "module": "leg_base",
+    "question": "El Artículo 1 de la Ley 769 de 2002 hace referencia a:",
+    "options": [
+      "Definiciones del Código Nacional de Tránsito.",
+      "Ámbito de aplicación y principios rectores del Código Nacional de Tránsito.",
+      "Autoridades de tránsito.",
+      "Registro Único Nacional de Tránsito (RUNT)."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 1",
+    "explanation": "El Art. 1 fija el ámbito de aplicación en todo el territorio nacional y sus principios rectores: seguridad de los usuarios, calidad, oportunidad, cubrimiento, libertad de acceso y plena identificación."
+  },
+  {
+    "id": "LEG-06",
+    "article": "Art. 2",
+    "difficulty": "baja",
+    "module": "leg_base",
+    "question": "El Artículo 2 de la Ley 769 de 2002 contiene:",
+    "options": [
+      "Las definiciones legales de términos de tránsito (conductor, berma, tránsito, comparendo, calzada, etc.).",
+      "Las categorías de licencias de conducción.",
+      "Las causales de inmovilización de vehículos.",
+      "Los límites de velocidad en vías nacionales."
+    ],
+    "correctIndex": 0,
+    "law": "Ley 769 de 2002 · Art. 2",
+    "explanation": "Siempre que te pregunten por definiciones legales (qué es conductor, berma, paso peatonal a nivel, tránsito, comparendo), la base es el Art. 2."
+  },
+  {
+    "id": "LEG-07",
+    "article": "Art. 3",
+    "difficulty": "media",
+    "module": "leg_base",
+    "question": "El Artículo 3 de la Ley 769 de 2002 hace referencia a:",
+    "options": [
+      "Equipos de prevención y seguridad.",
+      "Autoridades de tránsito.",
+      "Normas de comportamiento.",
+      "Vigencia de la licencia de conducción."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 3",
+    "explanation": "El Art. 3 enumera en orden las autoridades de tránsito: Ministro de Transporte, Gobernadores y Alcaldes, Organismos de tránsito, Policía Nacional de Tránsito, Inspectores, Superintendencia y Fuerzas Militares (en zonas sin autoridad)."
+  },
+  {
+    "id": "LEG-08",
+    "article": "Art. 8",
+    "difficulty": "baja",
+    "module": "leg_base",
+    "question": "El Artículo 8 de la Ley 769 de 2002 crea y regula:",
+    "options": [
+      "El Seguro Obligatorio de Accidentes de Tránsito (SOAT).",
+      "El Registro Único Nacional de Tránsito (RUNT).",
+      "La revisión técnico-mecánica.",
+      "Las señales luminosas."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 8",
+    "explanation": "El Art. 8 ordena al Ministerio de Transporte poner en funcionamiento el RUNT (Registro Único Nacional de Tránsito)."
+  },
+  {
+    "id": "LEG-09",
+    "article": "Art. 19",
+    "difficulty": "media",
+    "module": "leg_base",
+    "question": "El Artículo 19 de la Ley 769 de 2002 establece:",
+    "options": [
+      "Los requisitos para obtener la licencia de conducción.",
+      "La vigencia de las licencias de conducción.",
+      "Las causales de cancelación de la licencia.",
+      "Los límites de velocidad en zona escolar."
+    ],
+    "correctIndex": 0,
+    "law": "Ley 769 de 2002 · Art. 19",
+    "explanation": "Art. 19 = Requisitos para obtener la licencia (edad mínima 16 años particular / 18 público, saber leer y escribir, aprobar examen teórico-práctico y certificado médico CRC)."
+  },
+  {
+    "id": "LEG-10",
+    "article": "Art. 22",
+    "difficulty": "media",
+    "module": "leg_base",
+    "question": "El Artículo 22 de la Ley 769 de 2002 hace referencia a:",
+    "options": [
+      "Vigencia de la licencia de conducción.",
+      "Causales de suspensión o cancelación de la licencia.",
+      "Equipos de prevención y seguridad.",
+      "Seguros obligatorios (SOAT)."
+    ],
+    "correctIndex": 0,
+    "law": "Ley 769 de 2002 · Art. 22",
+    "explanation": "Art. 22 = Vigencia de la licencia (10 años particular <60 años, 5 años entre 60–80, 1 año >80; servicio público 3 años <60 y 1 año >60)."
+  },
+  {
+    "id": "LEG-11",
+    "article": "Art. 26",
+    "difficulty": "alta",
+    "module": "leg_base",
+    "question": "El Artículo 26 de la Ley 769 de 2002 regula:",
+    "options": [
+      "Vigencia de la licencia de conducción.",
+      "Causales de suspensión o cancelación de la licencia de conducción.",
+      "Primera revisión técnico-mecánica.",
+      "Inmovilización de vehículos."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 26",
+    "explanation": "Art. 26 = Causales de suspensión (imposibilidad transitoria, decisión judicial, embriaguez, reincidencia, transporte ilegal) o cancelación de la licencia."
+  },
+  {
+    "id": "LEG-12",
+    "article": "Art. 28",
+    "difficulty": "media",
+    "module": "leg_base",
+    "question": "El Artículo 28 de la Ley 769 de 2002 hace referencia a:",
+    "options": [
+      "Condiciones técnico-mecánicas, de emisiones contaminantes y de operación del vehículo.",
+      "Equipos de prevención y seguridad (kit de carretera).",
+      "Utilización de los carriles.",
+      "Tipos de sanciones."
+    ],
+    "correctIndex": 0,
+    "law": "Ley 769 de 2002 · Art. 28",
+    "explanation": "Art. 28 exige que todo vehículo que transite por el territorio nacional garantice óptimo funcionamiento técnico-mecánico, de seguridad y emisiones."
+  },
+  {
+    "id": "LEG-13",
+    "article": "Art. 30",
+    "difficulty": "media",
+    "module": "leg_base",
+    "question": "El Artículo 30 de la Ley 769 de 2002 hace referencia a:",
+    "options": [
+      "De las luces exteriores.",
+      "Equipos de prevención y seguridad.",
+      "Primera revisión técnico-mecánica.",
+      "Seguros obligatorios (SOAT)."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 30",
+    "explanation": "Art. 30 = Equipos de prevención y seguridad (los 9 elementos del kit de carretera). ¡No lo confundas con el Art. 86 que es luces exteriores!"
+  },
+  {
+    "id": "LEG-14",
+    "article": "Art. 42",
+    "difficulty": "media",
+    "module": "leg_base",
+    "question": "El Artículo 42 de la Ley 769 de 2002 establece la obligatoriedad de:",
+    "options": [
+      "El cinturón de seguridad.",
+      "Los seguros obligatorios (SOAT).",
+      "El casco reglamentario.",
+      "La licencia de tránsito."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 42",
+    "explanation": "Art. 42 = Seguros obligatorios: para transitar en el territorio nacional todo vehículo debe estar amparado por el SOAT vigente."
+  },
+  {
+    "id": "LEG-15",
+    "article": "Art. 52",
+    "difficulty": "alta",
+    "module": "leg_base",
+    "question": "El Artículo 52 de la Ley 769 de 2002 hace referencia a:",
+    "options": [
+      "Comportamiento del conductor, pasajero o peatón.",
+      "Primera revisión de los vehículos automotores (revisión técnico-mecánica).",
+      "Equipos de prevención y seguridad.",
+      "Prelación de las señales."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 52",
+    "explanation": "Art. 52 = Primera revisión técnico-mecánica: para motocicletas nuevas es a los 2 años desde la matrícula (y luego cada año); para autos particulares nuevos es a los 5 años."
+  },
+  {
+    "id": "LEG-16",
+    "article": "Art. 55",
+    "difficulty": "media",
+    "module": "leg_circulacion",
+    "question": "El Artículo 55 de la Ley 769 de 2002 hace referencia a:",
+    "options": [
+      "Circulación peatonal.",
+      "Comportamiento del conductor, pasajero o peatón.",
+      "Obligatoriedad de transitar por los carriles demarcados.",
+      "Prohibiciones especiales para adelantar."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 55",
+    "explanation": "Art. 55 = Comportamiento del conductor, pasajero o peatón (no obstaculizar, perjudicar ni poner en riesgo a los demás, y cumplir normas y señales)."
+  },
+  {
+    "id": "LEG-17",
+    "article": "Art. 57",
+    "difficulty": "alta",
+    "module": "leg_circulacion",
+    "question": "El Artículo 57 de la Ley 769 de 2002 establece:",
+    "options": [
+      "Utilización de los carriles.",
+      "Circulación peatonal (cruzar la vía respetando señales y cerciorándose de que no existe peligro).",
+      "Cesión de paso a vehículos de emergencia.",
+      "Lugares prohibidos para estacionar."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 57",
+    "explanation": "Art. 57 = Circulación peatonal (el peatón debe transitar fuera de las zonas vehiculares y cruzar respetando señales). ¡No lo confundas con el Art. 68 que es Utilización de carriles!"
+  },
+  {
+    "id": "LEG-18",
+    "article": "Art. 60",
+    "difficulty": "alta",
+    "module": "leg_circulacion",
+    "question": "El Artículo 60 de la Ley 769 de 2002 hace referencia a:",
+    "options": [
+      "Normas específicas para motocicletas, motociclos y mototriciclos.",
+      "Obligatoriedad de transitar por los carriles demarcados.",
+      "Reducción de velocidad en intersecciones.",
+      "Cinturón de seguridad."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 60",
+    "explanation": "Art. 60 = Obligatoriedad de transitar por los carriles demarcados (no zigzaguear ni transitar sobre aceras o separadores). Recuerda: Art. 60 = carriles demarcados; Art. 68 = utilización de carriles; Art. 96 = normas específicas de motos."
+  },
+  {
+    "id": "LEG-19",
+    "article": "Art. 64",
+    "difficulty": "media",
+    "module": "leg_circulacion",
+    "question": "El Artículo 64 de la Ley 769 de 2002 regula:",
+    "options": [
+      "Cesión de paso en la vía a vehículos de emergencia.",
+      "Utilización de señales direccionales.",
+      "Prelación en glorietas.",
+      "Separación entre vehículos."
+    ],
+    "correctIndex": 0,
+    "law": "Ley 769 de 2002 · Art. 64",
+    "explanation": "Art. 64 obliga a todo conductor a ceder el paso a ambulancias, bomberos y policía con señales acústicas y luminosas encendidas, orillándose a la derecha."
+  },
+  {
+    "id": "LEG-20",
+    "article": "Art. 67",
+    "difficulty": "alta",
+    "module": "leg_circulacion",
+    "question": "El Artículo 67 de la Ley 769 de 2002 hace referencia a:",
+    "options": [
+      "Utilización de los carriles.",
+      "Utilización de señales (direccionales con 30 m de antelación en ciudad y 60 m en carretera).",
+      "De las luces exteriores.",
+      "Simbología de las señales luminosas (semáforos)."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 67",
+    "explanation": "Art. 67 = Utilización de señales (anunciar giros y cambios de carril con direccionales o señales manuales). Justo antes del Art. 68 (Utilización de carriles)."
+  },
+  {
+    "id": "LEG-21",
+    "article": "Art. 70",
+    "difficulty": "media",
+    "module": "leg_circulacion",
+    "question": "El Artículo 70 de la Ley 769 de 2002 hace referencia a:",
+    "options": [
+      "Prohibiciones especiales para adelantar.",
+      "Prelación en intersecciones o giros (incluyendo glorietas).",
+      "Prelación de las señales de tránsito.",
+      "Límites de velocidad en vías urbanas."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 70",
+    "explanation": "Art. 70 = Prelación en intersecciones o giros (quien va dentro de la glorieta, quien llega por la derecha en vías iguales, etc.). Ojo: prelación de SEÑALES es el Art. 111."
+  },
+  {
+    "id": "LEG-22",
+    "article": "Art. 73",
+    "difficulty": "media",
+    "module": "leg_circulacion",
+    "question": "El Artículo 73 de la Ley 769 de 2002 regula:",
+    "options": [
+      "Lugares prohibidos para estacionar.",
+      "Prohibiciones especiales para adelantar otro vehículo.",
+      "Reducción de velocidad.",
+      "Normas generales para motocicletas."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 73",
+    "explanation": "Art. 73 prohíbe adelantar en intersecciones, curvas sin visibilidad, pasos peatonales, línea continua, por la derecha o por la berma."
+  },
+  {
+    "id": "LEG-23",
+    "article": "Art. 74",
+    "difficulty": "media",
+    "module": "leg_circulacion",
+    "question": "El Artículo 74 de la Ley 769 de 2002 hace referencia a:",
+    "options": [
+      "Reducción de velocidad (30 km/h en intersecciones sin señal, zonas escolares, hospitales y concentración de personas).",
+      "Límites de velocidad en carreteras nacionales.",
+      "Separación entre vehículos.",
+      "Utilización de los carriles."
+    ],
+    "correctIndex": 0,
+    "law": "Ley 769 de 2002 · Art. 74",
+    "explanation": "Art. 74 obliga a reducir la velocidad a 30 km/h en intersecciones, concentración de personas, zonas escolares, visibilidad reducida y proximidad a cruces."
+  },
+  {
+    "id": "LEG-24",
+    "article": "Art. 76",
+    "difficulty": "media",
+    "module": "leg_circulacion",
+    "question": "El Artículo 76 de la Ley 769 de 2002 enumera:",
+    "options": [
+      "Las señales reglamentarias.",
+      "Los lugares prohibidos para estacionar.",
+      "Las causales de inmovilización.",
+      "Las normas de circulación peatonal."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 76",
+    "explanation": "Art. 76 prohíbe estacionar sobre andenes, zonas verdes, vías arterias, puentes, curvas, a menos de 5 m de esquinas o hidrantes y frente a rampas de accesibilidad."
+  },
+  {
+    "id": "LEG-25",
+    "article": "Art. 82",
+    "difficulty": "baja",
+    "module": "leg_moto_luces",
+    "question": "El Artículo 82 de la Ley 769 de 2002 hace referencia a:",
+    "options": [
+      "De las luces exteriores.",
+      "Cinturón de seguridad.",
+      "Equipo de prevención y seguridad.",
+      "Normas específicas para motocicletas."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 82",
+    "explanation": "Art. 82 regula el uso obligatorio del cinturón de seguridad (recuerda que en el taller del profe también sale la pregunta textual sobre el Art. 82)."
+  },
+  {
+    "id": "LEG-26",
+    "article": "Art. 94",
+    "difficulty": "alta",
+    "module": "leg_moto_luces",
+    "question": "El Artículo 94 de la Ley 769 de 2002 establece:",
+    "options": [
+      "Normas específicas únicamente para motocicletas.",
+      "Normas generales para bicicletas, triciclos, motocicletas, motociclos y mototriciclos (incluye casco y chaleco reflectivo).",
+      "De las luces exteriores de automóviles.",
+      "Límites de velocidad en zona urbana."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 94",
+    "explanation": "Clave para no confundirlos: Art. 94 = Normas GENERALES (bicis, triciclos, motos; casco y prenda reflectiva 18:00–06:00). Art. 96 = Normas ESPECÍFICAS solo para motocicletas, motociclos y mototriciclos."
+  },
+  {
+    "id": "LEG-27",
+    "article": "Art. 106",
+    "difficulty": "baja",
+    "module": "leg_moto_luces",
+    "question": "El Artículo 106 de la Ley 769 de 2002 (modificado por Ley 2251 de 2022) regula:",
+    "options": [
+      "Separación entre vehículos.",
+      "Límites de velocidad en vías urbanas y carreteras municipales.",
+      "Prelación de las señales.",
+      "Señales corporales de los agentes."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 106",
+    "explanation": "Art. 106 = Límites de velocidad urbanos (50 km/h general y 30 km/h en zonas escolares/residenciales). Art. 107 = carreteras nacionales/departamentales. Art. 108 = separación entre vehículos."
+  },
+  {
+    "id": "LEG-28",
+    "article": "Art. 111",
+    "difficulty": "media",
+    "module": "leg_moto_luces",
+    "question": "El Artículo 111 de la Ley 769 de 2002 hace referencia a:",
+    "options": [
+      "Prelación en intersecciones o giros.",
+      "Prelación de las señales (agentes > transitorias > semáforos > verticales > horizontales).",
+      "Simbología de los semáforos.",
+      "Tipos de sanciones."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 111",
+    "explanation": "Art. 111 fija la jerarquía entre señales de tránsito, poniendo siempre en primer lugar a los agentes de tránsito."
+  },
+  {
+    "id": "LEG-29",
+    "article": "Art. 116 y 118",
+    "difficulty": "alta",
+    "module": "leg_moto_luces",
+    "question": "¿A qué hacen referencia respectivamente los Artículos 116 y 118 de la Ley 769 de 2002?",
+    "options": [
+      "Art. 116: Multas; Art. 118: Inmovilización.",
+      "Art. 116: Señales corporales de los agentes de tránsito; Art. 118: Simbología de las señales luminosas (semáforos).",
+      "Art. 116: Luces exteriores; Art. 118: Cinturón de seguridad.",
+      "Art. 116: Utilización de carriles; Art. 118: Adelantamiento."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 116 y Art. 118",
+    "explanation": "Art. 116 = Señales corporales del agente (espalda/frente = rojo, flancos = verde). Art. 118 = Semáforos (rojo, amarillo, verde e intermitentes)."
+  },
+  {
+    "id": "LEG-30",
+    "article": "Art. 122",
+    "difficulty": "media",
+    "module": "leg_sanciones",
+    "question": "El Artículo 122 de la Ley 769 de 2002 establece:",
+    "options": [
+      "Los tipos de sanciones por infracciones de tránsito (amonestación, multa, retención preventiva, suspensión/cancelación de licencia, inmovilización).",
+      "El valor en SMDLV de cada infracción A, B, C, D y E.",
+      "El plazo de 5 días hábiles para comparecer.",
+      "Los grados de alcoholemia."
+    ],
+    "correctIndex": 0,
+    "law": "Ley 769 de 2002 · Art. 122",
+    "explanation": "Art. 122 = Tipos de sanciones (recuerda que el comparendo NO es una sanción, es una citación)."
+  },
+  {
+    "id": "LEG-31",
+    "article": "Art. 131",
+    "difficulty": "baja",
+    "module": "leg_sanciones",
+    "question": "El Artículo 131 de la Ley 769 de 2002 hace referencia a:",
+    "options": [
+      "Procedimiento para imponer comparendos.",
+      "Multas (codificación de infracciones A, B, C, D, E y su cuantía en SMDLV).",
+      "Reducción de la multa por pronto pago.",
+      "Examen de embriaguez."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 131",
+    "explanation": "Art. 131 = Multas: clasifica las infracciones por letras (A=4, B=8, C=15, D=30, E=45 SMDLV en el texto clásico)."
+  },
+  {
+    "id": "LEG-32",
+    "article": "Art. 135 y 136",
+    "difficulty": "alta",
+    "module": "leg_sanciones",
+    "question": "¿A qué hacen referencia los Artículos 135 y 136 de la Ley 769 de 2002?",
+    "options": [
+      "Art. 135: Grados de alcoholemia; Art. 136: Inmovilización.",
+      "Art. 135: Procedimiento ante la comisión de una contravención (comparendo); Art. 136: Reducción de la multa (plazo de 5 días hábiles).",
+      "Art. 135: Seguros obligatorios; Art. 136: Revisión técnico-mecánica.",
+      "Art. 135: Normas de motocicletas; Art. 136: Luces exteriores."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 135 y Art. 136",
+    "explanation": "Art. 135 = Procedimiento del agente al imponer un comparendo. Art. 136 = Reducción de la multa y plazos para comparecer (5 días hábiles para 50 % de descuento con curso)."
+  },
+  {
+    "id": "LEG-33",
+    "article": "Art. 3 (Par. 2)",
+    "difficulty": "alta",
+    "module": "leg_base",
+    "isNewV5": true,
+    "question": "Según el Art. 3 (Parágrafo 2) de la Ley 769, ¿qué labor pueden ejecutar las Fuerzas Militares en aquellas áreas donde no hay presencia de autoridades de tránsito?",
+    "options": [
+      "Sancionatoria y regulatoria por igual.",
+      "Exclusivamente regulatoria (ordenar el tránsito, sin facultad para imponer comparendos).",
+      "Exclusivamente sancionatoria.",
+      "Ninguna labor relacionada con el tránsito."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 3, Parágrafo 2",
+    "explanation": "Las Fuerzas Militares solo pueden ejecutar labor REGULATORIA donde no haya presencia de autoridad de tránsito; no tienen facultad sancionatoria para imponer multas."
+  },
+  {
+    "id": "LEG-34",
+    "article": "Art. 22 (CRC)",
+    "difficulty": "media",
+    "module": "leg_base",
+    "isNewV5": true,
+    "question": "La vigencia de la licencia de conducción para servicio particular en Colombia depende de:",
+    "options": [
+      "Únicamente la edad: 10 años (<60), 5 años (60–80) y 1 año (>80), sin importar el examen médico.",
+      "Exclusivamente lo que decida el organismo de tránsito municipal.",
+      "Es indefinida mientras el conductor no tenga multas.",
+      "La edad (10 años <60, 5 años 60–80, 1 año >80) Y lo que considere el examen médico de aptitud (CRC), que puede reducir ese plazo."
+    ],
+    "correctIndex": 3,
+    "law": "Ley 769 de 2002 · Art. 22 (mod. Decreto 019 de 2012)",
+    "explanation": "Los plazos máximos son 10 / 5 / 1 años según edad, pero el médico del CRC puede fijar una vigencia menor si existe una condición médica que requiera control periódico."
+  },
+  {
+    "id": "LEG-35",
+    "article": "Art. 52 (Ley 2294)",
+    "difficulty": "alta",
+    "module": "leg_base",
+    "isNewV5": true,
+    "question": "Según el Artículo 52 modificado por la Ley 2294 de 2023, ¿cuándo realizan su PRIMERA revisión técnico-mecánica los automóviles particulares nuevos y las motocicletas nuevas respectivamente?",
+    "options": [
+      "Automóviles a los 6 años y motocicletas a los 3 años desde la matrícula.",
+      "Automóviles a los 5 años y motocicletas a los 2 años contados desde la fecha de matrícula (y luego anualmente).",
+      "Ambos a los 2 años contados desde la fecha del modelo.",
+      "Automóviles a los 5 años y motocicletas al primer año."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 52 (modificado por Art. 179, Ley 2294 de 2023)",
+    "explanation": "¡Ojo con material viejo! Antes eran 6 años para carros, pero la Ley 2294 de 2023 redujo la primera técnico-mecánica de automóviles particulares nuevos a 5 años; en motos sigue siendo a los 2 años desde la matrícula."
+  },
+  {
+    "id": "LEG-36",
+    "article": "Art. 59",
+    "difficulty": "alta",
+    "module": "leg_circulacion",
+    "isNewV5": true,
+    "question": "Según el Artículo 59 de la Ley 769 (Limitaciones a peatones especiales), ¿quiénes deben ser acompañados obligatoriamente por mayores de 16 años al cruzar las vías?",
+    "options": [
+      "Únicamente los niños menores de 6 años.",
+      "Solo los ancianos y las personas con discapacidad visual.",
+      "Ancianos, menores de 6 años, personas con trastornos mentales Y también personas bajo el efecto del alcohol o sustancias que disminuyan reflejos.",
+      "Únicamente personas bajo el efecto del alcohol."
+    ],
+    "correctIndex": 2,
+    "law": "Ley 769 de 2002 · Art. 59 (Peatones especiales)",
+    "explanation": "¡Corrección importante! El Art. 59 incluye expresamente a TODOS ellos: ancianos, menores de 6 años, personas con trastornos mentales, invidentes/sordomudos sin ayuda habilitante Y personas bajo el influjo de alcohol o drogas."
+  },
+  {
+    "id": "LEG-37",
+    "article": "Art. 70 (Pendiente)",
+    "difficulty": "media",
+    "module": "leg_circulacion",
+    "isNewV5": true,
+    "question": "Según el Artículo 70 del Código Nacional de Tránsito, cuando dos vehículos se encuentran en una vía estrecha en pendiente, ¿quién tiene la prelación de paso?",
+    "options": [
+      "El vehículo que baja, porque le cuesta más frenar.",
+      "El vehículo que sube.",
+      "El vehículo que baja, únicamente si es de carga pesada.",
+      "El vehículo que lleve encendidas las luces altas."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 70 (Prelación en pendientes)",
+    "explanation": "El Art. 70 establece de forma expresa que en las pendientes tiene prelación el vehículo que SUBE."
+  },
+  {
+    "id": "LEG-38",
+    "article": "Art. 79",
+    "difficulty": "alta",
+    "module": "leg_moto_luces",
+    "isNewV5": true,
+    "question": "Según el Artículo 79 de la Ley 769, al detenerse por emergencia en carretera, ¿a qué distancia adelante y atrás del vehículo deben colocarse las señales reflectivas de peligro (triángulos)?",
+    "options": [
+      "Entre 5 y 10 metros.",
+      "Entre 50 y 100 metros adelante y atrás del vehículo.",
+      "Entre 3 y 5 metros.",
+      "A más de 200 metros."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 79 (Estacionamiento en vía pública por emergencia)",
+    "explanation": "¡Ojo! El Art. 79 ordena colocar las señales reflectivas de peligro a una distancia de entre 50 y 100 metros adelante y atrás del vehículo en carretera (en zona urbana el mínimo es 30 m)."
+  },
+  {
+    "id": "LEG-39",
+    "article": "Art. 110",
+    "difficulty": "baja",
+    "module": "leg_moto_luces",
+    "isNewV5": true,
+    "question": "Según el Artículo 110 del Código Nacional de Tránsito, ¿en qué cuatro categorías se clasifican las señales de tránsito según su función?",
+    "options": [
+      "Preventivas, reglamentarias e informativas únicamente.",
+      "Permanentes y transitorias.",
+      "Reglamentarias, preventivas, informativas y transitorias.",
+      "Horizontales, verticales, luminosas y corporales."
+    ],
+    "correctIndex": 2,
+    "law": "Ley 769 de 2002 · Art. 110 (Clasificación de señales)",
+    "explanation": "El Art. 110 clasifica las señales por su función en 4 tipos: Reglamentarias, Preventivas, Informativas y Transitorias."
+  },
+  {
+    "id": "LEG-40",
+    "article": "Art. 125",
+    "difficulty": "alta",
+    "module": "leg_sanciones",
+    "isNewV5": true,
+    "question": "Según el Artículo 125 del Código Nacional de Tránsito, si la causa que genera una inmovilización o retención preventiva puede subsanarse en el lugar, ¿cuál es el tiempo máximo que debe conceder la autoridad?",
+    "options": [
+      "35 minutos.",
+      "45 minutos.",
+      "50 minutos.",
+      "60 minutos."
+    ],
+    "correctIndex": 3,
+    "law": "Ley 769 de 2002 · Art. 125 (Inmovilización - Subsanación en el sitio)",
+    "explanation": "El Art. 125 otorga un plazo máximo de 60 minutos en el lugar de los hechos para subsanar la falla (por ejemplo, traer un conductor con licencia vigente o corregir luces) y evitar que el vehículo sea llevado a patios."
+  },
+  {
+    "id": "LEG-41",
+    "article": "Art. 2 (Infracciones)",
+    "difficulty": "alta",
+    "module": "leg_sanciones",
+    "isNewV6": true,
+    "question": "Según el Artículo 2 del Código Nacional de Tránsito, ¿qué dos tipos de infracción de tránsito existen?",
+    "options": [
+      "Únicamente infracción simple.",
+      "Únicamente infracción compleja.",
+      "Infracción simple (sin daño) e infracción compleja (cuando con ella se produce un daño material o personal).",
+      "Infracción leve e infracción gravísima."
+    ],
+    "correctIndex": 2,
+    "law": "Ley 769 de 2002 · Art. 2 (Definiciones: Infracción simple y compleja)",
+    "explanation": "El Art. 2 clasifica las infracciones en dos tipos: SIMPLE (incumplimiento de la norma sin producir daño) y COMPLEJA (cuando al infringir la norma se ocasiona un daño material o lesión)."
+  },
+  {
+    "id": "LEG-42",
+    "article": "Art. 127",
+    "difficulty": "alta",
+    "module": "leg_sanciones",
+    "isNewV6": true,
+    "question": "Según el Artículo 127 de la Ley 769, si la única infracción cometida es estar mal estacionado en zona prohibida, ¿cuándo procede la INMOVILIZACIÓN (grúa) del vehículo?",
+    "options": [
+      "Siempre que el agente de tránsito tenga una grúa cerca, aunque el conductor esté presente.",
+      "Únicamente si el conductor es reincidente.",
+      "Cuando el conductor o propietario NO se encuentra en el lugar de los hechos (o estando presente se niega a retirarlo).",
+      "El mal estacionamiento nunca da lugar a inmovilización."
+    ],
+    "correctIndex": 2,
+    "law": "Ley 769 de 2002 · Art. 127 (Retiro de vehículos mal estacionados)",
+    "explanation": "El Art. 127 establece que si el propietario o conductor está presente, solo se impone el comparendo y debe retirar el vehículo de inmediato; la inmovilización con grúa procede cuando el conductor NO se encuentra en el lugar o se niega a moverlo."
+  },
+  {
+    "id": "LEG-43",
+    "article": "Art. 136 (Descuento)",
+    "difficulty": "media",
+    "module": "leg_sanciones",
+    "isNewV6": true,
+    "question": "Según el Artículo 136 de la Ley 769, ¿qué debe hacer un infractor para obtener el descuento del 50 % sobre el valor de una multa impuesta en vía por comparendo físico?",
+    "options": [
+      "Asistir a un curso sobre normas de tránsito y cancelar dentro de los 5 días hábiles siguientes a la imposición del comparendo.",
+      "Comprar el SOAT en los siguientes 45 minutos sin hacer curso.",
+      "Esperar 30 días calendario para que la multa se reduzca automáticamente.",
+      "Las multas de tránsito nunca tienen descuento."
+    ],
+    "correctIndex": 0,
+    "law": "Ley 769 de 2002 · Art. 136 (Reducción de la multa)",
+    "explanation": "En comparendos físicos, se obtiene 50 % de descuento realizando el curso y pagando dentro de los 5 días hábiles siguientes (o 25 % entre el día 6 y el día 20 hábil). En fotomultas el plazo del 50 % es de 11 días hábiles desde la notificación."
+  },
+  {
+    "id": "LEG-44",
+    "article": "Art. 152 (Grado 2)",
+    "difficulty": "alta",
+    "module": "leg_sanciones",
+    "isNewV6": true,
+    "question": "Según el Art. 152 (modificado por la Ley 1696 de 2013), al conducir por primera vez en Grado 2 de alcoholemia (100 a 149 mg/100 ml), ¿qué sanciones aplican?",
+    "options": [
+      "Únicamente multa e inmovilización sin suspensión de licencia.",
+      "Solo suspensión de la licencia por 1 año.",
+      "Multa (360 SMDLV), inmovilización del vehículo (6 días hábiles), suspensión de la licencia (5 años) Y acciones comunitarias / curso de sensibilización por 40 horas.",
+      "Únicamente amonestación pedagógica y retención por 24 horas."
+    ],
+    "correctIndex": 2,
+    "law": "Ley 769 de 2002 · Art. 152 / Ley 1696 de 2013 (Grado 2 de embriaguez)",
+    "explanation": "El Grado 2 (primera vez) acumula las 4 medidas: multa de 360 SMDLV, suspensión de licencia por 5 años, inmovilización por 6 días hábiles y 40 horas de acciones comunitarias / sensibilización."
+  }
+]

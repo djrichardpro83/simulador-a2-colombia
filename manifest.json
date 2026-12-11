@@ -1,7 +1,7 @@
 {
-  "name": "Simulador A2 · Taller del Profesor + CALE",
+  "name": "Simulador A2 · v6 Blindado Final (226 preg.)",
   "short_name": "Simulador A2",
-  "description": "50 preguntas exactas del Taller del Profesor + 100 preguntas CALE 2026 offline.",
+  "description": "226 preguntas auditadas: 4 Fallos CEA + Marco Legal (44), Taller del Profesor remarcado (50) y CALE + Señales/A2 (132).",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0f172a",

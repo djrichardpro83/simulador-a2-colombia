@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
-  <meta name="description" content="Simulador Examen Teórico A2 Colombia: 50 preguntas exactas del Taller del Profesor + 100 preguntas CALE 2026." />
-  <title>Simulador Examen A2 · Taller del Profesor + CALE</title>
+  <meta name="description" content="Simulador Examen Teórico A2 Colombia v6 Blindado Jueves 17: 226 preguntas auditadas (44 Marco Legal + 50 Taller del Profesor remarcado + 132 CALE/Refuerzo) y 22 señales SVG." />
+  <title>Simulador A2 · v6 Blindado Final (226 preg.)</title>
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="stylesheet" href="./css/styles.css" />
@@ -14,10 +14,10 @@
   <header class="app-header">
     <div class="header-inner">
       <div class="brand" id="brand-home" role="button" tabindex="0" title="Volver al inicio">
-        <span class="brand-badge">A2 · v3</span>
+        <span class="brand-badge">A2 · v6</span>
         <div>
           <h1 class="brand-title">Simulador Examen A2 Colombia</h1>
-          <p class="brand-sub">Taller del Profesor (50 exactas) + CALE 2026</p>
+          <p class="brand-sub">Blindaje Jueves 17 · 226 preguntas (Profe 50 ⭐ + Legal 44 + CALE 132)</p>
         </div>
       </div>
       <div class="header-controls">
@@ -33,21 +33,66 @@
 
     <!-- VISTA INICIO -->
     <section id="view-home">
-      <!-- BLOQUE PRINCIPAL: EXAMEN DEL PROFESOR -->
-      <div class="prof-spotlight">
-        <div class="prof-header">
-          <div>
-            <span class="pill pill-accent">⭐ Prioridad Examen de Mañana</span>
-            <h2 style="margin:0.35rem 0 0.25rem; font-size:1.35rem;">Taller del Profesor · 50 Preguntas Exactas</h2>
-            <p style="margin:0; color:var(--text-muted); font-size:0.92rem;">
-              Preguntas literales #1 a #50 con la clave verificada del profesor, alertas en preguntas trampa y cola de <strong>Dominio 2x</strong> separada.
-            </p>
-          </div>
+      <!-- BLOQUE 1: REVANCHA CEA + MARCO LEGAL LEY 769 -->
+      <div class="legal-spotlight">
+        <div style="margin-bottom:0.9rem;">
+          <span class="pill pill-legal">⚖️ Blindaje Marco Legal · Revancha CEA</span>
+          <h2 style="margin:0.35rem 0 0.25rem; font-size:1.35rem;">Examen Blindado CEA + 4 Fallos Reales + Marco Legal (44)</h2>
+          <p style="margin:0; color:var(--text-muted); font-size:0.92rem;">
+            Tu simulacro definitivo: inyecta <strong>siempre tus 4 fallos del CEA</strong> + 8 de Marco Legal + <strong>18 del Taller del Profesor</strong> + 10 de Señales/A2 con la ponderación exacta de Aulapp (3.75 % / 2.5 % / 1.25 %).
+          </p>
+        </div>
+
+        <div class="cea-fails-strip">
+          <strong style="color:var(--danger);">🚨 TUS 4 FALLOS REALES CEA (FIJOS EN SIMULACRO):</strong>
+          <span class="pill pill-danger">Art. 96 · Motos</span>
+          <span class="pill pill-danger">Art. 152 · Alcoholemia</span>
+          <span class="pill pill-danger">Art. 68 · Carriles</span>
+          <span class="pill pill-danger">Art. 86 · Luces</span>
         </div>
 
         <div class="hero-grid" style="margin-bottom:0.95rem;">
+          <div class="stat-card highlight-legal">
+            <div class="stat-label">Artículos Ley 769</div>
+            <div class="stat-value" id="stat-legal-count">44</div>
+            <div class="stat-note">Incluye los 4 fallos del CEA</div>
+          </div>
+          <div class="stat-card highlight-legal">
+            <div class="stat-label">Artículos Pendientes (2x)</div>
+            <div class="stat-value" id="stat-legal-wrong">0</div>
+            <div class="stat-note" id="stat-legal-wrong-note">Salen tras 2 aciertos seguidos</div>
+          </div>
+          <div class="stat-card highlight-legal">
+            <div class="stat-label">Última Revancha CEA</div>
+            <div class="stat-value" id="stat-cea-last">—</div>
+            <div class="stat-note" id="stat-cea-last-note">Ponderado 3.75 / 2.5 / 1.25 %</div>
+          </div>
+        </div>
+
+        <div class="prof-actions-grid">
+          <button type="button" class="btn btn-legal" id="btn-cea-revancha">🛡️ Examen Blindado CEA (40 · Ponderado)</button>
+          <button type="button" class="btn btn-primary" id="btn-combo-profe-4">⭐ Combo: 4 Fallos CEA + 50 del Profe (54)</button>
+          <button type="button" class="btn btn-secondary" id="btn-legal-study">⚖️ Estudiar 44 Artículos (Orden)</button>
+          <button type="button" class="btn btn-danger" id="btn-legal-wrong" disabled>🔥 Sin artículos fallados</button>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:0.65rem;">
+          <button type="button" class="btn btn-success btn-full" id="btn-new-v6">✨ Solo las 11 nuevas (Señales + A2)</button>
+          <button type="button" class="btn btn-secondary btn-full" id="btn-legal-random">🔀 44 Artículos Mezclados</button>
+          <button type="button" class="btn btn-secondary btn-full" id="btn-legal-cheat">🗺️ Mapa Rápido de los 44 Artículos Ley 769</button>
+        </div>
+      </div>
+
+      <!-- BLOQUE 2: TALLER DEL PROFESOR (50) -->
+      <div class="prof-spotlight">
+        <div style="margin-bottom:0.9rem;">
+          <span class="pill pill-accent">⭐ BASE PRINCIPAL REMARCADA · Taller del Profesor (50 Exactas · Verificado PDF)</span>
+          <h2 style="margin:0.35rem 0 0.25rem; font-size:1.25rem;">Examen del Profesor (#1 a #50 · Clave 100 % Auditada)</h2>
+        </div>
+
+        <div class="hero-grid" style="margin-bottom:0.9rem;">
           <div class="stat-card highlight">
-            <div class="stat-label">Pendientes del Profesor (2x)</div>
+            <div class="stat-label">Pendientes Profesor (2x)</div>
             <div class="stat-value" id="stat-prof-wrong">0</div>
             <div class="stat-note" id="stat-prof-wrong-note">Salen tras 2 aciertos seguidos</div>
           </div>
@@ -60,28 +105,26 @@
 
         <div class="toggle-row">
           <input type="checkbox" id="chk-prof-shuffle-opts" checked />
-          <label for="chk-prof-shuffle-opts">🔀 Mezclar opciones A/B/C/D (recomendado para no memorizar solo la letra)</label>
+          <label for="chk-prof-shuffle-opts">🔀 Mezclar opciones A/B/C/D en el Taller del Profesor</label>
         </div>
 
         <div class="prof-actions-grid">
           <button type="button" class="btn btn-accent" id="btn-prof-order">📖 Estudio en Orden (#1–#50)</button>
           <button type="button" class="btn btn-primary" id="btn-prof-random">🔀 Estudio Mezclado (50)</button>
-          <button type="button" class="btn btn-secondary" id="btn-prof-exam">⏱️ Simulacro Real (50 · 60 min)</button>
+          <button type="button" class="btn btn-secondary" id="btn-prof-exam">⏱️ Simulacro 50 (60 min)</button>
           <button type="button" class="btn btn-danger" id="btn-prof-wrong" disabled>🔥 Sin falladas pendientes</button>
         </div>
 
-        <div style="font-size:0.85rem; font-weight:700; color:var(--text-muted); margin-bottom:0.35rem;">Repasar por Grupo del Taller:</div>
         <div class="module-chips" id="prof-group-chips"></div>
-
-        <button type="button" class="btn btn-secondary btn-full" id="btn-prof-cheat">📋 Ver Hoja de Repaso Rápido (50 preguntas + respuestas subrayadas)</button>
+        <button type="button" class="btn btn-secondary btn-full" id="btn-prof-cheat">📋 Ver Hoja de Repaso Rápido (50 del Profesor)</button>
       </div>
 
-      <div class="section-divider">Práctica Complementaria · Banco CALE 2026 (100 preguntas)</div>
+      <div class="section-divider">Banco CALE + Refuerzo CEA (132 preguntas) · Práctica General</div>
 
       <div class="hero-grid">
         <div class="stat-card">
           <div class="stat-label">Banco CALE</div>
-          <div class="stat-value" id="stat-bank">100</div>
+          <div class="stat-value" id="stat-bank">132</div>
           <div class="stat-note">5 módulos oficiales</div>
         </div>
         <div class="stat-card">
@@ -105,11 +148,11 @@
           <div>
             <span class="pill pill-success">Banco CALE</span>
             <h2>Estudio Guiado CALE</h2>
-            <p>Sin cronómetro y con artículo de ley al instante para reforzar conceptos adicionales A2.</p>
+            <p>Sin cronómetro y con explicación legal al instante para reforzar escenarios prácticos A2.</p>
           </div>
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
             <button type="button" class="btn btn-primary" style="flex:1;" id="btn-start-study">25 Aleatorias</button>
-            <button type="button" class="btn btn-secondary" style="flex:1;" id="btn-start-all">100 Completas</button>
+            <button type="button" class="btn btn-secondary" style="flex:1;" id="btn-start-all">132 Completas</button>
           </div>
         </article>
 
@@ -126,7 +169,7 @@
       <div class="card">
         <h2 style="margin:0 0 0.25rem; font-size:1.08rem;">Módulos CALE y Galería de Señales</h2>
         <div class="module-chips" id="module-chips"></div>
-        <button type="button" class="btn btn-secondary" id="btn-open-signals">🚦 Abrir Galería Visual de Señales (19 SVG)</button>
+        <button type="button" class="btn btn-secondary" id="btn-open-signals">🚦 Abrir Galería Visual de Señales (22 SVG · incluye SP-15, SP-29 y Retén)</button>
       </div>
 
       <div class="card">
@@ -152,10 +195,10 @@
       <div class="quiz-topbar">
         <div>
           <strong id="quiz-mode-title">Modo Examen</strong>
-          <div style="font-size:0.85rem; color:var(--text-muted);" id="quiz-counter">Pregunta 1 de 50</div>
+          <div style="font-size:0.85rem; color:var(--text-muted);" id="quiz-counter">Pregunta 1 de 40</div>
         </div>
         <div style="display:flex; align-items:center; gap:0.5rem;">
-          <div class="timer-box hidden" id="quiz-timer">⏱ 60:00</div>
+          <div class="timer-box hidden" id="quiz-timer">⏱ 50:00</div>
           <button type="button" class="icon-btn" id="btn-exit-quiz">Salir</button>
         </div>
       </div>
@@ -166,7 +209,10 @@
 
       <div class="card">
         <div class="question-meta">
-          <span class="pill pill-accent" id="quiz-module-pill">Módulo</span>
+          <div class="meta-left">
+            <span class="pill pill-legal" id="quiz-module-pill">Módulo</span>
+            <span class="pill pill-danger hidden" id="quiz-diff-pill">Alta · 3.75 %</span>
+          </div>
           <span class="pill pill-warning hidden" id="quiz-streak-pill">Racha 0/2</span>
         </div>
 
@@ -201,22 +247,22 @@
       </div>
 
       <div class="tools-row">
-        <button type="button" class="btn btn-accent" id="btn-results-retry-wrong">Repasar falladas ahora</button>
+        <button type="button" class="btn btn-legal" id="btn-results-retry-wrong">Repasar falladas ahora</button>
         <button type="button" class="btn btn-secondary" id="btn-results-home">Volver al inicio</button>
       </div>
     </section>
 
-    <!-- VISTA HOJA DE REPASO RÁPIDO (50 DEL PROFESOR) -->
+    <!-- VISTA HOJA DE REPASO / MAPA ARTÍCULOS -->
     <section id="view-cheatsheet" class="hidden">
       <div class="quiz-topbar">
         <div>
-          <h2 style="margin:0;">Hoja de Repaso Rápido · 50 del Profesor</h2>
-          <p style="margin:0; font-size:0.88rem; color:var(--text-muted);">Lectura veloz con respuesta subrayada y alertas de trampa</p>
+          <h2 style="margin:0;" id="cheat-title">Mapa Rápido</h2>
+          <p style="margin:0; font-size:0.88rem; color:var(--text-muted);" id="cheat-sub"></p>
         </div>
         <button type="button" class="btn btn-secondary" id="btn-cheat-home">← Volver al inicio</button>
       </div>
       <div class="cheat-filter">
-        <input type="search" id="cheat-search-input" class="cheat-search" placeholder="Buscar palabra clave (ej. SOAT, glorieta, 1696, berma, cinturón)..." />
+        <input type="search" id="cheat-search-input" class="cheat-search" placeholder="Buscar por número de artículo o palabra clave (ej. 96, 152, 68, 86, carriles, luces)..." />
       </div>
       <div id="cheat-list"></div>
     </section>
@@ -234,6 +280,7 @@
     </section>
   </main>
 
+  <script src="./data/legal_questions.js"></script>
   <script src="./data/professor_questions.js"></script>
   <script src="./data/questions.js"></script>
   <script src="./js/signals.js"></script>

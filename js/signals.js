@@ -239,5 +239,38 @@ window.SIGNALS_DB = {
       <line x1="47" y1="53" x2="78" y2="79" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
       <polygon points="73,82 88,82 82,70" fill="#111111"/>
     </svg>`
+  },
+  "SP-15": {
+    code: "SP-15",
+    name: "Bifurcación a la derecha",
+    category: "Preventiva",
+    desc: "Advierte la proximidad de una bifurcación o empalme de vía hacia el costado derecho.",
+    svg: `<svg viewBox="0 0 120 120" role="img" aria-label="Señal SP-15 Bifurcación a la derecha">
+      <polygon points="60,6 114,60 60,114 6,60" fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+      <line x1="54" y1="88" x2="54" y2="34" stroke="#111111" stroke-width="11" stroke-linecap="butt"/>
+      <line x1="54" y1="62" x2="78" y2="38" stroke="#111111" stroke-width="10" stroke-linecap="butt"/>
+    </svg>`
+  },
+  "SP-29": {
+    code: "SP-29",
+    name: "Proximidad a señal PARE",
+    category: "Preventiva",
+    desc: "Advierte con anticipación que más adelante encontrará una señal reglamentaria de PARE.",
+    svg: `<svg viewBox="0 0 120 120" role="img" aria-label="Señal SP-29 Proximidad a señal PARE">
+      <polygon points="60,6 114,60 60,114 6,60" fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+      <polygon points="60,20 71,33 65,33 65,43 55,43 55,33 49,33" fill="#111111"/>
+      <polygon points="48,48 72,48 84,60 84,82 72,94 48,94 36,82 36,60" fill="#D32F2F" stroke="#FFFFFF" stroke-width="2.5"/>
+      <text x="60" y="76" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-weight="900" font-size="15">PARE</text>
+    </svg>`
+  },
+  "SR-41": {
+    code: "SR-41",
+    name: "Retén / Puesto de control",
+    category: "Reglamentaria",
+    desc: "Indica la existencia de un retén o puesto de control de autoridad donde debe detenerse.",
+    svg: `<svg viewBox="0 0 120 120" role="img" aria-label="Señal SR-41 Retén">
+      <circle cx="60" cy="60" r="52" fill="#FFFFFF" stroke="#D32F2F" stroke-width="11"/>
+      <rect x="28" y="53" width="64" height="14" rx="7" fill="#111111"/>
+    </svg>`
   }
 };

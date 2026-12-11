@@ -1,4 +1,4 @@
-/* Simulador Examen Teórico A2 Colombia - Edición Profesor + CALE 2026 (v3) */
+/* Simulador Examen Teórico A2 Colombia - v4 Edición Revancha CEA (Marco Legal + Taller + CALE) */
 
 :root {
   --font-scale: 1;
@@ -12,6 +12,8 @@
   --primary-contrast: #082f49;
   --accent: #f59e0b;
   --accent-bg: rgba(245, 158, 11, 0.14);
+  --legal: #a855f7;
+  --legal-bg: rgba(168, 85, 247, 0.16);
   --success: #22c55e;
   --success-bg: rgba(34, 197, 94, 0.14);
   --danger: #f87171;
@@ -33,6 +35,8 @@
   --primary-contrast: #ffffff;
   --accent: #b45309;
   --accent-bg: rgba(180, 83, 9, 0.1);
+  --legal: #7e22ce;
+  --legal-bg: rgba(126, 34, 206, 0.1);
   --success: #15803d;
   --success-bg: rgba(21, 128, 61, 0.1);
   --danger: #b91c1c;
@@ -65,8 +69,8 @@ body {
 }
 .brand { display: flex; align-items: center; gap: 0.65rem; cursor: pointer; }
 .brand-badge {
-  background: var(--primary); color: var(--primary-contrast);
-  font-weight: 900; padding: 0.3rem 0.6rem; border-radius: 8px; font-size: 0.9rem; letter-spacing: 0.5px;
+  background: var(--legal); color: #ffffff;
+  font-weight: 900; padding: 0.3rem 0.65rem; border-radius: 8px; font-size: 0.9rem; letter-spacing: 0.5px;
 }
 .brand-title { font-weight: 800; font-size: 1.05rem; margin: 0; }
 .brand-sub { font-size: 0.78rem; color: var(--text-muted); margin: 0; }
@@ -87,26 +91,31 @@ body {
   border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow); margin-bottom: 1rem;
 }
 
-/* Zona prioritaria Examen del Profesor */
+/* Zona Revancha CEA + Marco Legal */
+.legal-spotlight {
+  background: var(--bg-card);
+  border: 2px solid var(--legal);
+  border-radius: var(--radius);
+  padding: 1.35rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.25rem;
+}
+
+/* Zona Taller del Profesor */
 .prof-spotlight {
   background: var(--bg-card);
   border: 2px solid var(--accent);
   border-radius: var(--radius);
   padding: 1.35rem;
   box-shadow: var(--shadow);
-  margin-bottom: 1.35rem;
-}
-
-.prof-header {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.75rem;
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
 }
 
 .prof-actions-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 0.7rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.95rem;
 }
 
 .toggle-row {
@@ -119,21 +128,20 @@ body {
 
 .section-divider {
   display: flex; align-items: center; gap: 0.75rem;
-  margin: 1.5rem 0 1rem; color: var(--text-muted); font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px;
+  margin: 1.45rem 0 1rem; color: var(--text-muted); font-size: 0.84rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px;
 }
-.section-divider::before, .section-divider::after {
-  content: ""; flex: 1; height: 1px; background: var(--border);
-}
+.section-divider::before, .section-divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
 
 .hero-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.8rem; margin-bottom: 1.15rem;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.8rem; margin-bottom: 1.05rem;
 }
 .stat-card {
   background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.95rem;
 }
+.stat-card.highlight-legal { border-color: var(--legal); }
 .stat-card.highlight { border-color: var(--accent); }
-.stat-label { font-size: 0.76rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
-.stat-value { font-size: 1.55rem; font-weight: 900; margin-top: 0.2rem; }
+.stat-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
+.stat-value { font-size: 1.5rem; font-weight: 900; margin-top: 0.2rem; }
 .stat-note { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.15rem; }
 
 .mode-grid {
@@ -152,6 +160,7 @@ body {
   padding: 0.22rem 0.55rem; border-radius: 999px; letter-spacing: 0.4px;
 }
 .pill-primary { background: rgba(56, 189, 248, 0.18); color: var(--primary); }
+.pill-legal   { background: var(--legal-bg); color: var(--legal); }
 .pill-accent  { background: var(--accent-bg); color: var(--accent); }
 .pill-success { background: var(--success-bg); color: var(--success); }
 .pill-danger  { background: var(--danger-bg); color: var(--danger); }
@@ -165,6 +174,7 @@ body {
 .btn:active { transform: scale(0.98); }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .btn-primary { background: var(--primary); color: var(--primary-contrast); }
+.btn-legal   { background: var(--legal); color: #ffffff; }
 .btn-accent  { background: var(--accent); color: #111827; }
 .btn-secondary { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
 .btn-danger { background: var(--danger); color: #ffffff; }
@@ -194,6 +204,8 @@ body {
 }
 .progress-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.25s ease; }
 .question-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.75rem; }
+.meta-left { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+
 .signal-stage {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   background: var(--bg); border: 1px dashed var(--border); border-radius: 12px; padding: 0.9rem; margin-bottom: 1rem;
@@ -235,24 +247,18 @@ body {
 .cale-block.fail { border-color: var(--danger); }
 .review-item { border: 1px solid var(--border); border-radius: 12px; padding: 1rem; margin-bottom: 0.85rem; background: var(--bg); }
 
-/* Chuleta rápida 50 preguntas */
-.cheat-filter {
-  display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;
-}
+/* Chuleta rápida y Tabla de Artículos */
+.cheat-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
 .cheat-search {
   flex: 1; min-width: 220px; background: var(--bg); color: var(--text);
   border: 1px solid var(--border); border-radius: 10px; padding: 0.65rem 0.9rem; font-size: 0.95rem;
 }
-.cheat-item {
-  background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
-  padding: 1rem; margin-bottom: 0.75rem;
-}
+.cheat-item { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; margin-bottom: 0.75rem; }
 .cheat-ans {
   margin-top: 0.45rem; padding: 0.55rem 0.75rem; border-radius: 8px;
   background: var(--success-bg); border-left: 4px solid var(--success); font-weight: 700; font-size: 0.93rem;
 }
 
-/* Señales */
 .signals-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 0.85rem; }
 .signal-card {
   background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
@@ -265,7 +271,19 @@ body {
 
 @media (max-width: 600px) {
   .container { padding: 0.9rem 0.75rem 2.5rem; }
-  .card, .prof-spotlight { padding: 1rem; }
+  .card, .prof-spotlight, .legal-spotlight { padding: 1rem; }
   .question-text { font-size: 1.05rem; }
   .quiz-footer .btn { flex: 1 1 140px; }
+}
+
+.btn-success { background: var(--success); color: #052e16; }
+
+.cea-fails-strip {
+  display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center;
+  background: var(--danger-bg); border: 1px solid var(--danger);
+  border-radius: 10px; padding: 0.6rem 0.8rem; margin-bottom: 0.95rem; font-size: 0.84rem;
+}
+.prof-spotlight {
+  border-width: 2.5px;
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.25), var(--shadow);
 }

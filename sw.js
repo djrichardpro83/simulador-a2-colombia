@@ -1,4 +1,4 @@
-const CACHE_NAME = "simulador-a2-colombia-v3-profesor";
+const CACHE_NAME = "simulador-a2-colombia-v6-blindado";
 const ASSETS = [
   "./",
   "./index.html",
@@ -6,6 +6,8 @@ const ASSETS = [
   "./css/styles.css",
   "./js/signals.js",
   "./js/app.js",
+  "./data/legal_questions.json",
+  "./data/legal_questions.js",
   "./data/professor_questions.json",
   "./data/professor_questions.js",
   "./data/questions.json",
@@ -27,7 +29,6 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
-// Network-First con respaldo offline en caché para recibir actualizaciones de GitHub Pages al instante
 self.addEventListener("fetch", (event) => {
   event.respondWith(
     fetch(event.request)

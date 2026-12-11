@@ -1413,5 +1413,520 @@
     "correctIndex": 1,
     "law": "Recomendaciones técnicas NTC 4533 / ANSV",
     "explanation": "El poliestireno expandido (EPS) interno absorbe el golpe deformándose una sola vez; tras un impacto fuerte pierde su capacidad protectora aunque la calota exterior luzca intacta."
+  },
+  {
+    "id": "YT-01",
+    "module": "normas",
+    "difficulty": "media",
+    "question": "¿Cuál de los siguientes elementos NO es obligatorio dentro del equipo de prevención y seguridad (Art. 30 CNT)?",
+    "options": [
+      "Llanta de repuesto.",
+      "El chaleco reflectivo.",
+      "Dos tacos para bloquear el vehículo.",
+      "Alicate y llave de expansión (caja de herramienta básica)."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 30 (Equipo de prevención y seguridad)",
+    "explanation": "El chaleco reflectivo es obligatorio para motociclistas/ciclistas de 18:00 a 06:00 (Art. 94), pero NO forma parte de los 9 elementos del equipo de prevención y seguridad del Art. 30.",
+    "isNewV5": true
+  },
+  {
+    "id": "YT-02",
+    "module": "normas",
+    "difficulty": "media",
+    "question": "Según el Código Nacional de Tránsito, la licencia de tránsito es el documento público que:",
+    "options": [
+      "Identifica el vehículo automotor, acredita su propiedad e identifica al propietario, autorizándolo a circular por las vías.",
+      "Autoriza a una persona a conducir un vehículo.",
+      "Identifica externa y privativamente un vehículo.",
+      "Es personal e intransferible y faculta a una persona para operar vehículos."
+    ],
+    "correctIndex": 0,
+    "law": "Ley 769 de 2002 · Art. 2 y Art. 34 (Licencia de tránsito)",
+    "explanation": "No confundas las 3 definiciones del Art. 2: Licencia de tránsito = identifica el vehículo y al propietario; Licencia de conducción = documento personal que autoriza a la persona a conducir; Placa = identifica externa y privativamente al vehículo.",
+    "isNewV5": true
+  },
+  {
+    "id": "YT-03",
+    "module": "normas",
+    "difficulty": "baja",
+    "question": "¿Cuál es la edad mínima legal para conducir vehículos de servicio público en Colombia?",
+    "options": [
+      "18 años cumplidos.",
+      "21 años cumplidos.",
+      "20 años cumplidos.",
+      "16 años cumplidos."
+    ],
+    "correctIndex": 0,
+    "law": "Ley 769 de 2002 · Art. 19 (Requisitos para obtener la licencia)",
+    "explanation": "La ley exige 16 años cumplidos para servicio particular y 18 años cumplidos (mayoría de edad) para vehículos de servicio público.",
+    "isNewV5": true
+  },
+  {
+    "id": "YT-04",
+    "module": "normas",
+    "difficulty": "alta",
+    "question": "¿Cuál es el requisito de infraestructura tecnológica específico que deben cumplir los Centros de Enseñanza Automovilística (CEA) para garantizar la presencia del estudiante?",
+    "options": [
+      "Registro de firma autógrafa en planilla física en cada sesión.",
+      "Grabación continua en video de las clases teóricas.",
+      "Sistema de Control y Vigilancia (SICOV) con validación biométrica conectado al RUNT.",
+      "Uso obligatorio de GPS únicamente en los vehículos de enseñanza."
+    ],
+    "correctIndex": 2,
+    "law": "Resolución MinTransporte / Interoperabilidad SICOV - RUNT",
+    "explanation": "Los CEA deben operar con el Sistema de Control y Vigilancia (SICOV) con validación biométrica interoperable en tiempo real con el RUNT para certificar la asistencia real del aprendiz.",
+    "isNewV5": true
+  },
+  {
+    "id": "YT-05",
+    "module": "normas",
+    "difficulty": "media",
+    "question": "¿Qué especifica el Código Nacional de Tránsito sobre la obligatoriedad del seguro SOAT para vehículos extranjeros que ingresan a Colombia?",
+    "options": [
+      "Están exentos siempre y cuando cuenten con seguro en su país de origen.",
+      "Solo es obligatorio si el vehículo permanece más de 48 horas en el país.",
+      "En la frontera deben dejar únicamente un depósito monetario como garantía.",
+      "Deben portar obligatoriamente un seguro vigente (SOAT o equivalente) que cubra daños a las personas."
+    ],
+    "correctIndex": 3,
+    "law": "Ley 769 de 2002 · Art. 42 (Seguros obligatorios)",
+    "explanation": "Todo vehículo que transite por territorio colombiano, incluidos los vehículos con matrícula extranjera, debe contar con cobertura vigente equivalente al SOAT para proteger a las personas.",
+    "isNewV5": true
+  },
+  {
+    "id": "YT-06",
+    "module": "normas",
+    "difficulty": "alta",
+    "question": "Según el Artículo 26 del Código Nacional de Tránsito, ¿cuál de las siguientes es causal de CANCELACIÓN definitiva de la licencia de conducción?",
+    "options": [
+      "Conducir por primera vez en segundo grado de embriaguez.",
+      "Reincidencia en la prestación del servicio público de transporte con vehículos particulares sin justa causa.",
+      "Conducir con la licencia de conducción vencida.",
+      "Tener más de tres multas de tránsito pendientes de pago."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 26 (Causales de cancelación de licencia)",
+    "explanation": "La reincidencia en prestar servicio público en vehículo particular sin autorización faculta a la autoridad para CANCELAR la licencia. El 2.º grado de embriaguez por primera vez genera suspensión (5 años), no cancelación.",
+    "isNewV5": true
+  },
+  {
+    "id": "YT-07",
+    "module": "normas",
+    "difficulty": "media",
+    "question": "De las siguientes opciones, ¿cuál es un requisito obligatorio para realizar el traspaso de la propiedad de un vehículo automotor ante un organismo de tránsito?",
+    "options": [
+      "Que tanto el comprador como el vendedor tengan licencia de conducción vigente.",
+      "Que el vehículo haya sido pintado durante el último año.",
+      "Que tanto el vendedor como el comprador estén a paz y salvo por concepto de multas de tránsito.",
+      "Que el contrato de compraventa se firme personalmente ante el secretario de tránsito."
+    ],
+    "correctIndex": 2,
+    "law": "Ley 769 de 2002 · Art. 47 y Art. 140 (Traspaso y paz y salvo de multas)",
+    "explanation": "No se puede efectuar ningún trámite de tránsito (como el traspaso) si el vendedor o el comprador registran multas pendientes de pago en el SIMIT/RUNT.",
+    "isNewV5": true
+  },
+  {
+    "id": "YT-08",
+    "module": "vehiculo",
+    "difficulty": "baja",
+    "question": "¿Cuál es la diferencia técnica fundamental entre los elementos de seguridad ACTIVA y seguridad PASIVA de un vehículo?",
+    "options": [
+      "La seguridad activa protege al conductor y la pasiva únicamente a los peatones.",
+      "La seguridad activa es electrónica y la pasiva es exclusivamente mecánica.",
+      "La seguridad activa es obligatoria y la pasiva es opcional para vehículos de carga.",
+      "La seguridad activa previene que ocurra el accidente y la seguridad pasiva minimiza los daños y lesiones una vez ocurrido."
+    ],
+    "correctIndex": 3,
+    "law": "Seguridad Vehicular - Manual Técnico ANSV",
+    "explanation": "Activa = evita el choque (frenos, ABS, llantas, dirección, suspensión, luces). Pasiva = reduce lesiones durante el impacto (casco, cinturón de seguridad, airbags, chasis deformable).",
+    "isNewV5": true
+  },
+  {
+    "id": "REF-09",
+    "module": "senales",
+    "difficulty": "baja",
+    "question": "La señal reglamentaria de 'Prohibido Estacionar' (o zona de no estacionamiento) suele complementarse en el pavimento con:",
+    "options": [
+      "Marcas viales amarillas continuas pintadas en el borde de la calzada o sardinel.",
+      "Líneas blancas discontinuas en el centro del carril.",
+      "Tachas azules reflectivas en el eje central.",
+      "Flechas verdes apuntando hacia el andén."
+    ],
+    "correctIndex": 0,
+    "law": "Manual de Señalización Vial de Colombia - Demarcación de prohibición de parqueo",
+    "explanation": "La prohibición de estacionar se complementa horizontalmente con línea amarilla continua junto al borde de la calzada o sobre el sardinel.",
+    "isNewV5": true
+  },
+  {
+    "id": "REF-10",
+    "module": "senales",
+    "difficulty": "baja",
+    "question": "¿Qué advierte la señal preventiva de 'Reducción simétrica o asimétrica de la calzada' (pérdida de calzada)?",
+    "options": [
+      "Que la vía se estrecha más adelante y debe reducir velocidad y ceder paso si es necesario.",
+      "Que inicia un puente peatonal elevado.",
+      "Que la vía cambia a sentido único obligatorio.",
+      "Que termina la zona escolar."
+    ],
+    "correctIndex": 0,
+    "law": "Manual de Señalización Vial de Colombia - SP-28 / SP-30 / SP-31",
+    "explanation": "Las señales preventivas de reducción o pérdida de calzada advierten que el ancho disponible disminuye, exigiendo bajar velocidad y precaución al adelantar o cruzarse.",
+    "isNewV5": true
+  },
+  {
+    "id": "REF-11",
+    "module": "normas",
+    "difficulty": "alta",
+    "question": "En el Código Nacional de Tránsito de Colombia (Art. 131), ¿qué diferencia sancionatoria existe entre conducir SIN haber obtenido nunca licencia y conducir con la licencia VENCIDA?",
+    "options": [
+      "Ambas son infracción leve tipo A sin inmovilización.",
+      "Sin haberla obtenido nunca es infracción D01 (30 SMDLV / UVB e inmovilización); con licencia vencida es infracción B02 (8 SMDLV / UVB e inmovilización).",
+      "Solo se inmoviliza el vehículo si el conductor es menor de edad.",
+      "Con licencia vencida únicamente se impone amonestación verbal."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 131 (Infracciones B02 y D01)",
+    "explanation": "¡Ojo con el detalle legal en Colombia! D01 = conducir sin haber obtenido licencia (30 SMDLV + inmovilización); B02 = conducir con licencia vencida (8 SMDLV + inmovilización); B01 = no portarla físicamente.",
+    "isNewV5": true
+  },
+  {
+    "id": "REF-12",
+    "module": "normas",
+    "difficulty": "media",
+    "question": "Según el Artículo 86 del Código Nacional de Tránsito, ¿cómo está regulado el uso de luces plenas (altas) dentro del perímetro urbano en Colombia?",
+    "options": [
+      "Está prohibido; dentro del perímetro urbano solo se deben utilizar luces medias (bajas).",
+      "Es obligatorio en todas las avenidas urbanas después de las 18:00 horas.",
+      "Está permitido únicamente para motocicletas de más de 125 cc.",
+      "Es recomendado cuando hay lluvia ligera en ciudad."
+    ],
+    "correctIndex": 0,
+    "law": "Ley 769 de 2002 · Art. 86 (De las luces exteriores)",
+    "explanation": "El Art. 86 establece que dentro del perímetro urbano se debe hacer uso de luz media (baja), evitando encandilar a otros conductores; las luces plenas (altas) se reservan para carreteras sin iluminación y sin vehículos de frente.",
+    "isNewV5": true
+  },
+  {
+    "id": "REF-13",
+    "module": "normas",
+    "difficulty": "media",
+    "question": "De acuerdo con el Artículo 68 de la Ley 769 (Utilización de los carriles), en una vía de doble sentido con un carril por sentido, ¿por dónde deben circular normalmente los vehículos?",
+    "options": [
+      "Por el carril derecho, utilizando el izquierdo únicamente para maniobras de adelantamiento permitidas.",
+      "Por el centro de la calzada para tener mayor visibilidad.",
+      "Por el carril izquierdo de forma permanente.",
+      "Por cualquiera de los dos carriles si la vía está despejada."
+    ],
+    "correctIndex": 0,
+    "law": "Ley 769 de 2002 · Art. 68 (Utilización de los carriles)",
+    "explanation": "El Art. 68 ordena transitar por el carril derecho en vías de doble sentido de dos carriles y usar el izquierdo solo para adelantar cuando sea seguro y legal.",
+    "isNewV5": true
+  },
+  {
+    "id": "REF-14",
+    "module": "normas",
+    "difficulty": "alta",
+    "question": "Al aproximarse a un cruce con una vía férrea a nivel sin barreras, ¿qué obligación establece el Código Nacional de Tránsito?",
+    "options": [
+      "Acelerar para cruzar antes de que se acerque el tren.",
+      "Detener el vehículo a una distancia no menor de 5 metros antes de los rieles, mirar y escuchar a ambos lados y ceder prelación absoluta al vehículo ferroviario.",
+      "Tocar la bocina y cruzar a máximo 30 km/h sin detenerse.",
+      "El vehículo automotor tiene prelación si circula por una carretera nacional."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 70 y Art. 109 (Pasos a nivel y prelación ferroviaria)",
+    "explanation": "Los vehículos ferroviarios tienen prelación absoluta sobre cualquier otro vehículo. Todo conductor debe detenerse al menos a 5 metros de los rieles, mirar y escuchar antes de cruzar.",
+    "isNewV5": true
+  },
+  {
+    "id": "REF-15",
+    "module": "normas",
+    "difficulty": "media",
+    "question": "Según el Artículo 82 del Código Nacional de Tránsito en Colombia, ¿cómo deben viajar los niños menores de diez (10) años en un vehículo automotor?",
+    "options": [
+      "Pueden viajar en el asiento delantero si van en los brazos de un adulto.",
+      "No pueden viajar en el asiento delantero; deben ir en los asientos traseros usando el sistema de retención infantil adecuado para su edad y peso.",
+      "Pueden ir en el asiento delantero a partir de los 5 años sin silla especial.",
+      "Solo necesitan sujeción en viajes por carreteras nacionales."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 82 (Cinturón de seguridad y menores de 10 años)",
+    "explanation": "El Art. 82 prohíbe expresamente que menores de 10 años viajen en el asiento delantero y exige silla/sistema de retención adecuado en los asientos traseros.",
+    "isNewV5": true
+  },
+  {
+    "id": "REF-16",
+    "module": "normas",
+    "difficulty": "alta",
+    "question": "En Colombia, ¿qué consecuencias legales conlleva huir o abandonar el lugar tras verse involucrado en un accidente de tránsito con personas lesionadas?",
+    "options": [
+      "Es una falta administrativa leve sin consecuencias penales.",
+      "Está permitido si el conductor tiene SOAT vigente y llama después desde casa.",
+      "Constituye una conducta gravísima que agrava la responsabilidad penal (delito de omisión de socorro) y acarrea sanciones administrativas y civiles severas.",
+      "Únicamente genera una amonestación pedagógica."
+    ],
+    "correctIndex": 2,
+    "law": "Ley 769 de 2002 (Art. 149) / Código Penal Colombiano (Art. 110 y Art. 131 - Omisión de socorro)",
+    "explanation": "Abandonar sin justa causa el lugar de un accidente con heridos es causal de agravación punitiva en Colombia y puede configurar el delito de omisión de socorro.",
+    "isNewV5": true
+  },
+  {
+    "id": "REF-17",
+    "module": "normas",
+    "difficulty": "media",
+    "isNewV5": true,
+    "question": "De acuerdo con el Artículo 76 del Código Nacional de Tránsito, ¿en cuál de los siguientes lugares SÍ está permitido estacionar (si no hay señal que lo prohíba)?",
+    "options": [
+      "Sobre los andenes o zonas verdes.",
+      "A menos de 5 metros de una intersección.",
+      "En autopistas y zonas rurales de alta velocidad.",
+      "A más de 5 metros de la intersección, sobre el costado autorizado."
+    ],
+    "correctIndex": 3,
+    "law": "Ley 769 de 2002 · Art. 76 (Lugares prohibidos para estacionar)",
+    "explanation": "El Art. 76 prohíbe estacionar a una distancia menor de 5 metros de las intersecciones (esquinas). Por eso solo es permitido a más de 5 metros cuando la vía lo autoriza."
+  },
+  {
+    "id": "REF-18",
+    "module": "vehiculo",
+    "difficulty": "baja",
+    "isNewV5": true,
+    "question": "¿Cuál es una de las funciones principales del alternador en un vehículo automotor?",
+    "options": [
+      "Cargar la batería y suministrar energía eléctrica mientras el motor está encendido.",
+      "Almacenar energía química cuando el motor está apagado.",
+      "Alternar el paso de combustible hacia los inyectores.",
+      "Regular la presión hidráulica de los frenos."
+    ],
+    "correctIndex": 0,
+    "law": "Mecánica Básica Automotriz - Sistema Eléctrico",
+    "explanation": "La batería almacena energía para el arranque, mientras que el alternador (o estator/regulador en motocicletas) genera electricidad con el motor en marcha para alimentar el vehículo y recargar la batería."
+  },
+  {
+    "id": "REF-19",
+    "module": "vehiculo",
+    "difficulty": "baja",
+    "isNewV5": true,
+    "question": "¿Cuáles son en orden correcto los 4 tiempos de un motor de combustión interna?",
+    "options": [
+      "Tapa de culata, culata, bloque y cárter.",
+      "Culata, bloque del cárter, pistón y biela.",
+      "Admisión, compresión, explosión (combustión) y escape.",
+      "Admisión, compresión, explosión y rotación."
+    ],
+    "correctIndex": 2,
+    "law": "Mecánica Básica Automotriz - Ciclo Otto 4 Tiempos",
+    "explanation": "Los 4 tiempos del ciclo de un motor son exactamente: 1) Admisión, 2) Compresión, 3) Explosión (o fuerza/combustión) y 4) Escape."
+  },
+  {
+    "id": "REF-20",
+    "module": "vehiculo",
+    "difficulty": "media",
+    "isNewV5": true,
+    "question": "Para el correcto manejo del extintor vehicular, ¿cómo se clasifican técnicamente los fuegos según el material combustible?",
+    "options": [
+      "Clase A (sólidos), Clase B (líquidos/gases inflamables), Clase C (eléctricos), Clase D (metales) y Clase K (aceites de cocina).",
+      "Clase D, Clase E y Clase F únicamente.",
+      "Clase 1, Clase 2 y Clase 3 según el tamaño de la llama.",
+      "Únicamente fuego seco y fuego húmedo."
+    ],
+    "correctIndex": 0,
+    "law": "Norma Técnica de Extintores (NFPA / NTC 2885)",
+    "explanation": "Los extintores multipropósito (ABC) que exige el kit de carretera cubren sólidos (A), líquidos combustibles como gasolina (B) y equipos eléctricos energizados (C); además existen clases D y K."
+  },
+  {
+    "id": "REF-21",
+    "module": "vehiculo",
+    "difficulty": "media",
+    "isNewV5": true,
+    "question": "¿Cuáles son los cuatro componentes del tetraedro del fuego?",
+    "options": [
+      "Oxígeno, calor, combustible y reacción en cadena.",
+      "Únicamente combustible, calor y chispa.",
+      "Aire, agua, combustible y fricción.",
+      "Oxígeno, aceite, gasolina y humo."
+    ],
+    "correctIndex": 0,
+    "law": "Seguridad Industrial y Prevención de Incendios Vehiculares",
+    "explanation": "Para que exista fuego se requieren 4 elementos: combustible, oxígeno (comburente), calor y reacción en cadena. Las técnicas de extinción atacan alguno de ellos (enfriamiento, sofocación, remoción o inhibición)."
+  },
+  {
+    "id": "REF-22",
+    "module": "movilidad",
+    "difficulty": "media",
+    "isNewV5": true,
+    "question": "En un accidente de tránsito donde una víctima presenta una hemorragia externa abundante, ¿cuál es el procedimiento inmediato más adecuado de primeros auxilios?",
+    "options": [
+      "Aplicar alcohol o café sobre la herida abierta.",
+      "Ejercer presión directa y firme sobre la herida usando gasas, apósitos estériles o un paño limpio (protegiéndose con guantes si es posible).",
+      "Retirar cualquier objeto incrustado de inmediato y darle agua a la víctima.",
+      "Dejar que sangre libremente para que limpie la herida."
+    ],
+    "correctIndex": 1,
+    "law": "Primeros Auxilios en Siniestros Viales - Cruz Roja / Protocolo PAS",
+    "explanation": "La primera medida ante una hemorragia externa severa es aplicar presión directa sostenida con gasa estéril o tela limpia (con bioseguridad) mientras llega la ambulancia."
+  },
+  {
+    "id": "REF-23",
+    "module": "movilidad",
+    "difficulty": "baja",
+    "isNewV5": true,
+    "question": "¿Cuáles son los signos vitales básicos que se verifican en la valoración de una persona lesionada en un accidente de tránsito?",
+    "options": [
+      "Dolor, llanto y náuseas.",
+      "Estado de ánimo y color de los ojos.",
+      "Frecuencia cardíaca (pulso), frecuencia respiratoria y temperatura corporal (además de estado de conciencia).",
+      "Únicamente si recuerda su número de cédula."
+    ],
+    "correctIndex": 2,
+    "law": "Primeros Auxilios Básicos - Valoración Primaria",
+    "explanation": "Los signos vitales clave en primeros auxilios son pulso (frecuencia cardíaca), respiración (frecuencia respiratoria) y temperatura corporal (junto con presión arterial y conciencia)."
+  },
+  {
+    "id": "REF-24",
+    "module": "movilidad",
+    "difficulty": "baja",
+    "isNewV5": true,
+    "question": "¿Cuáles son tres elementos básicos de bioseguridad recomendados al auxiliar a un herido en un accidente de tránsito?",
+    "options": [
+      "Guantes desechables, mascarilla/tapabocas y gafas de protección.",
+      "Tijeras, isodine y baja-lenguas.",
+      "Vendas elásticas, esparadrapo y algodón.",
+      "Triángulos reflectivos, linterna y tacos."
+    ],
+    "correctIndex": 0,
+    "law": "Primeros Auxilios - Normas de Bioseguridad",
+    "explanation": "Los elementos de bioseguridad (guantes, mascarilla facial/tapabocas y gafas) protegen al auxiliador del contacto directo con sangre o fluidos corporales."
+  },
+  {
+    "id": "REF-25",
+    "module": "movilidad",
+    "difficulty": "baja",
+    "isNewV5": true,
+    "question": "¿Para qué se utiliza la maniobra de Heimlich en primeros auxilios?",
+    "options": [
+      "Para controlar hemorragias abundantes en extremidades.",
+      "Para inmovilizar el cuello del motociclista antes del traslado.",
+      "Para realizar compresiones abdominales y despejar una obstrucción de la vía respiratoria (atragantamiento).",
+      "Para tomar la frecuencia cardíaca."
+    ],
+    "correctIndex": 2,
+    "law": "Primeros Auxilios Básicos - Obstrucción de Vía Aérea",
+    "explanation": "La maniobra de Heimlich consiste en compresiones abdominales rápidas hacia adentro y arriba para expulsar un cuerpo extraño que bloquea la vía respiratoria."
+  },
+  {
+    "id": "REF-26",
+    "module": "senales",
+    "difficulty": "baja",
+    "isNewV6": true,
+    "signalId": "SP-15",
+    "question": "¿Qué indica esta señal preventiva de tránsito (SP-15)?",
+    "options": [
+      "Que me aproximo a una bifurcación a la derecha.",
+      "Prohibido girar a la derecha.",
+      "Fin de la vía de un solo sentido.",
+      "Aproximación a una glorieta."
+    ],
+    "correctIndex": 0,
+    "law": "Manual de Señalización Vial de Colombia - SP-15 (Bifurcación derecha)",
+    "explanation": "La señal preventiva SP-15 (rombo amarillo con ramal saliendo hacia la derecha) advierte la aproximación a una bifurcación o desvío hacia la derecha."
+  },
+  {
+    "id": "REF-27",
+    "module": "senales",
+    "difficulty": "baja",
+    "isNewV6": true,
+    "signalId": "SP-29",
+    "question": "¿Qué le advierte al conductor esta señal preventiva de tránsito (SP-29)?",
+    "options": [
+      "Que debe girar a la izquierda obligatoriamente.",
+      "Que pertenece al grupo de señales transitorias de obra.",
+      "Que se aproxima a una señal reglamentaria de PARE más adelante.",
+      "Que está entrando a una zona de estacionamiento permitido."
+    ],
+    "correctIndex": 2,
+    "law": "Manual de Señalización Vial de Colombia - SP-29 (Proximidad a señal PARE)",
+    "explanation": "El rombo amarillo con el octágono rojo 'PARE' y la flecha hacia arriba advierte anticipadamente la proximidad de un PARE para que reduzcas la velocidad con tiempo."
+  },
+  {
+    "id": "REF-28",
+    "module": "senales",
+    "difficulty": "media",
+    "isNewV6": true,
+    "signalId": "SR-41",
+    "question": "¿Qué indica esta señal reglamentaria de círculo blanco con borde rojo y barra horizontal negra (SR-41)?",
+    "options": [
+      "Prohibido estacionar en ambos costados.",
+      "Retén o puesto de control de autoridad (detención obligatoria).",
+      "Vía cerrada por trabajos temporales.",
+      "Prohibido el paso de motocicletas."
+    ],
+    "correctIndex": 1,
+    "law": "Manual de Señalización Vial de Colombia - SR-41 (Retén)",
+    "explanation": "El círculo de borde rojo con barra horizontal negra indica la presencia de un retén o puesto de control (Policía, Tránsito o Aduana) donde el conductor debe disminuir velocidad y detenerse."
+  },
+  {
+    "id": "REF-29",
+    "module": "normas",
+    "difficulty": "media",
+    "isNewV6": true,
+    "question": "Si un conductor es detenido por un policía de vigilancia (cuadrante) al detectar una presunta infracción de tránsito, ¿cuál es el procedimiento legal correcto?",
+    "options": [
+      "El policía de vigilancia le impone directamente el comparendo de tránsito.",
+      "Lo deja seguir sin novedad y luego avisa por radio.",
+      "No puede actuar porque no pertenece a ninguna autoridad.",
+      "Retiene preventivamente el vehículo en el lugar hasta que llegue el agente o policía de tránsito competente para realizar el procedimiento."
+    ],
+    "correctIndex": 3,
+    "law": "Ley 769 de 2002 · Art. 3 y Art. 135 (Competencia de autoridades de tránsito)",
+    "explanation": "La Policía de Vigilancia no tiene competencia para diligenciar comparendos de tránsito, pero sí puede detener y retener preventivamente el vehículo mientras arriba el agente o Policía de Tránsito."
+  },
+  {
+    "id": "REF-30",
+    "module": "normas",
+    "difficulty": "media",
+    "isNewV6": true,
+    "question": "En Colombia, ¿qué sanciones surgen al circular sin tener la Revisión Técnico-Mecánica y de Emisiones Contaminantes vigente (Infracción C35)?",
+    "options": [
+      "Únicamente multa económica sin inmovilización.",
+      "Multa (15 SMDLV) e inmovilización del vehículo.",
+      "Ninguna sanción si el conductor promete hacerla en 60 minutos.",
+      "Cancelación definitiva de la licencia de conducción."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 131 (Infracción C35)",
+    "explanation": "No contar con la revisión técnico-mecánica vigente constituye la infracción C35 y acarrea tanto multa de 15 SMDLV como la inmovilización inmediata del vehículo."
+  },
+  {
+    "id": "REF-31",
+    "module": "normas",
+    "difficulty": "alta",
+    "isNewV6": true,
+    "question": "Cuando el conductor de una MOTOCICLETA no se detiene ante la luz roja o amarilla de un semáforo o una señal de PARE (Infracción D04), ¿qué sanciones aplica la ley?",
+    "options": [
+      "Multa (30 SMDLV) e inmovilización de la motocicleta.",
+      "Únicamente una amonestación pedagógica.",
+      "Suspensión automática de la licencia por 5 años sin multa.",
+      "Solo multa de 8 SMDLV sin inmovilización."
+    ],
+    "correctIndex": 0,
+    "law": "Ley 769 de 2002 · Art. 131 (Infracción D04 - Regla especial para motocicletas)",
+    "explanation": "¡Clave para categoría A2! Pasarse un semáforo en rojo o un PARE es infracción D04 (30 SMDLV), y en el caso específico de motocicletas la ley ordena además la INMOVILIZACIÓN del vehículo."
+  },
+  {
+    "id": "REF-32",
+    "module": "normas",
+    "difficulty": "alta",
+    "isNewV6": true,
+    "question": "Para que un agente de tránsito imponga válidamente un comparendo por estar mal estacionado, ¿qué es indispensable?",
+    "options": [
+      "Que exista obligatoriamente una señal vertical de 'Prohibido Estacionar' instalada en ese punto exacto.",
+      "Que el sitio se encuentre prohibido expresamente en el Código Nacional de Tránsito (Art. 76), exista o no señal vertical en el lugar.",
+      "Que el agente de tránsito lo considere inapropiado a su criterio personal.",
+      "Que el vehículo lleve más de 30 minutos estacionado."
+    ],
+    "correctIndex": 1,
+    "law": "Ley 769 de 2002 · Art. 76 (Lugares prohibidos para estacionar)",
+    "explanation": "No hace falta una señal física si el lugar ya está prohibido por ley en el Art. 76 (sobre andenes, a menos de 5 m de esquinas, vías arterias, curvas, puentes, rampas para personas con discapacidad, etc.)."
   }
 ]
