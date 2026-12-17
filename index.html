@@ -3,123 +3,520 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simulador Examen de Tránsito · 50 Preguntas del PDF Original</title>
-  <meta name="description" content="Simulador exclusivo con las 50 preguntas exactas del Taller Módulo de Formación Específica y Teórica (PDF original)." />
-  <link rel="stylesheet" href="./css/styles.css" />
-  <script src="./js/professor_original.js" defer></script>
-  <script src="./js/app.js" defer></script>
+  <title>Simulador Examen de Tránsito · 50 Preguntas del PDF</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-2: #1f2937;
+      --line: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #2563eb;
+      --blue-h: #1d4ed8;
+      --green: #16a34a;
+      --green-bg: rgba(22, 163, 74, 0.16);
+      --red: #dc2626;
+      --red-bg: rgba(220, 38, 38, 0.16);
+      --r: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    .hidden { display: none !important; }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 48px; }
+    .topbar { background: var(--card); border-bottom: 1px solid var(--line); padding: 14px 16px; }
+    .topbar-inner { max-width: 820px; margin: 0 auto; display: flex; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .badge { background: var(--blue); color: #fff; font-weight: 800; font-size: 0.85rem; padding: 6px 10px; border-radius: 8px; }
+    .brand-title { font-weight: 700; font-size: 1.05rem; }
+    .brand-sub { font-size: 0.82rem; color: var(--muted); }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; margin-bottom: 16px; }
+    h1 { margin: 0 0 8px; font-size: 1.35rem; }
+    h2 { margin: 0 0 12px; font-size: 1.15rem; }
+    .lead { color: var(--muted); margin: 0 0 16px; }
+    .muted { color: var(--muted); }
+    .small { font-size: 0.85rem; }
+    .mt-16 { margin-top: 16px; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; }
+    .metric { background: var(--card-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; text-align: center; }
+    .metric-num { font-size: 1.5rem; font-weight: 800; }
+    .metric-lbl { font-size: 0.8rem; color: var(--muted); }
+    .check-row { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.92rem; margin: 12px 0; cursor: pointer; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--card-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--blue); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--blue-h); }
+    .btn-danger { background: #991b1b; border-color: var(--red); color: #fff; }
+    .group-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--card-2);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--blue); }
+    .quiz-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .row-gap { display: flex; align-items: center; gap: 8px; }
+    .clock { background: var(--card-2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .bar { height: 10px; background: var(--card-2); border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
+    .bar-fill { height: 100%; width: 0%; background: var(--blue); transition: width 0.2s ease; }
+    .tag { display: inline-block; background: rgba(37, 99, 235, 0.2); color: #93c5fd; font-size: 0.8rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
+    .q-stem { font-size: 1.15rem; font-weight: 700; margin: 0 0 16px; }
+    .opts { display: flex; flex-direction: column; gap: 10px; }
+    .opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .opt:hover:not(:disabled) { border-color: var(--blue); }
+    .opt-key {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+    .opt.sel { border-color: var(--blue); background: rgba(37, 99, 235, 0.2); }
+    .opt.ok { border-color: var(--green); background: var(--green-bg); }
+    .opt.bad { border-color: var(--red); background: var(--red-bg); }
+    .msg { margin-top: 14px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); font-size: 0.94rem; }
+    .msg.ok { border-color: var(--green); background: var(--green-bg); }
+    .msg.bad { border-color: var(--red); background: var(--red-bg); }
+    .quiz-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; }
+    .result-box { border-radius: var(--r); padding: 18px; margin-bottom: 16px; border: 1px solid var(--line); }
+    .result-box.pass { border-color: var(--green); background: var(--green-bg); }
+    .result-box.fail { border-color: var(--red); background: var(--red-bg); }
+    .item-row { border-top: 1px solid var(--line); padding: 12px 0; }
+    .item-row:first-child { border-top: none; }
+    .c-ok { color: #86efac; font-weight: 600; }
+    .c-bad { color: #fca5a5; font-weight: 600; }
+    @media (max-width: 600px) {
+      .metrics, .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-  <header class="header">
-    <div class="header-inner">
+  <header class="topbar">
+    <div class="topbar-inner">
       <div class="brand">
         <span class="badge">PDF · 50</span>
         <div>
-          <p class="brand-title">Simulador Examen de Tránsito (Solo PDF Original)</p>
-          <p class="brand-sub">50 preguntas exactas · Grupos I a IV · Sin preguntas externas</p>
+          <div class="brand-title">Simulador Examen de Tránsito (Solo PDF)</div>
+          <div class="brand-sub">50 preguntas del PDF · Grupos I a IV · Sin preguntas externas</div>
         </div>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- INICIO -->
+  <main class="wrap">
     <section id="view-home">
       <div class="card">
         <h1>Taller Módulo de Formación Específica y Teórica</h1>
-        <p>Este simulador muestra <strong>únicamente</strong> las 50 preguntas de tu PDF original, respetando exactamente la clave subrayada del documento.</p>
+        <p class="lead">Simulador exclusivo con las <strong>50 preguntas del PDF</strong> y su clave subrayada. No incluye preguntas de otros bancos ni inventadas.</p>
 
-        <div class="stats-grid">
-          <div class="stat">
-            <div class="stat-value" id="stat-total">50</div>
-            <div class="stat-label">Preguntas del PDF</div>
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-num" id="m-total">50</div>
+            <div class="metric-lbl">Preguntas del PDF</div>
           </div>
-          <div class="stat">
-            <div class="stat-value" id="stat-wrong">0</div>
-            <div class="stat-label">Pendientes (falladas)</div>
+          <div class="metric">
+            <div class="metric-num" id="m-wrong">0</div>
+            <div class="metric-lbl">Falladas por repasar</div>
           </div>
-          <div class="stat">
-            <div class="stat-value" id="stat-last">—</div>
-            <div class="stat-label" id="stat-last-sub">Sin intento</div>
+          <div class="metric">
+            <div class="metric-num" id="m-last">—</div>
+            <div class="metric-lbl" id="m-last-sub">Sin intento</div>
           </div>
         </div>
 
-        <div class="toggle-row">
-          <input type="checkbox" id="chk-shuffle-opts" />
-          <label for="chk-shuffle-opts">Mezclar orden de opciones A / B / C / D (desactivado = orden exacto del PDF)</label>
+        <label class="check-row">
+          <input type="checkbox" id="chk-shuffle-options" />
+          <span>Mezclar letras A/B/C/D en cada pregunta (desactivado = orden exacto del PDF)</span>
+        </label>
+
+        <div class="grid-2">
+          <button type="button" class="btn btn-primary" id="btn-start-order">Estudiar en orden exacto (#1–#50)</button>
+          <button type="button" class="btn" id="btn-start-mix">Mezclar las 50 del PDF</button>
+          <button type="button" class="btn" id="btn-start-exam">Simulacro cronometrado (60 min)</button>
+          <button type="button" class="btn btn-danger" id="btn-start-wrong" disabled>Sin preguntas falladas</button>
         </div>
 
-        <div class="actions-grid">
-          <button type="button" class="btn btn-primary" id="btn-order">📖 Estudio en Orden (#1–#50)</button>
-          <button type="button" class="btn" id="btn-random">🔀 Estudio Mezclado (50)</button>
-          <button type="button" class="btn" id="btn-exam">⏱️ Simulacro 50 (60 min)</button>
-          <button type="button" class="btn btn-danger" id="btn-wrong" disabled>🔥 Sin preguntas falladas</button>
-        </div>
-
-        <div class="chips">
+        <div class="group-bar">
           <button type="button" class="chip" data-group="1">Grupo I (1–10)</button>
           <button type="button" class="chip" data-group="2">Grupo II (11–20)</button>
           <button type="button" class="chip" data-group="3">Grupo III (21–30)</button>
           <button type="button" class="chip" data-group="4">Grupo IV (31–50)</button>
         </div>
 
-        <div class="actions-grid" style="margin-top:16px;">
-          <button type="button" class="btn" id="btn-key">📋 Ver Clave de las 50 Preguntas</button>
-          <button type="button" class="btn" id="btn-reset">🗑️ Reiniciar progreso</button>
+        <div class="grid-2 mt-16">
+          <button type="button" class="btn" id="btn-open-key">Ver clave de las 50 preguntas</button>
+          <button type="button" class="btn" id="btn-reset-progress">Reiniciar progreso</button>
         </div>
       </div>
     </section>
 
-    <!-- QUIZ -->
     <section id="view-quiz" class="hidden">
-      <div class="quiz-top">
+      <div class="quiz-head">
         <div>
-          <strong id="quiz-mode-title">Estudio</strong>
-          <div style="font-size:0.85rem;color:var(--muted);" id="quiz-counter">Pregunta 1 de 50</div>
+          <strong id="q-mode-label">Modo</strong>
+          <div class="muted small" id="q-progress-text">Pregunta 1 de 50</div>
         </div>
-        <div style="display:flex;align-items:center;gap:8px;">
-          <div class="timer hidden" id="quiz-timer">⏱ 60:00</div>
-          <button type="button" class="btn" id="btn-exit">Salir</button>
+        <div class="row-gap">
+          <span class="clock hidden" id="q-clock">60:00</span>
+          <button type="button" class="btn" id="btn-exit-quiz">Salir</button>
         </div>
       </div>
 
-      <div class="progress"><div class="progress-bar" id="progress-bar"></div></div>
+      <div class="bar"><div class="bar-fill" id="q-bar"></div></div>
 
       <div class="card">
-        <span class="pill" id="quiz-module">Grupo I</span>
-        <h2 class="question-text" id="quiz-question">Cargando...</h2>
-        <div class="options" id="quiz-options"></div>
-        <div class="feedback hidden" id="quiz-feedback"></div>
+        <div class="tag" id="q-group-tag">Grupo I</div>
+        <h2 class="q-stem" id="q-stem">...</h2>
+        <div class="opts" id="q-opts"></div>
+        <div class="msg hidden" id="q-msg"></div>
 
-        <div class="quiz-footer">
-          <button type="button" class="btn" id="btn-prev">← Anterior</button>
-          <button type="button" class="btn btn-primary" id="btn-next">Siguiente →</button>
-          <button type="button" class="btn btn-primary hidden" id="btn-finish">Finalizar y Calificar</button>
+        <div class="quiz-nav">
+          <button type="button" class="btn" id="btn-prev">Anterior</button>
+          <button type="button" class="btn btn-primary" id="btn-next">Siguiente</button>
+          <button type="button" class="btn btn-primary hidden" id="btn-finish">Finalizar y calificar</button>
         </div>
       </div>
     </section>
 
-    <!-- RESULTADOS -->
     <section id="view-results" class="hidden">
-      <div class="banner" id="results-banner"></div>
+      <div class="result-box" id="res-banner"></div>
       <div class="card">
-        <h2>Revisión de Fallos</h2>
-        <div id="results-errors"></div>
+        <h2>Detalle de respuestas incorrectas</h2>
+        <div id="res-list"></div>
       </div>
-      <div class="actions-grid">
-        <button type="button" class="btn btn-danger" id="btn-results-retry-wrong">Repasar falladas ahora</button>
-        <button type="button" class="btn btn-primary" id="btn-results-home">Volver al inicio</button>
+      <div class="grid-2">
+        <button type="button" class="btn btn-danger" id="btn-res-wrong">Repasar incorrectas</button>
+        <button type="button" class="btn btn-primary" id="btn-res-home">Volver al inicio</button>
       </div>
     </section>
 
-    <!-- CLAVE COMPLETA -->
     <section id="view-key" class="hidden">
-      <div class="quiz-top">
-        <h2 style="margin:0;">Clave de Respuestas (PDF Original · 50)</h2>
-        <button type="button" class="btn" id="btn-key-home">← Volver</button>
+      <div class="quiz-head">
+        <h2>Clave completa · 50 preguntas del PDF</h2>
+        <button type="button" class="btn" id="btn-key-back">Volver</button>
       </div>
-      <div class="card" id="key-list"></div>
+      <div class="card" id="key-container"></div>
     </section>
   </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const QUESTIONS = [{"id": "prof-01", "number": 1, "grupo": "GRUPO I. ASPECTOS GENERALES DEL TRÁNSITO, AUTORIDADES, LICENCIAS DE CONDUCCIÓN Y MECÁNICA BÁSICA", "modulo": "Grupo I · Generales y Mecánica (1–10)", "pregunta": "Cuando hablamos de tránsito se refiere a:", "opciones": {"A": "Movilización de personas, animales o vehículos en una vía pública o privada.", "B": "Traslado de personas, animales o cosas de un punto a otro a través de un medio físico.", "C": "Volumen de vehículos, peatones o productos que pasan por un punto específico durante un período determinado.", "D": "Unidades administrativas municipales, distritales o departamentales que tienen por reglamento la función de organizar y dirigir lo relacionado con el tránsito y transporte en su respectiva jurisdicción."}, "correcta_letra": "A", "correcta_texto": "Movilización de personas, animales o vehículos en una vía pública o privada.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-02", "number": 2, "grupo": "GRUPO I. ASPECTOS GENERALES DEL TRÁNSITO, AUTORIDADES, LICENCIAS DE CONDUCCIÓN Y MECÁNICA BÁSICA", "modulo": "Grupo I · Generales y Mecánica (1–10)", "pregunta": "Cuando hablamos de movilidad se refiere a:", "opciones": {"A": "Volumen de vehículos, peatones o productos que pasan por un punto específico durante un período determinado.", "B": "Movilización de personas, animales o vehículos en una vía pública o privada.", "C": "Garantía que debe tener toda persona de poderse desplazar de un lugar a otro por el medio que este defina.", "D": "Unidades administrativas municipales, distritales o departamentales que tienen por reglamento la función de organizar y dirigir lo relacionado con el tránsito y transporte en su respectiva jurisdicción."}, "correcta_letra": "C", "correcta_texto": "Garantía que debe tener toda persona de poderse desplazar de un lugar a otro por el medio que este defina.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-03", "number": 3, "grupo": "GRUPO I. ASPECTOS GENERALES DEL TRÁNSITO, AUTORIDADES, LICENCIAS DE CONDUCCIÓN Y MECÁNICA BÁSICA", "modulo": "Grupo I · Generales y Mecánica (1–10)", "pregunta": "La categoría B1 nos autoriza para conducir vehículos de qué tipo:", "opciones": {"A": "Camiones rígidos, buses y busetas de servicio particular.", "B": "Motocicletas, mototriciclos, motocarros y automóviles con cilindraje superior a 125 cc de servicio público.", "C": "Automóviles, motocarros, cuatrimotos, camperos, camionetas y microbuses de servicio particular.", "D": "Automóviles, camionetas, cuatrimotos, camperos, motocarro y microbuses de servicio público."}, "correcta_letra": "C", "correcta_texto": "Automóviles, motocarros, cuatrimotos, camperos, camionetas y microbuses de servicio particular.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-04", "number": 4, "grupo": "GRUPO I. ASPECTOS GENERALES DEL TRÁNSITO, AUTORIDADES, LICENCIAS DE CONDUCCIÓN Y MECÁNICA BÁSICA", "modulo": "Grupo I · Generales y Mecánica (1–10)", "pregunta": "La definición de motor de combustión interna para vehículos automotores es:", "opciones": {"A": "Es el corazón del vehículo.", "B": "Es el componente que transforma la energía calorífica en energía mecánica.", "C": "Es el componente del automóvil que transmite el movimiento a las llantas.", "D": "Es el órgano del automóvil que permite maniobrar el automóvil."}, "correcta_letra": "B", "correcta_texto": "Es el componente que transforma la energía calorífica en energía mecánica.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-05", "number": 5, "grupo": "GRUPO I. ASPECTOS GENERALES DEL TRÁNSITO, AUTORIDADES, LICENCIAS DE CONDUCCIÓN Y MECÁNICA BÁSICA", "modulo": "Grupo I · Generales y Mecánica (1–10)", "pregunta": "Según el Art. 3.º (Código Nacional de Tránsito), son autoridades de tránsito en su orden:", "opciones": {"A": "Policía Nacional, Secretaría de Movilidad, agentes de tránsito e inspectores de policía.", "B": "Ministro de Transporte, Fuerzas Militares, agentes de tránsito y Superintendencia de Puertos y Transporte.", "C": "Gobernadores y alcaldes, tránsito departamental o distrital, agentes de tránsito y Policía Nacional.", "D": "Ministro de Transporte, gobernadores y alcaldes, organismos de tránsito municipal o distrital, Policía Nacional de Tránsito y Transporte."}, "correcta_letra": "D", "correcta_texto": "Ministro de Transporte, gobernadores y alcaldes, organismos de tránsito municipal o distrital, Policía Nacional de Tránsito y Transporte.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-06", "number": 6, "grupo": "GRUPO I. ASPECTOS GENERALES DEL TRÁNSITO, AUTORIDADES, LICENCIAS DE CONDUCCIÓN Y MECÁNICA BÁSICA", "modulo": "Grupo I · Generales y Mecánica (1–10)", "pregunta": "Cuando hablamos de la Ley 769 del 6 de agosto de 2002 hacemos referencia a:", "opciones": {"A": "El nuevo Código de la Policía Nacional.", "B": "El Código Nacional de Tránsito Terrestre.", "C": "El Código de Procedimiento Civil.", "D": "El Código de Procedimiento Penal."}, "correcta_letra": "B", "correcta_texto": "El Código Nacional de Tránsito Terrestre.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-07", "number": 7, "grupo": "GRUPO I. ASPECTOS GENERALES DEL TRÁNSITO, AUTORIDADES, LICENCIAS DE CONDUCCIÓN Y MECÁNICA BÁSICA", "modulo": "Grupo I · Generales y Mecánica (1–10)", "pregunta": "Según los mantenimientos preventivos realizados a los vehículos, ¿cada cuánto se cambia el aceite a motor?", "opciones": {"A": "Cada 5.000 km.", "B": "Cada 6 meses.", "C": "Cada 2.000 km.", "D": "Cada 3 meses."}, "correcta_letra": "A", "correcta_texto": "Cada 5.000 km.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-08", "number": 8, "grupo": "GRUPO I. ASPECTOS GENERALES DEL TRÁNSITO, AUTORIDADES, LICENCIAS DE CONDUCCIÓN Y MECÁNICA BÁSICA", "modulo": "Grupo I · Generales y Mecánica (1–10)", "pregunta": "Según el Art. 22 (Código Nacional de Tránsito), la licencia de conducción B1 y C1 vence respectivamente:", "opciones": {"A": "Cada 5 años y 3 años.", "B": "Cada 3 años y 2 años.", "C": "Cada 10 años y 3 años.", "D": "No vence para B1 y 5 años."}, "correcta_letra": "C", "correcta_texto": "Cada 10 años y 3 años.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-09", "number": 9, "grupo": "GRUPO I. ASPECTOS GENERALES DEL TRÁNSITO, AUTORIDADES, LICENCIAS DE CONDUCCIÓN Y MECÁNICA BÁSICA", "modulo": "Grupo I · Generales y Mecánica (1–10)", "pregunta": "La definición del RUNT según el Código Nacional de Tránsito es:", "opciones": {"A": "Registro Único Tributario.", "B": "Registro Único Nacional de Tránsito.", "C": "Registro Uniforme para Contratistas.", "D": "Registro Único de Transporte."}, "correcta_letra": "B", "correcta_texto": "Registro Único Nacional de Tránsito.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-10", "number": 10, "grupo": "GRUPO I. ASPECTOS GENERALES DEL TRÁNSITO, AUTORIDADES, LICENCIAS DE CONDUCCIÓN Y MECÁNICA BÁSICA", "modulo": "Grupo I · Generales y Mecánica (1–10)", "pregunta": "¿Qué documentos debo portar como conductor?", "opciones": {"A": "Cédula de ciudadanía, SOAT, tarjeta de propiedad, certificado de gases, revisión técnico-mecánica.", "B": "Licencia de conducción, SOAT, revisión técnico-mecánica, certificado de gases, tarjeta de propiedad.", "C": "Cédula de ciudadanía, licencia de tránsito, SOAT, licencia de conducción, revisión técnico-mecánica.", "D": "Tarjeta de propiedad, licencia de tránsito, SOAT, licencia de conducción, revisión técnico-mecánica."}, "correcta_letra": "B", "correcta_texto": "Licencia de conducción, SOAT, revisión técnico-mecánica, certificado de gases, tarjeta de propiedad.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-11", "number": 11, "grupo": "GRUPO II. NORMAS DE COMPORTAMIENTO DE PEATONES, CONDUCTORES Y PASAJEROS", "modulo": "Grupo II · Comportamiento (11–20)", "pregunta": "Los valores de un buen conductor son:", "opciones": {"A": "Cortesía, confianza, optimismo y serenidad.", "B": "Sentido común, disciplina, atención y concentración.", "C": "Tolerancia, responsabilidad, respeto y solidaridad.", "D": "Empatía, paciencia, cortesía e inteligencia."}, "correcta_letra": "C", "correcta_texto": "Tolerancia, responsabilidad, respeto y solidaridad.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-12", "number": 12, "grupo": "GRUPO II. NORMAS DE COMPORTAMIENTO DE PEATONES, CONDUCTORES Y PASAJEROS", "modulo": "Grupo II · Comportamiento (11–20)", "pregunta": "Según el Art. 55 (Código Nacional de Tránsito), el comportamiento del conductor, pasajero o peatón debe ser:", "opciones": {"A": "Comportarse en forma que no obstaculice, perjudique o ponga en riesgo a los demás y debe conocer y cumplir las normas y señales de tránsito que le sean aplicables.", "B": "Comportarse de manera ejemplar dentro de la sociedad y respetando los derechos de las demás personas que hagan parte de la movilidad.", "C": "Comportarse de forma correcta con principios, valores y teniendo cultura ciudadana.", "D": "Comportarse íntegramente y siendo ejemplo para los demás, cumpliendo siempre las normas de tránsito."}, "correcta_letra": "A", "correcta_texto": "Comportarse en forma que no obstaculice, perjudique o ponga en riesgo a los demás y debe conocer y cumplir las normas y señales de tránsito que le sean aplicables.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-13", "number": 13, "grupo": "GRUPO II. NORMAS DE COMPORTAMIENTO DE PEATONES, CONDUCTORES Y PASAJEROS", "modulo": "Grupo II · Comportamiento (11–20)", "pregunta": "Cuando un peatón requiera cruzar una vía vehicular, lo hará:", "opciones": {"A": "Colocándose delante o detrás de un vehículo que tenga el motor encendido.", "B": "Invadiendo la zona destinada al tránsito de vehículos.", "C": "Respetando las señales de tránsito y cerciorándose de que no existe peligro para hacerlo.", "D": "Atravesando el tráfico vehicular en lugares en donde no existen pasos peatonales."}, "correcta_letra": "C", "correcta_texto": "Respetando las señales de tránsito y cerciorándose de que no existe peligro para hacerlo.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-14", "number": 14, "grupo": "GRUPO II. NORMAS DE COMPORTAMIENTO DE PEATONES, CONDUCTORES Y PASAJEROS", "modulo": "Grupo II · Comportamiento (11–20)", "pregunta": "En las intersecciones urbanas sin semáforos ni señales de prioridad, la velocidad será:", "opciones": {"A": "30 km/h.", "B": "40 km/h.", "C": "50 km/h.", "D": "60 km/h."}, "correcta_letra": "A", "correcta_texto": "30 km/h.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-15", "number": 15, "grupo": "GRUPO II. NORMAS DE COMPORTAMIENTO DE PEATONES, CONDUCTORES Y PASAJEROS", "modulo": "Grupo II · Comportamiento (11–20)", "pregunta": "Son deberes del conductor, excepto:", "opciones": {"A": "Respetar las normas y señales de tránsito.", "B": "Respetar los límites de velocidad establecidos.", "C": "Conducir con ropa cómoda y holgada.", "D": "Ocupar un carril atravesándolo solo para realizar maniobra."}, "correcta_letra": "C", "correcta_texto": "Conducir con ropa cómoda y holgada.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-16", "number": 16, "grupo": "GRUPO II. NORMAS DE COMPORTAMIENTO DE PEATONES, CONDUCTORES Y PASAJEROS", "modulo": "Grupo II · Comportamiento (11–20)", "pregunta": "Son deberes del pasajero, excepto:", "opciones": {"A": "Tomar el servicio público en paraderos autorizados.", "B": "Perturbar y molestar a los demás pasajeros.", "C": "Respetar a las demás personas en la vía.", "D": "Pagar la tarifa establecida para el transporte público."}, "correcta_letra": "B", "correcta_texto": "Perturbar y molestar a los demás pasajeros.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-17", "number": 17, "grupo": "GRUPO II. NORMAS DE COMPORTAMIENTO DE PEATONES, CONDUCTORES Y PASAJEROS", "modulo": "Grupo II · Comportamiento (11–20)", "pregunta": "¿Para qué nos sirven las normas y leyes?", "opciones": {"A": "Para ser una persona asertiva.", "B": "Para defender mis derechos.", "C": "Para la sana convivencia en sociedad.", "D": "Para ser una mejor persona."}, "correcta_letra": "C", "correcta_texto": "Para la sana convivencia en sociedad.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-18", "number": 18, "grupo": "GRUPO II. NORMAS DE COMPORTAMIENTO DE PEATONES, CONDUCTORES Y PASAJEROS", "modulo": "Grupo II · Comportamiento (11–20)", "pregunta": "¿Quiénes son los actores viales?", "opciones": {"A": "El peatón, conductor y pasajero.", "B": "El peatón, el ciclista y el conductor.", "C": "El agente de tránsito, el conductor y el peatón.", "D": "El conductor, pasajero y motociclista."}, "correcta_letra": "A", "correcta_texto": "El peatón, conductor y pasajero.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-19", "number": 19, "grupo": "GRUPO II. NORMAS DE COMPORTAMIENTO DE PEATONES, CONDUCTORES Y PASAJEROS", "modulo": "Grupo II · Comportamiento (11–20)", "pregunta": "¿Cómo podemos evitar la agresividad al volante?", "opciones": {"A": "Teniendo autocontrol y actuando con calma.", "B": "Respetando la vía.", "C": "Conducir de acuerdo con el tráfico.", "D": "Respetando a los agentes de tránsito."}, "correcta_letra": "A", "correcta_texto": "Teniendo autocontrol y actuando con calma.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-20", "number": 20, "grupo": "GRUPO II. NORMAS DE COMPORTAMIENTO DE PEATONES, CONDUCTORES Y PASAJEROS", "modulo": "Grupo II · Comportamiento (11–20)", "pregunta": "Según el Código Nacional de Tránsito, ¿qué es un conductor?", "opciones": {"A": "Es la persona que opera un vehículo.", "B": "Es la persona que conduce un vehículo de forma correcta siguiendo las señales de tránsito.", "C": "Es la persona que maneja un vehículo en una vía pública o privada.", "D": "Es la persona habilitada y capacitada técnica y teóricamente para operar un vehículo."}, "correcta_letra": "D", "correcta_texto": "Es la persona habilitada y capacitada técnica y teóricamente para operar un vehículo.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-21", "number": 21, "grupo": "GRUPO III. SEÑALES DE TRÁNSITO Y USO DE LA INFRAESTRUCTURA VIAL", "modulo": "Grupo III · Señales e Infraestructura (21–30)", "pregunta": "Según el artículo 106 del Código Nacional de Tránsito, la velocidad máxima permitida en zona residencial es de:", "opciones": {"A": "30 km/h.", "B": "40 km/h.", "C": "60 km/h.", "D": "80 km/h."}, "correcta_letra": "A", "correcta_texto": "30 km/h.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-22", "number": 22, "grupo": "GRUPO III. SEÑALES DE TRÁNSITO Y USO DE LA INFRAESTRUCTURA VIAL", "modulo": "Grupo III · Señales e Infraestructura (21–30)", "pregunta": "En las glorietas tiene prelación el conductor que circula por:", "opciones": {"A": "Antes de la glorieta.", "B": "Dentro de la glorieta.", "C": "Después de la glorieta.", "D": "Fuera de la glorieta."}, "correcta_letra": "B", "correcta_texto": "Dentro de la glorieta.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-23", "number": 23, "grupo": "GRUPO III. SEÑALES DE TRÁNSITO Y USO DE LA INFRAESTRUCTURA VIAL", "modulo": "Grupo III · Señales e Infraestructura (21–30)", "pregunta": "¿Cuál de las siguientes señales es reglamentaria?", "opciones": {"A": "Señal de giro a la derecha (flecha en rombo).", "B": "Señal de primeros auxilios (cruz).", "C": "Señal de curva o giro a la izquierda (flecha en rombo).", "D": "Señal de giro en U prohibido."}, "correcta_letra": "D", "correcta_texto": "Señal de giro en U prohibido.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-24", "number": 24, "grupo": "GRUPO III. SEÑALES DE TRÁNSITO Y USO DE LA INFRAESTRUCTURA VIAL", "modulo": "Grupo III · Señales e Infraestructura (21–30)", "pregunta": "El color amarillo de la línea que divide los carriles indica que:", "opciones": {"A": "La norma permite que se pueda adelantar.", "B": "La norma prohíbe que se pueda adelantar.", "C": "La vía es de doble sentido de circulación.", "D": "La vía es de un solo sentido de circulación."}, "correcta_letra": "C", "correcta_texto": "La vía es de doble sentido de circulación.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-25", "number": 25, "grupo": "GRUPO III. SEÑALES DE TRÁNSITO Y USO DE LA INFRAESTRUCTURA VIAL", "modulo": "Grupo III · Señales e Infraestructura (21–30)", "pregunta": "Si el semáforo está en rojo intermitente, el conductor deberá:", "opciones": {"A": "Aumentar la velocidad.", "B": "Detenerse, mirar y seguir.", "C": "Pasar con precaución.", "D": "Seguir con normalidad."}, "correcta_letra": "B", "correcta_texto": "Detenerse, mirar y seguir.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-26", "number": 26, "grupo": "GRUPO III. SEÑALES DE TRÁNSITO Y USO DE LA INFRAESTRUCTURA VIAL", "modulo": "Grupo III · Señales e Infraestructura (21–30)", "pregunta": "Según la prelación de los dispositivos reguladores de tránsito, ¿cuál de los siguientes es el de mayor importancia?", "opciones": {"A": "Señales reglamentarias.", "B": "Semáforos.", "C": "Agentes de tránsito.", "D": "Señales transitorias."}, "correcta_letra": "C", "correcta_texto": "Agentes de tránsito.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-27", "number": 27, "grupo": "GRUPO III. SEÑALES DE TRÁNSITO Y USO DE LA INFRAESTRUCTURA VIAL", "modulo": "Grupo III · Señales e Infraestructura (21–30)", "pregunta": "Según el Art. 82 (Código Nacional de Tránsito), el uso del cinturón de seguridad debe ser obligatorio para:", "opciones": {"A": "Conductor y copiloto.", "B": "Conductor y todos los ocupantes del vehículo.", "C": "Conductor y ocupantes de asientos traseros.", "D": "Solo conductor."}, "correcta_letra": "A", "correcta_texto": "Conductor y copiloto.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-28", "number": 28, "grupo": "GRUPO III. SEÑALES DE TRÁNSITO Y USO DE LA INFRAESTRUCTURA VIAL", "modulo": "Grupo III · Señales e Infraestructura (21–30)", "pregunta": "Las características de la mayoría de las señales preventivas son:", "opciones": {"A": "Rectangulares, sin borde, fondo azul y pictograma blanco.", "B": "Redondas, borde rojo, fondo blanco y pictograma negro.", "C": "Rombo, borde negro, fondo amarillo y pictograma negro.", "D": "Varias formas, borde negro, fondo naranja y pictograma negro."}, "correcta_letra": "C", "correcta_texto": "Rombo, borde negro, fondo amarillo y pictograma negro.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-29", "number": 29, "grupo": "GRUPO III. SEÑALES DE TRÁNSITO Y USO DE LA INFRAESTRUCTURA VIAL", "modulo": "Grupo III · Señales e Infraestructura (21–30)", "pregunta": "Según el Código Nacional de Tránsito, ¿cuál es el uso debido de la berma?", "opciones": {"A": "Parte complementaria de la estructura de la vía utilizada como zona de transición entre la calzada y el andén, destinada al estacionamiento de vehículos.", "B": "Zona de la vía destinada a la circulación de vehículos.", "C": "Tránsito de peatones, semovientes y ocasionalmente estacionamiento de vehículos y tránsito de vehículos de emergencia.", "D": "Parte de la calzada destinada al tránsito de una sola fila de vehículos."}, "correcta_letra": "C", "correcta_texto": "Tránsito de peatones, semovientes y ocasionalmente estacionamiento de vehículos y tránsito de vehículos de emergencia.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-30", "number": 30, "grupo": "GRUPO III. SEÑALES DE TRÁNSITO Y USO DE LA INFRAESTRUCTURA VIAL", "modulo": "Grupo III · Señales e Infraestructura (21–30)", "pregunta": "Según el Código Nacional de Tránsito, la definición de paso peatonal a nivel es:", "opciones": {"A": "Puente o túnel diseñado especialmente para que los peatones atraviesen una vía.", "B": "Zona de la calzada delimitada por dispositivos y marcas especiales con destino al cruce de peatones.", "C": "Intersección a un mismo nivel de una calle o carretera con una vía férrea.", "D": "Espacio estrecho y saliente que independiza dos calzadas de una vía."}, "correcta_letra": "B", "correcta_texto": "Zona de la calzada delimitada por dispositivos y marcas especiales con destino al cruce de peatones.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-31", "number": 31, "grupo": "GRUPO IV. INFRACCIONES, SANCIONES, PROCEDIMIENTO Y COMPETENCIA PARA SU IMPOSICIÓN", "modulo": "Grupo IV · Infracciones y Normas (31–50)", "pregunta": "¿Quién es la persona competente para imponer un comparendo de tránsito?", "opciones": {"A": "Los reguladores de movilidad.", "B": "El agente de Policía Nacional.", "C": "El agente de Policía de tránsito.", "D": "El inspector de tránsito."}, "correcta_letra": "C", "correcta_texto": "El agente de Policía de tránsito.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-32", "number": 32, "grupo": "GRUPO IV. INFRACCIONES, SANCIONES, PROCEDIMIENTO Y COMPETENCIA PARA SU IMPOSICIÓN", "modulo": "Grupo IV · Infracciones y Normas (31–50)", "pregunta": "Al momento de la imposición de un comparendo, lo primero que debe hacer la persona es:", "opciones": {"A": "Pagar el comparendo dentro de los 10 días hábiles.", "B": "Comparecer ante la autoridad de tránsito dentro del término para hacer uso de su derecho a la defensa.", "C": "No pagar el comparendo dentro de los 10 días hábiles.", "D": "Reclamar ante la autoridad de tránsito correspondiente."}, "correcta_letra": "B", "correcta_texto": "Comparecer ante la autoridad de tránsito dentro del término para hacer uso de su derecho a la defensa.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-33", "number": 33, "grupo": "GRUPO IV. INFRACCIONES, SANCIONES, PROCEDIMIENTO Y COMPETENCIA PARA SU IMPOSICIÓN", "modulo": "Grupo IV · Infracciones y Normas (31–50)", "pregunta": "Al momento de la imposición de un comparendo físico por un agente de tránsito, la persona cuenta con cuánto tiempo para comparecer:", "opciones": {"A": "10 días hábiles.", "B": "7 días hábiles.", "C": "5 días hábiles.", "D": "3 días hábiles."}, "correcta_letra": "C", "correcta_texto": "5 días hábiles.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-34", "number": 34, "grupo": "GRUPO IV. INFRACCIONES, SANCIONES, PROCEDIMIENTO Y COMPETENCIA PARA SU IMPOSICIÓN", "modulo": "Grupo IV · Infracciones y Normas (31–50)", "pregunta": "La Ley 1696 del 19 de diciembre de 2013 hace referencia a:", "opciones": {"A": "Plan Estratégico de Seguridad Vial.", "B": "Procedimiento para imposición de multas.", "C": "Vigencia de la Revisión Técnico-mecánica.", "D": "Sanciones por conducir en estado de embriaguez."}, "correcta_letra": "D", "correcta_texto": "Sanciones por conducir en estado de embriaguez.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-35", "number": 35, "grupo": "GRUPO IV. INFRACCIONES, SANCIONES, PROCEDIMIENTO Y COMPETENCIA PARA SU IMPOSICIÓN", "modulo": "Grupo IV · Infracciones y Normas (31–50)", "pregunta": "Son causales de la suspensión de la licencia de conducción las siguientes faltas, excepto:", "opciones": {"A": "Por decisión judicial.", "B": "Por conducir en estado de embriaguez.", "C": "Por conducir desnudo.", "D": "Por uso de licencia en estado suspendida."}, "correcta_letra": "C", "correcta_texto": "Por conducir desnudo.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-36", "number": 36, "grupo": "GRUPO IV. INFRACCIONES, SANCIONES, PROCEDIMIENTO Y COMPETENCIA PARA SU IMPOSICIÓN", "modulo": "Grupo IV · Infracciones y Normas (31–50)", "pregunta": "La imposición de multas, según el Art. 131 (Código Nacional de Tránsito), se cuantifican en términos de:", "opciones": {"A": "Salarios mínimos mensuales legales vigentes.", "B": "Salarios mínimos diarios legales vigentes.", "C": "Moneda legal vigente.", "D": "Pesos colombianos."}, "correcta_letra": "B", "correcta_texto": "Salarios mínimos diarios legales vigentes.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-37", "number": 37, "grupo": "GRUPO IV. INFRACCIONES, SANCIONES, PROCEDIMIENTO Y COMPETENCIA PARA SU IMPOSICIÓN", "modulo": "Grupo IV · Infracciones y Normas (31–50)", "pregunta": "Son tipos de sanciones de tránsito las siguientes, excepto:", "opciones": {"A": "Multas.", "B": "Retención preventiva del vehículo.", "C": "Suspensión de la licencia.", "D": "Comparendos."}, "correcta_letra": "D", "correcta_texto": "Comparendos.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-38", "number": 38, "grupo": "GRUPO IV. INFRACCIONES, SANCIONES, PROCEDIMIENTO Y COMPETENCIA PARA SU IMPOSICIÓN", "modulo": "Grupo IV · Infracciones y Normas (31–50)", "pregunta": "El valor de la multa por bloquear las intersecciones con líneas antibloqueo es de:", "opciones": {"A": "15 SMDLV.", "B": "$382.503.", "C": "30 SMMLV.", "D": "45 SMDLV."}, "correcta_letra": "A", "correcta_texto": "15 SMDLV.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-39", "number": 39, "grupo": "GRUPO IV. INFRACCIONES, SANCIONES, PROCEDIMIENTO Y COMPETENCIA PARA SU IMPOSICIÓN", "modulo": "Grupo IV · Infracciones y Normas (31–50)", "pregunta": "De las siguientes señales de tránsito verticales, no acatar una de ellas genera multa por ser:", "opciones": {"A": "Informativa.", "B": "Preventiva.", "C": "Reglamentaria.", "D": "Transitoria."}, "correcta_letra": "C", "correcta_texto": "Reglamentaria.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-40", "number": 40, "grupo": "GRUPO IV. INFRACCIONES, SANCIONES, PROCEDIMIENTO Y COMPETENCIA PARA SU IMPOSICIÓN", "modulo": "Grupo IV · Infracciones y Normas (31–50)", "pregunta": "El pasarse un semáforo en rojo genera una multa, excepto en el caso de:", "opciones": {"A": "Cruce a la izquierda sin señal reglamentaria de prohibido.", "B": "Cruce a la derecha sin señal reglamentaria de prohibido.", "C": "Cruce a la derecha con señal reglamentaria de prohibido.", "D": "Cruce a la izquierda con señal reglamentaria de prohibido."}, "correcta_letra": "B", "correcta_texto": "Cruce a la derecha sin señal reglamentaria de prohibido.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-41", "number": 41, "grupo": "GRUPO IV. INFRACCIONES, SANCIONES, PROCEDIMIENTO Y COMPETENCIA PARA SU IMPOSICIÓN", "modulo": "Grupo IV · Infracciones y Normas (31–50)", "pregunta": "¿Qué significa la sigla SOAT?", "opciones": {"A": "Seguro otorgado ante el tránsito.", "B": "Sistema opcional para atención al tránsito.", "C": "Seguro Obligatorio de Accidentes de Tránsito.", "D": "Sistema obligatorio para atención al tránsito."}, "correcta_letra": "C", "correcta_texto": "Seguro Obligatorio de Accidentes de Tránsito.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-42", "number": 42, "grupo": "GRUPO IV. INFRACCIONES, SANCIONES, PROCEDIMIENTO Y COMPETENCIA PARA SU IMPOSICIÓN", "modulo": "Grupo IV · Infracciones y Normas (31–50)", "pregunta": "El artículo 30 de la Ley 769 de 2002 hace referencia a:", "opciones": {"A": "Primera revisión técnico-mecánica de los vehículos automotores.", "B": "Causales de suspensión de la licencia de conducción.", "C": "Normas de comportamiento.", "D": "Equipos de prevención y seguridad."}, "correcta_letra": "D", "correcta_texto": "Equipos de prevención y seguridad.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-43", "number": 43, "grupo": "GRUPO IV. INFRACCIONES, SANCIONES, PROCEDIMIENTO Y COMPETENCIA PARA SU IMPOSICIÓN", "modulo": "Grupo IV · Infracciones y Normas (31–50)", "pregunta": "La categoría A2 nos autoriza para conducir vehículos de qué tipo:", "opciones": {"A": "Camiones rígidos, buses y busetas.", "B": "Motocicletas, mototriciclos, motocarros y automóviles con cilindraje superior a 125 cc.", "C": "Motocicletas, motociclos y mototriciclos de cilindraje superior a 125 cc.", "D": "Automóviles, camionetas y microbuses de servicio público."}, "correcta_letra": "C", "correcta_texto": "Motocicletas, motociclos y mototriciclos de cilindraje superior a 125 cc.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-44", "number": 44, "grupo": "GRUPO IV. INFRACCIONES, SANCIONES, PROCEDIMIENTO Y COMPETENCIA PARA SU IMPOSICIÓN", "modulo": "Grupo IV · Infracciones y Normas (31–50)", "pregunta": "Según el Art. 22 (Código Nacional de Tránsito), la licencia de conducción A1 y A2 vence respectivamente:", "opciones": {"A": "Cada 5 años y 3 años.", "B": "Cada 3 años y 2 años.", "C": "Cada 10 años ambas.", "D": "No vence para A1 y A2: 5 años."}, "correcta_letra": "C", "correcta_texto": "Cada 10 años ambas.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-45", "number": 45, "grupo": "GRUPO IV. INFRACCIONES, SANCIONES, PROCEDIMIENTO Y COMPETENCIA PARA SU IMPOSICIÓN", "modulo": "Grupo IV · Infracciones y Normas (31–50)", "pregunta": "EI SOAT es el seguro obligatorio de accidentes de tránsito. ¿Cuál es la cobertura de la póliza de seguro?", "opciones": {"A": "Cubre los daños ocasionados en el accidente de tránsito, tanto materiales como a las personas víctimas del siniestro.", "B": "Cubre los daños materiales de los vehículos involucrados en el accidente de tránsito.", "C": "Cubre el traslado, atención médica, hospitalaria, farmacéutica y gastos funerarios de las personas involucradas en el accidente de tránsito.", "D": "Cubre los daños físicos, psicológicos, materiales y de responsabilidad civil de las personas involucradas en el accidente de tránsito."}, "correcta_letra": "C", "correcta_texto": "Cubre el traslado, atención médica, hospitalaria, farmacéutica y gastos funerarios de las personas involucradas en el accidente de tránsito.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-46", "number": 46, "grupo": "GRUPO IV. INFRACCIONES, SANCIONES, PROCEDIMIENTO Y COMPETENCIA PARA SU IMPOSICIÓN", "modulo": "Grupo IV · Infracciones y Normas (31–50)", "pregunta": "Cuando usted conduce por las noches y se aproxima a un vehículo que viene en sentido contrario con las luces encendidas, usted como conductor debe:", "opciones": {"A": "Mirar con cuidado directamente a las luces delanteras del vehículo que se aproxima.", "B": "Apagar las luces para observar mejor el carril que ocupa.", "C": "No mirar a los faros del vehículo, mantener su derecha y observar el borde derecho de la vía.", "D": "Poner las luces intensas para que su vehículo sea más fácilmente visto por el otro conductor."}, "correcta_letra": "C", "correcta_texto": "No mirar a los faros del vehículo, mantener su derecha y observar el borde derecho de la vía.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-47", "number": 47, "grupo": "GRUPO IV. INFRACCIONES, SANCIONES, PROCEDIMIENTO Y COMPETENCIA PARA SU IMPOSICIÓN", "modulo": "Grupo IV · Infracciones y Normas (31–50)", "pregunta": "Al llegar a una intersección regulada por un agente de tránsito y este se encuentra de frente o de espalda, ¿qué señal representa el agente en ese momento?", "opciones": {"A": "Luz roja de un semáforo.", "B": "Un pare.", "C": "Luz amarilla de un semáforo.", "D": "Un ceda el paso."}, "correcta_letra": "A", "correcta_texto": "Luz roja de un semáforo.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-48", "number": 48, "grupo": "GRUPO IV. INFRACCIONES, SANCIONES, PROCEDIMIENTO Y COMPETENCIA PARA SU IMPOSICIÓN", "modulo": "Grupo IV · Infracciones y Normas (31–50)", "pregunta": "Lo primero que debe hacer usted ante la ocurrencia de un accidente de tránsito con personas lesionadas es:", "opciones": {"A": "Suministrar medicamentos que lleva en su botiquín.", "B": "Retirar del sitio a los lesionados, trasladándolos a un centro médico.", "C": "Activar el plan de emergencia, realizando una llamada.", "D": "Atender a los lesionados del accidente."}, "correcta_letra": "C", "correcta_texto": "Activar el plan de emergencia, realizando una llamada.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-49", "number": 49, "grupo": "GRUPO IV. INFRACCIONES, SANCIONES, PROCEDIMIENTO Y COMPETENCIA PARA SU IMPOSICIÓN", "modulo": "Grupo IV · Infracciones y Normas (31–50)", "pregunta": "La revisión preoperacional del vehículo consta de 4 etapas que son:", "opciones": {"A": "Revisión interna del vehículo, revisión de aceite de motor, llantas, revisión de equipo de emergencia y revisión de extintor.", "B": "Revisión de parte interna del vehículo, SOAT, tarjeta de propiedad, llantas, revisión de carrocería y suspensión.", "C": "Revisión de la parte externa del vehículo, niveles de fluidos, revisión de posición visoespacial y revisión de documentación y equipo de emergencia y seguridad.", "D": "Revisión externa del vehículo, revisión de parte interna, revisión de frenos, aceite de motor, transmisión y revisión de equipo de emergencia y seguridad."}, "correcta_letra": "C", "correcta_texto": "Revisión de la parte externa del vehículo, niveles de fluidos, revisión de posición visoespacial y revisión de documentación y equipo de emergencia y seguridad.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}, {"id": "prof-50", "number": 50, "grupo": "GRUPO IV. INFRACCIONES, SANCIONES, PROCEDIMIENTO Y COMPETENCIA PARA SU IMPOSICIÓN", "modulo": "Grupo IV · Infracciones y Normas (31–50)", "pregunta": "Según el Código Nacional de Tránsito en su Art. 2, ¿qué es un conductor?", "opciones": {"A": "Es la persona que opera un vehículo.", "B": "Es la persona que conduce un vehículo de forma correcta siguiendo las señales de tránsito.", "C": "Es la persona que maneja un vehículo en una vía pública o privada.", "D": "Es la persona habilitada y capacitada técnica y teóricamente para operar un vehículo."}, "correcta_letra": "D", "correcta_texto": "Es la persona habilitada y capacitada técnica y teóricamente para operar un vehículo.", "fuente": "Taller Módulo de Formación Específica y Teórica (PDF Original · 50 preguntas)"}];
+      const STORE_KEY = "examen_pdf_50_estado_v2";
+      let state = { wrongIds: [], lastScore: null };
+      let session = { mode: "study", label: "", list: [], picks: {}, idx: 0, timer: null, secLeft: 0 };
+
+      const $ = (id) => document.getElementById(id);
+
+      function readStore() {
+        try {
+          const raw = localStorage.getItem(STORE_KEY);
+          if (!raw) return;
+          const d = JSON.parse(raw);
+          if (Array.isArray(d.wrongIds)) state.wrongIds = d.wrongIds;
+          if (d.lastScore) state.lastScore = d.lastScore;
+        } catch (_) {}
+      }
+
+      function writeStore() {
+        try {
+          localStorage.setItem(STORE_KEY, JSON.stringify(state));
+        } catch (_) {}
+      }
+
+      function shuffleArray(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function show(viewId) {
+        ["view-home", "view-quiz", "view-results", "view-key"].forEach((id) => {
+          $(id).classList.toggle("hidden", id !== viewId);
+        });
+        window.scrollTo(0, 0);
+      }
+
+      function clearClock() {
+        if (session.timer) {
+          clearInterval(session.timer);
+          session.timer = null;
+        }
+      }
+
+      function refreshHome() {
+        clearClock();
+        $("m-total").textContent = QUESTIONS.length;
+        $("m-wrong").textContent = state.wrongIds.length;
+        if (state.lastScore) {
+          $("m-last").textContent = state.lastScore.pct + "%";
+          $("m-last-sub").textContent = `${state.lastScore.ok}/${state.lastScore.total}`;
+        } else {
+          $("m-last").textContent = "—";
+          $("m-last-sub").textContent = "Sin intento";
+        }
+        const btnW = $("btn-start-wrong");
+        if (state.wrongIds.length > 0) {
+          btnW.disabled = false;
+          btnW.textContent = `Repasar falladas (${state.wrongIds.length})`;
+        } else {
+          btnW.disabled = true;
+          btnW.textContent = "Sin preguntas falladas";
+        }
+      }
+
+      function buildList(rawList, mixOpts) {
+        return rawList.map((q) => {
+          const letters = ["A", "B", "C", "D"];
+          const seq = mixOpts ? shuffleArray(letters) : letters;
+          return {
+            ...q,
+            optsView: seq.map((origKey, i) => ({
+              shownKey: ["A", "B", "C", "D"][i],
+              origKey,
+              text: q.opciones[origKey]
+            }))
+          };
+        });
+      }
+
+      function drawClock() {
+        const m = Math.floor(session.secLeft / 60);
+        const s = session.secLeft % 60;
+        $("q-clock").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      }
+
+      function startRun(rawList, mode, label, mins = 0) {
+        if (!rawList.length) return;
+        clearClock();
+        const mixOpts = $("chk-shuffle-options").checked;
+        session = {
+          mode,
+          label,
+          list: buildList(rawList, mixOpts),
+          picks: {},
+          idx: 0,
+          timer: null,
+          secLeft: mins * 60
+        };
+        $("q-mode-label").textContent = label;
+        if (mode === "exam" && mins > 0) {
+          $("q-clock").classList.remove("hidden");
+          drawClock();
+          session.timer = setInterval(() => {
+            session.secLeft--;
+            drawClock();
+            if (session.secLeft <= 0) finishRun();
+          }, 1000);
+        } else {
+          $("q-clock").classList.add("hidden");
+        }
+        show("view-quiz");
+        drawQuestion();
+      }
+
+      function drawQuestion() {
+        const q = session.list[session.idx];
+        const n = session.list.length;
+        $("q-progress-text").textContent = `Pregunta ${session.idx + 1} de ${n} · PDF #${q.number}`;
+        $("q-bar").style.width = `${((session.idx + 1) / n) * 100}%`;
+        $("q-group-tag").textContent = q.modulo;
+        $("q-stem").textContent = `${q.number}. ${q.pregunta}`;
+
+        const picked = session.picks[q.id];
+        const box = $("q-opts");
+        box.innerHTML = "";
+        $("q-msg").className = "msg hidden";
+        $("q-msg").innerHTML = "";
+
+        q.optsView.forEach((o) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "opt";
+          b.innerHTML = `<span class="opt-key">${o.shownKey}</span><span>${o.text}</span>`;
+          if (session.mode === "study" && picked !== undefined) {
+            b.disabled = true;
+            if (o.origKey === q.correcta_letra) b.classList.add("ok");
+            else if (o.origKey === picked) b.classList.add("bad");
+          } else if (picked === o.origKey) {
+            b.classList.add("sel");
+          }
+          b.addEventListener("click", () => choose(q, o.origKey));
+          box.appendChild(b);
+        });
+
+        if (session.mode === "study" && picked !== undefined) {
+          const right = picked === q.correcta_letra;
+          $("q-msg").className = `msg ${right ? "ok" : "bad"}`;
+          $("q-msg").innerHTML = right
+            ? `<strong>Correcto.</strong> Clave del PDF: <strong>${q.correcta_letra}</strong> — ${q.correcta_texto}`
+            : `<strong>Incorrecto.</strong> Clave del PDF: <strong>${q.correcta_letra}</strong> — ${q.correcta_texto}`;
+        }
+
+        $("btn-prev").disabled = session.idx === 0;
+        const last = session.idx === n - 1;
+        $("btn-next").classList.toggle("hidden", last);
+        $("btn-finish").classList.toggle("hidden", !last);
+      }
+
+      function choose(q, origKey) {
+        session.picks[q.id] = origKey;
+        if (session.mode === "study") {
+          if (origKey === q.correcta_letra) {
+            state.wrongIds = state.wrongIds.filter((x) => x !== q.id);
+          } else if (!state.wrongIds.includes(q.id)) {
+            state.wrongIds.push(q.id);
+          }
+          writeStore();
+        }
+        drawQuestion();
+      }
+
+      function finishRun() {
+        clearClock();
+        const total = session.list.length;
+        let okCount = 0;
+        const wrongItems = [];
+
+        session.list.forEach((q) => {
+          const p = session.picks[q.id];
+          if (p === q.correcta_letra) {
+            okCount++;
+            state.wrongIds = state.wrongIds.filter((x) => x !== q.id);
+          } else {
+            if (!state.wrongIds.includes(q.id)) state.wrongIds.push(q.id);
+            wrongItems.push({ q, chosen: p ? q.opciones[p] : "Sin responder" });
+          }
+        });
+
+        const pct = Math.round((okCount / total) * 100);
+        state.lastScore = { ok: okCount, total, pct };
+        writeStore();
+
+        const pass = pct >= 80;
+        $("res-banner").className = `result-box ${pass ? "pass" : "fail"}`;
+        $("res-banner").innerHTML = `
+          <h2>${pass ? "APROBADO" : "POR REFORZAR"} · ${pct}%</h2>
+          <div>Acertaste <strong>${okCount} de ${total}</strong> preguntas del PDF.</div>
+        `;
+
+        $("res-list").innerHTML = wrongItems.length === 0
+          ? `<div class="c-ok">Sin fallos en este intento.</div>`
+          : wrongItems.map((w) => `
+              <div class="item-row">
+                <div><strong>#${w.q.number}. ${w.q.pregunta}</strong></div>
+                <div class="c-bad">Tu respuesta: ${w.chosen}</div>
+                <div class="c-ok">Clave PDF (${w.q.correcta_letra}): ${w.q.correcta_texto}</div>
+              </div>
+            `).join("");
+
+        $("btn-res-wrong").disabled = wrongItems.length === 0;
+        show("view-results");
+      }
+
+      function showKey() {
+        $("key-container").innerHTML = QUESTIONS.map((q) => `
+          <div class="item-row">
+            <div class="muted small">${q.modulo}</div>
+            <div><strong>#${q.number}. ${q.pregunta}</strong></div>
+            <div class="c-ok">Clave PDF (${q.correcta_letra}): ${q.correcta_texto}</div>
+          </div>
+        `).join("");
+        show("view-key");
+      }
+
+      function bind() {
+        $("btn-start-order").addEventListener("click", () => startRun(QUESTIONS, "study", "Orden exacto PDF (#1–#50)"));
+        $("btn-start-mix").addEventListener("click", () => startRun(shuffleArray(QUESTIONS), "study", "Mezcladas (50 del PDF)"));
+        $("btn-start-exam").addEventListener("click", () => startRun(shuffleArray(QUESTIONS), "exam", "Simulacro PDF (60 min)", 60));
+        $("btn-start-wrong").addEventListener("click", () => {
+          const sub = QUESTIONS.filter((q) => state.wrongIds.includes(q.id));
+          startRun(sub, "study", `Falladas (${sub.length})`);
+        });
+        $("btn-open-key").addEventListener("click", showKey);
+        $("btn-key-back").addEventListener("click", () => { refreshHome(); show("view-home"); });
+
+        $("btn-prev").addEventListener("click", () => {
+          if (session.idx > 0) { session.idx--; drawQuestion(); }
+        });
+        $("btn-next").addEventListener("click", () => {
+          if (session.idx < session.list.length - 1) { session.idx++; drawQuestion(); }
+        });
+        $("btn-finish").addEventListener("click", finishRun);
+        $("btn-exit-quiz").addEventListener("click", () => { refreshHome(); show("view-home"); });
+
+        $("btn-res-home").addEventListener("click", () => { refreshHome(); show("view-home"); });
+        $("btn-res-wrong").addEventListener("click", () => {
+          const sub = QUESTIONS.filter((q) => state.wrongIds.includes(q.id));
+          startRun(sub, "study", `Falladas (${sub.length})`);
+        });
+
+        $("btn-reset-progress").addEventListener("click", () => {
+          state.wrongIds = [];
+          state.lastScore = null;
+          writeStore();
+          refreshHome();
+        });
+
+        document.querySelectorAll("[data-group]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const map = { "1": [1, 10], "2": [11, 20], "3": [21, 30], "4": [31, 50] };
+            const [a, b] = map[btn.getAttribute("data-group")];
+            const sub = QUESTIONS.filter((q) => q.number >= a && q.number <= b);
+            startRun(sub, "study", `Grupo ${btn.getAttribute("data-group")} (#${a}–#${b})`);
+          });
+        });
+      }
+
+      readStore();
+      bind();
+      refreshHome();
+    })();
+  </script>
 </body>
 </html>
