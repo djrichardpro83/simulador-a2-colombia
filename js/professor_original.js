@@ -1,4 +1,3 @@
-// Generado fielmente desde: examen_transito_respuestas_correctas_subrayadas (1)_2.pdf (50 preguntas)
 window.TALLER_PROFESOR_ORIGINAL = [
   {
     "id": "prof-01",
